@@ -1,0 +1,150 @@
+---
+const WHATSAPP_URL =
+  'https://wa.me/56947185397?text=Hola%20JMKT,%20quiero%20conversar%20sobre%20c%C3%B3mo%20adaptar%20un%20Agente%20IA%20a%20mi%20rubro';
+
+const industries = [
+  {
+    tag: 'Venta Técnica & B2B',
+    title: 'Distribuidoras & Ferreterías Industriales',
+    description:
+      'Cotizaciones rápidas por código SKU, fichas técnicas, equivalencias y listas de materiales recibidas por texto, audio o foto.',
+  },
+  {
+    tag: 'Alto Volumen de SKUs',
+    title: 'Repuestos Automotrices & Maquinaria',
+    description:
+      'Búsqueda inmediata por modelo, año o número de parte, filtrando disponibilidad antes de pasar el pedido al mesón.',
+  },
+  {
+    tag: 'Atención & Agenda',
+    title: 'Clínicas Dentales, Estéticas & Salud',
+    description:
+      'Orientación sobre tratamientos, requisitos previos, ubicación y pre-calificación de pacientes listos para agendar hora.',
+  },
+  {
+    tag: 'Terreno & Operaciones',
+    title: 'Servicios Técnicos & Climatización',
+    description:
+      'Levantamiento de síntomas, comuna de cobertura y envío de datos ordenados al técnico o coordinador en terreno.',
+  },
+  {
+    tag: 'Ticket Alto',
+    title: 'Inmobiliarias, Automotoras & Constructoras',
+    description:
+      'Calificación inmediata de leads provenientes de anuncios, validando presupuesto, plazo e interés real antes de la llamada.',
+  },
+  {
+    tag: 'Comercio Consultivo',
+    title: 'Empresas & PyMEs con Venta por WhatsApp',
+    description:
+      'Cualquier negocio donde responder en 3 segundos en vez de 2 horas marca la diferencia entre cerrar la venta o perder al cliente.',
+  },
+];
+
+const steps = [
+  {
+    number: '01',
+    title: 'Diagnóstico y prototipo real',
+    description:
+      'Analizamos cómo cotizas hoy por WhatsApp y construimos una prueba funcional entrenada con tu oferta real.',
+  },
+  {
+    number: '02',
+    title: 'Integración 24/7 y calibración',
+    description:
+      'Conectamos tu WhatsApp oficial vía Meta Cloud API, cargamos tu catálogo y configuramos las reglas de derivación a tu equipo.',
+  },
+  {
+    number: '03',
+    title: 'Monitoreo, datos y mejora continua',
+    description:
+      'Acompañamos la operación en vivo, actualizamos tu información comercial y te entregamos reportes periódicos de oportunidades.',
+  },
+];
+---
+
+<section id="industrias" class="scroll-mt-20 bg-[#F8FAFC] text-[#0F172A] py-20 sm:py-28 border-t border-slate-200/70">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Header -->
+    <div class="max-w-3xl mx-auto text-center mb-14 sm:mb-16 reveal">
+      <div class="inline-flex items-center gap-2.5 mb-4">
+        <span class="w-6 h-[2px] bg-[#658C00] rounded-full"></span>
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#4D6B00]">
+          Adaptable a tu Rubro
+        </span>
+        <span class="w-6 h-[2px] bg-[#658C00] rounded-full"></span>
+      </div>
+      <h2 class="font-heading font-extrabold text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.1] tracking-tight text-[#0F172A] text-balance">
+        Entrenado para la realidad comercial de tu industria.
+      </h2>
+      <p class="mt-4 text-base sm:text-lg text-slate-600">
+        Cada empresa tiene su propio vocabulario, catálogo y proceso de venta. Adaptamos la arquitectura de IA exactamente a cómo compran tus clientes.
+      </p>
+    </div>
+
+    <!-- 6 Industry Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {industries.map((ind, idx) => (
+        <article
+          style={`--reveal-delay: ${(idx % 3) * 90}ms;`}
+          class="reveal rounded-3xl bg-white border border-slate-200/90 hover:border-[#070B14]/30 p-7 flex flex-col justify-between shadow-[0_6px_24px_rgba(15,23,42,0.04)] hover:shadow-[0_16px_36px_rgba(15,23,42,0.08)] transition-all duration-300 hover:-translate-y-1"
+        >
+          <div>
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-[#D4FF00]/35 text-[#2F4600] border border-[#9EC500]/40 text-[11px] font-heading font-extrabold uppercase tracking-wider">
+              {ind.tag}
+            </span>
+            <h3 class="mt-4 font-heading font-extrabold text-xl text-[#0F172A] leading-snug">
+              {ind.title}
+            </h3>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+              {ind.description}
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-500">
+            <span>Configuración a medida</span>
+            <span class="text-[#3F6212] font-bold">24/7</span>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <!-- 3-Step Implementation Process Banner -->
+    <div class="mt-16 sm:mt-20 rounded-3xl bg-[#0D1321] text-white border border-slate-800 p-8 sm:p-10 lg:p-12 shadow-[0_24px_60px_rgba(7,11,20,0.18)] reveal">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-slate-800">
+        <div class="max-w-2xl">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-[#D4FF00]">
+            Metodología de Implementación
+          </p>
+          <h3 class="mt-2 font-heading font-extrabold text-2xl sm:text-3xl text-white leading-tight">
+            De diagnóstico a tu Agente IA operando en producción, sin fricción.
+          </h3>
+        </div>
+        <a
+          href={WHATSAPP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#D4FF00] hover:bg-[#CCFF00] text-[#070B14] font-heading font-extrabold text-sm transition-all duration-200 shadow-[0_0_24px_rgba(212,255,0,0.25)] shrink-0"
+        >
+          <span>Evaluar mi caso</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+        {steps.map((s) => (
+          <div class="rounded-2xl bg-[#131B2E]/80 border border-slate-800 p-6">
+            <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-[#D4FF00] text-[#070B14] font-heading font-extrabold text-xs">
+              Paso {s.number}
+            </span>
+            <h4 class="mt-4 font-heading font-bold text-lg text-white">
+              {s.title}
+            </h4>
+            <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+              {s.description}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

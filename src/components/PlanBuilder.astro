@@ -1,82 +1,67 @@
 ---
-interface BuilderItem {
+interface SolutionOption {
   id: string;
   name: string;
-  oncePrice: number;
-  monthlyPrice: number;
-  priceLabel: string;
+  badge: string;
   subtitle: string;
   tag?: string;
 }
 
-const items: BuilderItem[] = [
-  {
-    id: 'google-maps',
-    name: 'Perfil en Google Maps',
-    oncePrice: 29990,
-    monthlyPrice: 0,
-    priceLabel: '$29.990 pago único',
-    subtitle: 'Verificación, SEO local, catálogo, fotos y QR para reseñas.',
-    tag: 'Ideal para partir',
-  },
-  {
-    id: 'google-mantencion',
-    name: 'Mantención Mensual Google',
-    oncePrice: 0,
-    monthlyPrice: 19990,
-    priceLabel: '$19.990 / mes',
-    subtitle: 'Publicaciones semanales, respuesta a reseñas y reporte mensual.',
-  },
-  {
-    id: 'web-express',
-    name: 'Página Web Express',
-    oncePrice: 89990,
-    monthlyPrice: 0,
-    priceLabel: '$89.990 pago único',
-    subtitle: 'Landing page a medida, rápida en celular, SEO local y botones WhatsApp.',
-    tag: 'Combo -$10.000 con Google',
-  },
-  {
-    id: 'meta-ads',
-    name: 'Campañas Instagram & Facebook',
-    oncePrice: 0,
-    monthlyPrice: 59990,
-    priceLabel: '$59.990 / mes',
-    subtitle: 'Segmentación local (3-5 km), 2 a 3 anuncios y optimización semanal.',
-  },
+const items: SolutionOption[] = [
   {
     id: 'agente-ia',
-    name: 'Agente de Inteligencia Artificial en WhatsApp',
-    oncePrice: 119990,
-    monthlyPrice: 24990,
-    priceLabel: '$119.990 implementación + $24.990 / mes',
-    subtitle: 'Asistente IA 24/7 entrenado con tus precios, horarios y agendamiento (1° mes incluido; mantención desde el 2° mes).',
-    tag: 'Alto impacto',
+    name: 'Agente Comercial / Asesor Técnico IA en WhatsApp',
+    badge: 'Solución Principal',
+    subtitle:
+      'Asistente 24/7 conectado a Meta Cloud API, entrenado con tus productos, precios y reglas. Entiende texto, notas de voz e imágenes y deriva cierres al equipo humano.',
+    tag: 'Mayor impacto comercial',
+  },
+  {
+    id: 'catalogo-sku',
+    name: 'Integración de Catálogo Técnico & Cotización por SKU',
+    badge: 'Catálogos Amplios',
+    subtitle:
+      'Conexión estructurada a tu Excel o base de datos de cientos o miles de productos para cotizar exacto sin alucinaciones ni errores de precio.',
+    tag: 'Ideal para distribuidoras y repuestos',
+  },
+  {
+    id: 'web-conversion',
+    name: 'Sitio Web o Landing Page de Alta Conversión',
+    badge: 'Infraestructura Web',
+    subtitle:
+      'Diseño corporativo moderno, ultrarrápido en celular y estructurado para posicionar autoridad y canalizar solicitudes directo a tu WhatsApp.',
+  },
+  {
+    id: 'adquisicion-digital',
+    name: 'Posicionamiento Google & Campañas de Adquisición (Ads)',
+    badge: 'Generación de Demanda',
+    subtitle:
+      'Estrategia en Google y Meta enfocada en atraer compradores con intención real y conectarlos directamente con tu flujo automatizado de ventas.',
   },
 ];
 ---
 
-<section id="arma-tu-plan" class="scroll-mt-20 bg-white text-[#0F172A] py-20 sm:py-28 border-t border-slate-200/70">
+<section id="diagnostico" class="scroll-mt-20 bg-white text-[#0F172A] py-20 sm:py-28 border-t border-slate-200/70">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <!-- Section Heading -->
     <div class="max-w-3xl mb-12 reveal">
       <div class="inline-flex items-center gap-3 mb-4">
         <span class="w-8 h-[2px] bg-[#658C00] rounded-full"></span>
         <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#4D6B00]">
-          Cotizador Interactivo
+          Diagnóstico & Propuesta a Medida
         </span>
       </div>
       <h2 class="font-heading font-extrabold text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.1] tracking-tight text-[#0F172A] text-balance">
-        Arma tu plan a medida en segundos.
+        Diseñamos la arquitectura exacta para tu operación.
       </h2>
       <p class="mt-4 text-base sm:text-lg text-slate-600">
-        Selecciona los servicios que tu negocio necesita hoy. Si combinas <strong class="text-[#0F172A]">Perfil en Google Maps + Página Web Express</strong>, aplicamos automáticamente el <strong class="text-[#3F6212]">Descuento Combo Despegue (-$10.000 CLP)</strong>.
+        No trabajamos con paquetes genéricos. Selecciona las áreas que quieres potenciar en tu empresa y coordinamos una evaluación breve para entregarte una propuesta concreta y transparente.
       </p>
     </div>
 
     <!-- Interactive Grid -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-      <!-- Left Column: Selectable Service Cards -->
+      <!-- Left Column: Selectable Solution Cards -->
       <div class="lg:col-span-7 space-y-3.5" id="plan-builder-list">
         {items.map((item, idx) => (
           <label
@@ -88,9 +73,7 @@ const items: BuilderItem[] = [
               class="plan-checkbox sr-only"
               data-id={item.id}
               data-name={item.name}
-              data-once-price={item.oncePrice}
-              data-monthly-price={item.monthlyPrice}
-              data-price-label={item.priceLabel}
+              data-badge={item.badge}
             />
 
             <!-- Custom Checkbox Visual -->
@@ -110,14 +93,14 @@ const items: BuilderItem[] = [
               </svg>
             </span>
 
-            <!-- Service Info -->
+            <!-- Solution Info -->
             <div class="flex-1 min-w-0">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="font-heading font-bold text-base sm:text-lg text-[#0F172A]">
                   {item.name}
                 </span>
-                <span class="font-heading font-extrabold text-sm sm:text-base text-[#0F172A] bg-white border border-slate-200 px-3 py-1 rounded-full shrink-0">
-                  {item.priceLabel}
+                <span class="font-heading font-bold text-xs text-[#0F172A] bg-white border border-slate-200 px-3 py-1 rounded-full shrink-0">
+                  {item.badge}
                 </span>
               </div>
               <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">
@@ -133,75 +116,46 @@ const items: BuilderItem[] = [
         ))}
       </div>
 
-      <!-- Right Column: Real-time Summary Card -->
+      <!-- Right Column: Real-time Proposal Summary Card (Zero Prices) -->
       <aside class="lg:col-span-5 lg:sticky lg:top-24 self-start isolate relative z-10 rounded-3xl bg-[#0D1321] text-white border border-slate-800 p-6 sm:p-8 shadow-[0_24px_60px_rgba(7,11,20,0.22)]">
         <div class="flex items-center justify-between pb-5 border-b border-slate-800">
           <div>
             <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#D4FF00]">
-              Resumen en tiempo real
+              Resumen de Alcance
             </p>
             <h3 class="font-heading font-extrabold text-xl text-white mt-1">
-              Tu plan personalizado
+              Tu proyecto a medida
             </h3>
           </div>
           <span
             id="builder-count-badge"
             class="px-3 py-1 rounded-full bg-[#131B2E] border border-slate-700 text-xs font-bold text-slate-300"
           >
-            0 servicios
+            0 seleccionadas
           </span>
         </div>
 
         <!-- Selected Items List -->
-        <div class="py-5 border-b border-slate-800 min-h-[112px]">
+        <div class="py-5 border-b border-slate-800 min-h-[120px]">
           <div id="builder-empty-state" class="text-sm text-slate-400 leading-relaxed">
-            Marca uno o más servicios a la izquierda para calcular automáticamente tu inversión y generar tu cotización directa por WhatsApp.
+            Marca una o más soluciones a la izquierda para armar tu solicitud y recibir un diagnóstico personalizado directo por WhatsApp.
           </div>
           <ul id="builder-selected-list" class="space-y-3 hidden"></ul>
         </div>
 
-        <!-- Smart Discount Banner -->
-        <div
-          id="builder-discount-banner"
-          class="hidden mt-5 p-3.5 rounded-2xl bg-[#D4FF00]/12 border border-[#D4FF00]/40 flex items-center justify-between gap-3"
-        >
-          <div class="flex items-center gap-2.5">
-            <span class="w-6 h-6 rounded-full bg-[#D4FF00] text-[#070B14] flex items-center justify-center text-xs font-extrabold shrink-0">
-              %
-            </span>
-            <span class="text-xs sm:text-sm font-bold text-[#D4FF00]">
-              Descuento Combo Despegue aplicado
-            </span>
+        <!-- Scope Highlights (No Public Prices) -->
+        <div class="mt-5 space-y-3 text-sm">
+          <div class="flex items-center justify-between gap-4 py-2 border-b border-slate-800/70">
+            <span class="text-slate-400">Modalidad de inversión</span>
+            <span class="font-heading font-bold text-[#D4FF00] text-right">Propuesta a medida</span>
           </div>
-          <span class="font-heading font-extrabold text-sm text-[#D4FF00] whitespace-nowrap">
-            -$10.000 CLP
-          </span>
-        </div>
-
-        <!-- Totals -->
-        <div class="mt-6 space-y-4">
-          <div class="flex items-baseline justify-between gap-4">
-            <div>
-              <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                Total Inversión Única
-              </p>
-              <p class="text-[11px] text-slate-500">Pago por implementación</p>
-            </div>
-            <p id="builder-once-total" class="font-heading font-extrabold text-3xl text-[#D4FF00] tracking-tight">
-              $0 CLP
-            </p>
+          <div class="flex items-center justify-between gap-4 py-2 border-b border-slate-800/70">
+            <span class="text-slate-400">Puesta en marcha típica</span>
+            <span class="font-semibold text-white text-right">5 a 10 días hábiles</span>
           </div>
-
-          <div id="builder-monthly-row" class="flex items-baseline justify-between gap-4 pt-3 border-t border-slate-800/80">
-            <div>
-              <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                Total Mensual
-              </p>
-              <p id="builder-monthly-note" class="text-[11px] text-slate-500">Sin contratos de amarre</p>
-            </div>
-            <p id="builder-monthly-total" class="font-heading font-bold text-xl text-white shrink-0">
-              $0 / mes
-            </p>
+          <div class="flex items-center justify-between gap-4 py-2">
+            <span class="text-slate-400">Primera reunión</span>
+            <span class="font-semibold text-emerald-300 text-right">Diagnóstico sin costo</span>
           </div>
         </div>
 
@@ -209,12 +163,12 @@ const items: BuilderItem[] = [
         <div class="mt-7 space-y-3">
           <a
             id="builder-wa-cta"
-            href="https://wa.me/56947185397?text=Hola%20JMKT,%20quiero%20asesor%C3%ADa%20para%20armar%20un%20plan%20digital%20a%20medida%20para%20mi%20negocio."
+            href="https://wa.me/56947185397?text=Hola%20JMKT,%20quiero%20agendar%20un%20diagn%C3%B3stico%20para%20evaluar%20una%20soluci%C3%B3n%20a%20medida%20para%20mi%20empresa."
             target="_blank"
             rel="noopener noreferrer"
             class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-full bg-[#D4FF00] hover:bg-[#CCFF00] text-[#070B14] font-heading font-extrabold text-sm sm:text-base transition-all duration-200 shadow-[0_0_26px_rgba(212,255,0,0.28)] hover:shadow-[0_0_34px_rgba(212,255,0,0.45)]"
           >
-            <span>Cotizar mi selección por WhatsApp</span>
+            <span>Solicitar diagnóstico por WhatsApp</span>
             <span aria-hidden="true">→</span>
           </a>
 
@@ -250,44 +204,22 @@ const items: BuilderItem[] = [
   const selectedListEl = document.getElementById('builder-selected-list');
   const emptyStateEl = document.getElementById('builder-empty-state');
   const countBadgeEl = document.getElementById('builder-count-badge');
-  const discountBannerEl = document.getElementById('builder-discount-banner');
-  const onceTotalEl = document.getElementById('builder-once-total');
-  const monthlyTotalEl = document.getElementById('builder-monthly-total');
-  const monthlyNoteEl = document.getElementById('builder-monthly-note');
   const waCtaEl = document.getElementById('builder-wa-cta') as HTMLAnchorElement | null;
   const resetBtn = document.getElementById('builder-reset-btn');
 
-  const formatCLP = (amount: number) =>
-    '$' + amount.toLocaleString('es-CL');
-
-  function updatePlanBuilder() {
+  function updateScopeBuilder() {
     const selected = checkboxes
       .filter((cb) => cb.checked)
       .map((cb) => ({
-        id: cb.dataset.id || '',
         name: cb.dataset.name || '',
-        oncePrice: Number(cb.dataset.oncePrice || 0),
-        monthlyPrice: Number(cb.dataset.monthlyPrice || 0),
-        priceLabel: cb.dataset.priceLabel || '',
+        badge: cb.dataset.badge || '',
       }));
 
-    const hasGoogle = selected.some((s) => s.id === 'google-maps');
-    const hasWeb = selected.some((s) => s.id === 'web-express');
-    const hasAiAgent = selected.some((s) => s.id === 'agente-ia');
-    const comboDiscount = hasGoogle && hasWeb ? 10000 : 0;
-
-    const onceSubtotal = selected.reduce((acc, s) => acc + s.oncePrice, 0);
-    const onceTotal = Math.max(0, onceSubtotal - comboDiscount);
-
-    const monthlyTotal = selected.reduce((acc, s) => acc + s.monthlyPrice, 0);
-
-    // Update badge
     if (countBadgeEl) {
       countBadgeEl.textContent =
-        selected.length === 1 ? '1 servicio' : `${selected.length} servicios`;
+        selected.length === 1 ? '1 seleccionada' : `${selected.length} seleccionadas`;
     }
 
-    // Update selected list
     if (selectedListEl && emptyStateEl) {
       if (selected.length === 0) {
         emptyStateEl.classList.remove('hidden');
@@ -302,11 +234,11 @@ const items: BuilderItem[] = [
           .map(
             (s) => `
             <li class="flex items-start justify-between gap-3 text-sm">
-              <span class="text-slate-200 flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#D4FF00] shrink-0"></span>
+              <span class="text-slate-200 flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#D4FF00] mt-2 shrink-0"></span>
                 <span>${s.name}</span>
               </span>
-              <span class="font-semibold text-white text-right shrink-0 max-w-[52%]">${s.priceLabel}</span>
+              <span class="text-[11px] font-semibold text-[#D4FF00] bg-[#D4FF00]/10 border border-[#D4FF00]/25 px-2.5 py-0.5 rounded-full shrink-0">${s.badge}</span>
             </li>
           `
           )
@@ -314,77 +246,31 @@ const items: BuilderItem[] = [
       }
     }
 
-    // Update discount banner
-    if (discountBannerEl) {
-      if (comboDiscount > 0) {
-        discountBannerEl.classList.remove('hidden');
-      } else {
-        discountBannerEl.classList.add('hidden');
-      }
-    }
-
-    // Update totals
-    if (onceTotalEl) {
-      onceTotalEl.textContent = `${formatCLP(onceTotal)} CLP`;
-    }
-    if (monthlyTotalEl) {
-      monthlyTotalEl.textContent =
-        monthlyTotal > 0 ? `${formatCLP(monthlyTotal)} / mes` : 'No aplica';
-    }
-    if (monthlyNoteEl) {
-      if (hasAiAgent) {
-        monthlyNoteEl.textContent =
-          monthlyTotal > 24990
-            ? 'La mensualidad de la IA corre desde el 2° mes · Sin amarre'
-            : 'La mensualidad de la IA corre desde el 2° mes (1° mes incluido)';
-        monthlyNoteEl.classList.remove('text-slate-500');
-        monthlyNoteEl.classList.add('text-[#D4FF00]/85');
-      } else {
-        monthlyNoteEl.textContent = 'Sin contratos de amarre';
-        monthlyNoteEl.classList.remove('text-[#D4FF00]/85');
-        monthlyNoteEl.classList.add('text-slate-500');
-      }
-    }
-
-    // Build dynamic WhatsApp message
     if (waCtaEl) {
       if (selected.length === 0) {
         waCtaEl.href = `https://wa.me/${PHONE}?text=${encodeURIComponent(
-          'Hola JMKT, quiero asesoría para armar un plan digital a medida para mi negocio.'
+          'Hola JMKT, quiero agendar un diagnóstico gratuito para evaluar una solución con IA para mi empresa.'
         )}`;
       } else {
         const lines = [
-          'Hola JMKT, armé mi plan a medida en jamirmkt.com y quiero cotizar:',
+          'Hola JMKT, quiero solicitar un diagnóstico y propuesta a medida desde jamirmkt.com para:',
           '',
-          ...selected.map((s) => `• ${s.name} (${s.priceLabel})`),
+          ...selected.map((s) => `• ${s.name}`),
+          '',
+          '¿Podemos coordinar una llamada breve o demostración?',
         ];
-        if (comboDiscount > 0) {
-          lines.push('• Descuento Combo Despegue aplicado (-$10.000 CLP)');
-        }
-        lines.push('');
-        if (onceTotal > 0) {
-          lines.push(`Total Inversión Única: ${formatCLP(onceTotal)} CLP`);
-        }
-        if (monthlyTotal > 0) {
-          const monthlySuffix = hasAiAgent ? ' (mensualidad IA desde el 2° mes)' : '';
-          lines.push(`Total Mensual: ${formatCLP(monthlyTotal)} CLP / mes${monthlySuffix}`);
-        }
-        lines.push('', '¿Podemos coordinar los detalles?');
-
-        waCtaEl.href = `https://wa.me/${PHONE}?text=${encodeURIComponent(
-          lines.join('\n')
-        )}`;
+        waCtaEl.href = `https://wa.me/${PHONE}?text=${encodeURIComponent(lines.join('\n'))}`;
       }
     }
   }
 
-  checkboxes.forEach((cb) => cb.addEventListener('change', updatePlanBuilder));
+  checkboxes.forEach((cb) => cb.addEventListener('change', updateScopeBuilder));
   resetBtn?.addEventListener('click', () => {
     checkboxes.forEach((cb) => {
       cb.checked = false;
     });
-    updatePlanBuilder();
+    updateScopeBuilder();
   });
 
-  updatePlanBuilder();
+  updateScopeBuilder();
 </script>
