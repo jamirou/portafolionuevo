@@ -1,6 +1,8 @@
 ---
 const WHATSAPP_DEMO_URL =
   'https://wa.me/56947185397?text=Hola%20JMKT,%20quiero%20coordinar%20una%20demostraci%C3%B3n%20en%20vivo%20de%20un%20Agente%20IA%20adaptado%20a%20mi%20negocio';
+const WHATSAPP_LIVE_BOT_URL =
+  'https://wa.me/56976985274?text=Hola,%20quiero%20probar%20el%20Agente%20IA%20de%20JMKT';
 
 const capabilities = [
   {
@@ -58,7 +60,76 @@ const pipelineSteps = [
     <div class="absolute bottom-0 right-0 w-[380px] h-[380px] rounded-full bg-blue-500/8 blur-[120px]"></div>
   </div>
 
-  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+    <!-- Featured Full HD 1080p Demo Video Showcase -->
+    <div id="demo-video" class="reveal max-w-5xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto mb-8 space-y-3">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#D4FF00]/10 border border-[#D4FF00]/30 text-[#D4FF00] text-xs font-bold uppercase tracking-wider">
+          <span class="w-2 h-2 rounded-full bg-[#D4FF00] animate-pulse"></span>
+          Demo en Acción · Full HD 1080p
+        </div>
+        <h2 class="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl leading-[1.08] tracking-tight text-white text-balance">
+          Mira cómo cotiza en{' '}
+          <span class="text-[#D4FF00]">menos de 3 segundos</span>
+        </h2>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+          Listas escritas a mano, fotos de equipos, notas de voz y derivación en 1 clic a tu vendedor — todo directo en WhatsApp.
+        </p>
+      </div>
+
+      <div class="relative group rounded-3xl p-1.5 sm:p-2 bg-gradient-to-br from-[#D4FF00]/40 via-purple-500/25 to-emerald-400/30 shadow-[0_32px_95px_rgba(0,0,0,0.65)]">
+        <div class="relative rounded-[20px] overflow-hidden bg-[#060913] aspect-video">
+          <video
+            id="jmkt-demo-video"
+            class="w-full h-full object-cover"
+            controls
+            playsinline
+            preload="metadata"
+            poster="/videos/jmkt-demo-poster.jpg"
+          >
+            <source src="/videos/jmkt-demo-1080p.mp4" type="video/mp4" />
+            Tu navegador no soporta video HTML5.
+          </video>
+
+          <!-- Clean Play Overlay (hides automatically on play) -->
+          <button
+            id="jmkt-demo-play-overlay"
+            type="button"
+            aria-label="Reproducir demo en Full HD 1080p"
+            class="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#070B14]/35 hover:bg-[#070B14]/20 transition-colors cursor-pointer"
+          >
+            <span class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#D4FF00] text-[#070B14] flex items-center justify-center shadow-[0_0_45px_rgba(212,255,0,0.55)] group-hover:scale-105 transition-transform">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 sm:w-8 sm:h-8 ml-1" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5.14v14l11-7-11-7z" />
+              </svg>
+            </span>
+            <span class="px-4 py-1.5 rounded-full bg-[#070B14]/80 border border-white/15 backdrop-blur-md text-xs sm:text-sm font-bold text-white">
+              ▶ Reproducir Demo con Audio (40 seg · 1080p)
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+        <a
+          href={WHATSAPP_LIVE_BOT_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#D4FF00] hover:bg-[#CCFF00] text-[#070B14] font-heading font-extrabold text-sm transition-all duration-200 shadow-[0_0_28px_rgba(212,255,0,0.28)] hover:-translate-y-0.5"
+        >
+          <span>⚡ Probar el Agente IA ahora en WhatsApp</span>
+        </a>
+        <a
+          href={WHATSAPP_DEMO_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/5 hover:bg-white/10 border border-slate-700 text-white font-heading font-bold text-sm transition-colors"
+        >
+          <span>Implementar en mi empresa →</span>
+        </a>
+      </div>
+    </div>
+
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
       <!-- Left Column: Pitch & 4 Real Capabilities -->
       <div class="lg:col-span-6 space-y-6">
@@ -191,3 +262,18 @@ const pipelineSteps = [
     </div>
   </div>
 </section>
+
+<script>
+  const video = document.getElementById('jmkt-demo-video');
+  const overlay = document.getElementById('jmkt-demo-play-overlay');
+  if (video && overlay) {
+    overlay.addEventListener('click', () => {
+      overlay.classList.add('hidden');
+      if (video instanceof HTMLVideoElement) {
+        video.play().catch(() => {});
+      }
+    });
+    video.addEventListener('play', () => overlay.classList.add('hidden'));
+    video.addEventListener('ended', () => overlay.classList.remove('hidden'));
+  }
+</script>
