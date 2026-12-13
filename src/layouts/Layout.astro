@@ -16,24 +16,24 @@ const {
   title = 'JMKT | Agencia Digital para PyMEs — Google Maps, Web, Ads e IA en Chile',
   description = 'Agencia digital en Chile especializada en PyMEs. Posicionamos tu negocio en Google Maps, diseñamos páginas web de alta conversión, gestionamos Meta Ads e implementamos Agentes de IA en WhatsApp.',
   keywords = 'agencia digital chile, marketing digital pymes, perfil de negocio google maps, diseño web pymes chile, agente ia whatsapp, publicidad instagram facebook chile, peñaflor, santiago',
-  image = 'https://jamirmkt.com/og-image.png',
+  image = 'https://jmkt.cl/og-image.png',
   robots = 'index, follow',
   canonical,
 } = Astro.props;
 
-const canonicalURL = canonical ?? new URL(Astro.url.pathname, Astro.site ?? 'https://jamirmkt.com').toString();
+const canonicalURL = canonical ?? new URL(Astro.url.pathname, Astro.site ?? 'https://jmkt.cl').toString();
 const ogImageURL = image.startsWith('http')
   ? image
-  : new URL(image, Astro.site ?? 'https://jamirmkt.com').toString();
+  : new URL(image, Astro.site ?? 'https://jmkt.cl').toString();
 
 const schemaMarkup = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': ['MarketingAgency', 'ProfessionalService'],
   name: 'JMKT',
   alternateName: 'JMKT Agencia Digital Chile',
-  url: 'https://jamirmkt.com',
-  logo: 'https://jamirmkt.com/jmkt-logo.svg',
-  image: 'https://jamirmkt.com/og-image.png',
+  url: 'https://jmkt.cl',
+  logo: 'https://jmkt.cl/jmkt-logo.svg',
+  image: 'https://jmkt.cl/og-image.png',
   description,
   telephone: '+56947185397',
   email: 'devjamiro@gmail.com',

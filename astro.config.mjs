@@ -8,7 +8,7 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://jamirmkt.com',
+  site: 'https://jmkt.cl',
   vite: {
     plugins: [tailwindcss()]
   },
