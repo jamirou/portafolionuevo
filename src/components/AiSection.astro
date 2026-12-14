@@ -2,13 +2,27 @@
 const WHATSAPP_DEMO_URL =
   'https://wa.me/56947185397?text=Hola%20JMKT,%20quiero%20coordinar%20una%20demostraci%C3%B3n%20en%20vivo%20de%20un%20Agente%20IA%20adaptado%20a%20mi%20negocio';
 const WHATSAPP_LIVE_BOT_URL =
-  'https://wa.me/56976985274?text=Hola,%20quiero%20probar%20el%20Agente%20IA%20de%20JMKT';
+  'https://wa.me/56976985274?text=Hola,%20quiero%20probar%20el%20Agente%20IA%20El%C3%A9ctrico%20de%20JMKT';
+const WHATSAPP_AUTO_DEMO_URL =
+  'https://wa.me/56943801749?text=Hola,%20quiero%20probar%20el%20Agente%20IA%20Automotora%20de%20JMKT';
+const WHATSAPP_CLINIC_DEMO_URL =
+  'https://wa.me/56943801754?text=Hola,%20quiero%20probar%20el%20Agente%20IA%20Cl%C3%ADnica%20de%20JMKT';
+
+const integrations = [
+  'Bsale',
+  'Shopify',
+  'WooCommerce',
+  'Defontana',
+  'Google Sheets / ERP Sync',
+  'Dentalink / AgendaPro',
+  'Catálogos PDF & Excel',
+];
 
 const capabilities = [
   {
-    title: 'Conectado a tu catálogo y reglas reales',
+    title: 'Conectado a tu tienda, ERP y stock real',
     description:
-      'Consulta precios, códigos SKU, especificaciones técnicas y disponibilidad directamente desde tu base de datos — cero respuestas inventadas.',
+      'Sincronización automática con Bsale, Shopify, WooCommerce, Defontana, Google Sheets o exportaciones de tu ERP — precios y stock siempre al día, sin subir Excels a mano.',
     icon: `<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>`,
   },
   {
@@ -20,13 +34,13 @@ const capabilities = [
   {
     title: 'Derivación inteligente a tu equipo humano',
     description:
-      'Cuando un cliente está listo para comprar, pide volumen o requiere atención especial, pausa la IA y avisa al instante a tu vendedor con el resumen.',
+      'Cuando un cliente está listo para comprar, pide volumen o requiere atención especial, pausa la IA, avisa al instante a tu vendedor con el resumen y se reactiva sola tras la atención.',
     icon: `<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path stroke-linecap="round" stroke-linejoin="round" d="m16 11 2 2 4-4"/></svg>`,
   },
   {
-    title: 'Inteligencia comercial y reportes claros',
+    title: 'Portal Privado del Dueño con ROI e IA en vivo',
     description:
-      'Registra qué productos cotizan más tus clientes, en qué horarios escriben y cuántas oportunidades se atienden fuera de horario laboral.',
+      'Panel móvil exclusivo para tu empresa: dinero cotizado en CLP, ventas rescatadas fuera de horario, productos más pedidos, demanda perdida sin stock y resumen ejecutivo generado por IA.',
     icon: `<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3v18h18"/><path stroke-linecap="round" stroke-linejoin="round" d="m19 9-5 5-4-4-3 3"/></svg>`,
   },
 ];
@@ -108,15 +122,31 @@ const pipelineSteps = [
           href={WHATSAPP_LIVE_BOT_URL}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#D4FF00] hover:bg-[#CCFF00] text-[#070B14] font-heading font-extrabold text-sm transition-all duration-200 shadow-[0_0_28px_rgba(212,255,0,0.28)] hover:-translate-y-0.5"
+          class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#D4FF00] hover:bg-[#CCFF00] text-[#070B14] font-heading font-extrabold text-sm transition-all duration-200 shadow-[0_0_28px_rgba(212,255,0,0.28)] hover:-translate-y-0.5"
         >
-          <span>⚡ Probar el Agente IA ahora en WhatsApp</span>
+          <span>⚡ Demo Eléctrico</span>
+        </a>
+        <a
+          href={WHATSAPP_AUTO_DEMO_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-sky-400/15 hover:bg-sky-400/25 border border-sky-400/40 text-sky-200 font-heading font-bold text-sm transition-colors"
+        >
+          <span>🚗 Demo Automotora</span>
+        </a>
+        <a
+          href={WHATSAPP_CLINIC_DEMO_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-teal-400/15 hover:bg-teal-400/25 border border-teal-400/40 text-teal-200 font-heading font-bold text-sm transition-colors"
+        >
+          <span>🦷 Demo Clínica</span>
         </a>
         <a
           href={WHATSAPP_DEMO_URL}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/5 hover:bg-white/10 border border-slate-700 text-white font-heading font-bold text-sm transition-colors"
+          class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/5 hover:bg-white/10 border border-slate-700 text-white font-heading font-bold text-sm transition-colors"
         >
           <span>Implementar en mi empresa →</span>
         </a>
@@ -222,6 +252,23 @@ const pipelineSteps = [
                 </div>
               </div>
             ))}
+          </div>
+
+          <!-- Real Integrations Strip -->
+          <div class="rounded-2xl bg-[#0D1321] border border-slate-800/90 p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#D4FF00]">
+                Integraciones de Stock, E-Commerce &amp; ERP
+              </p>
+              <span class="text-[11px] font-semibold text-slate-400">Sync automático</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              {integrations.map((tool) => (
+                <span class="px-3 py-1 rounded-full bg-[#131B2E] border border-slate-700/80 text-xs font-semibold text-slate-200">
+                  {tool}
+                </span>
+              ))}
+            </div>
           </div>
 
           <!-- Dedicated Showcase Card (Ready for Real Video & Live Demo) -->
