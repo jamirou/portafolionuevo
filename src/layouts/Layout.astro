@@ -253,6 +253,94 @@ const schemaMarkup = JSON.stringify({
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
       }
+
+      // 60fps Smooth 3D Scroll-Zoom Backdrop & Perspective Engine
+      if (!prefersReducedMotion) {
+        const heroStage = document.getElementById('hero-3d-stage');
+        const heroGrid = document.querySelector<HTMLElement>('[data-scroll-3d="hero-grid"]');
+        const heroMonolith = document.querySelector<HTMLElement>('[data-scroll-3d="hero-monolith"]');
+        const heroBars = document.querySelector<HTMLElement>('[data-scroll-3d="hero-bars"]');
+        const heroCard = document.querySelector<HTMLElement>('[data-scroll-3d="hero-card"]');
+        const aiSection = document.getElementById('ia');
+        const aiPrism = document.querySelector<HTMLElement>('[data-scroll-3d="ai-prism"]');
+        const aiVideoStage = document.querySelector<HTMLElement>('[data-scroll-3d="ai-video-stage"]');
+
+        let currentY = window.scrollY;
+        let targetY = window.scrollY;
+        let rafId = 0;
+
+        const clamp = (v: number, min: number, max: number) => Math.max(min, Math.min(max, v));
+
+        const render3d = () => {
+          currentY += (targetY - currentY) * 0.14;
+          const vh = window.innerHeight || 800;
+
+          if (heroStage) {
+            const heroH = Math.max(heroStage.offsetHeight, vh);
+            const p = clamp(currentY / heroH, 0, 1.25);
+
+            if (heroGrid) {
+              const gridScale = 1 + p * 0.45;
+              const gridTilt = 14 + p * 22;
+              heroGrid.style.transform = `perspective(1200px) rotateX(${gridTilt.toFixed(2)}deg) scale(${gridScale.toFixed(3)}) translate3d(0, ${(p * 54).toFixed(1)}px, 0)`;
+            }
+            if (heroMonolith) {
+              const mScale = 0.92 + p * 0.72;
+              const mRotZ = -4 + p * 14;
+              const mRotX = p * 18;
+              heroMonolith.style.transform = `translate3d(-50%, calc(-50% + ${(p * 70).toFixed(1)}px), 0) perspective(1100px) rotateX(${mRotX.toFixed(2)}deg) rotateZ(${mRotZ.toFixed(2)}deg) scale(${mScale.toFixed(3)})`;
+            }
+            if (heroBars) {
+              const bScale = 1 + p * 0.42;
+              heroBars.style.transform = `translate3d(${(-p * 28).toFixed(1)}px, ${(p * 42).toFixed(1)}px, 0) scale(${bScale.toFixed(3)}) rotate(${(-p * 6).toFixed(2)}deg)`;
+            }
+            if (heroCard) {
+              const cRotX = p * 5;
+              const cRotY = -p * 3.5;
+              const cScale = 1 - p * 0.03;
+              heroCard.style.transform = `perspective(1200px) rotateX(${cRotX.toFixed(2)}deg) rotateY(${cRotY.toFixed(2)}deg) translate3d(0, ${(-p * 16).toFixed(1)}px, 0) scale(${cScale.toFixed(3)})`;
+            }
+          }
+
+          if (aiSection) {
+            const rect = aiSection.getBoundingClientRect();
+            // Progress 0 when section enters viewport bottom -> 1 as user scrolls through section
+            const rawP = (vh - rect.top) / (vh + rect.height * 0.7);
+            const ap = clamp(rawP, 0, 1.2);
+
+            if (aiPrism) {
+              const pScale = 0.72 + ap * 0.92;
+              const pRotZ = ap * 38;
+              const pRotX = 12 - ap * 18;
+              aiPrism.style.transform = `translate3d(-50%, calc(-50% + ${((ap - 0.5) * 90).toFixed(1)}px), 0) perspective(1200px) rotateX(${pRotX.toFixed(2)}deg) rotateZ(${pRotZ.toFixed(2)}deg) scale(${pScale.toFixed(3)})`;
+            }
+            if (aiVideoStage) {
+              // Unfurls cleanly from subtle 3D tilt (8deg) to crisp flat (0deg) as it centers
+              const enterP = clamp((vh - rect.top) / (vh * 0.78), 0, 1);
+              const vRotX = (1 - enterP) * 9;
+              const vScale = 0.93 + enterP * 0.07;
+              aiVideoStage.style.transform = `perspective(1400px) rotateX(${vRotX.toFixed(2)}deg) scale(${vScale.toFixed(3)})`;
+            }
+          }
+
+          if (Math.abs(targetY - currentY) > 0.35) {
+            rafId = window.requestAnimationFrame(render3d);
+          } else {
+            rafId = 0;
+          }
+        };
+
+        const requestRender = () => {
+          targetY = window.scrollY;
+          if (!rafId) {
+            rafId = window.requestAnimationFrame(render3d);
+          }
+        };
+
+        window.addEventListener('scroll', requestRender, { passive: true });
+        window.addEventListener('resize', requestRender, { passive: true });
+        render3d();
+      }
     </script>
   </body>
 </html>

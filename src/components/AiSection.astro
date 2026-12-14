@@ -67,9 +67,27 @@ const pipelineSteps = [
 ];
 ---
 
-<section id="ia" class="scroll-mt-20 relative bg-[#070B14] text-white py-20 sm:py-28 overflow-hidden">
-  <!-- Subtle Glow -->
-  <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+<section id="ia" class="scroll-mt-20 relative bg-[#070B14] text-white py-20 sm:py-28 overflow-hidden" style="perspective: 1400px;">
+  <!-- 3D Scroll-Expanding Geometric Prism Backdrop -->
+  <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+    <div
+      data-scroll-3d="ai-prism"
+      class="absolute left-1/2 top-[34%] -translate-x-1/2 -translate-y-1/2 w-[720px] sm:w-[980px] h-[720px] sm:h-[980px] will-change-transform flex items-center justify-center"
+    >
+      <svg viewBox="0 0 800 800" fill="none" class="w-full h-full opacity-50">
+        <defs>
+          <radialGradient id="aiPrismGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#D4FF00" stop-opacity="0.20" />
+            <stop offset="48%" stop-color="#A855F7" stop-opacity="0.12" />
+            <stop offset="100%" stop-color="#070B14" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <circle cx="400" cy="400" r="360" fill="url(#aiPrismGlow)" />
+        <polygon points="400,65 690,232 690,568 400,735 110,568 110,232" stroke="#D4FF00" stroke-opacity="0.20" stroke-width="1.5" />
+        <polygon points="400,150 616,275 616,525 400,650 184,525 184,275" stroke="#38BDF8" stroke-opacity="0.24" stroke-width="1.5" stroke-dasharray="8 10" />
+        <circle cx="400" cy="400" r="170" stroke="#A855F7" stroke-opacity="0.22" stroke-width="1.2" />
+      </svg>
+    </div>
     <div class="absolute top-1/2 -left-32 -translate-y-1/2 w-[420px] h-[420px] rounded-full bg-[#D4FF00]/8 blur-[130px]"></div>
     <div class="absolute bottom-0 right-0 w-[380px] h-[380px] rounded-full bg-blue-500/8 blur-[120px]"></div>
   </div>
@@ -84,7 +102,10 @@ const pipelineSteps = [
         </h2>
       </div>
 
-      <div class="relative group rounded-3xl p-1.5 sm:p-2 bg-gradient-to-br from-[#D4FF00]/40 via-purple-500/25 to-emerald-400/30 shadow-[0_32px_95px_rgba(0,0,0,0.65)]">
+      <div
+        data-scroll-3d="ai-video-stage"
+        class="relative group rounded-3xl p-1.5 sm:p-2 bg-gradient-to-br from-[#D4FF00]/40 via-purple-500/25 to-emerald-400/30 shadow-[0_32px_95px_rgba(0,0,0,0.65)] will-change-transform"
+      >
         <div class="relative rounded-[20px] overflow-hidden bg-[#060913] aspect-video">
           <video
             id="jmkt-demo-video"

@@ -42,15 +42,47 @@ const metrics = [
 ];
 ---
 
-<section class="relative bg-[#070B14] text-white overflow-hidden">
-  <!-- Ambient Background Lighting & Grid -->
-  <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+<section id="hero-3d-stage" class="relative bg-[#070B14] text-white overflow-hidden" style="perspective: 1400px;">
+  <!-- 3D Scroll-Zoom Ambient Background Stage -->
+  <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+    <!-- Layer 1: 3D Tilted Perspective Grid that expands behind on scroll -->
+    <div
+      data-scroll-3d="hero-grid"
+      class="absolute -inset-24 origin-center will-change-transform opacity-[0.12]"
+      style="background-image: linear-gradient(to right, rgba(212,255,0,0.32) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.28) 1px, transparent 1px); background-size: 64px 64px; mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 35%, transparent 90%); -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 35%, transparent 90%);"
+    ></div>
+
+    <!-- Layer 2: Expanding 3D Geometric JMKT Monolith & Orbital Halo behind content -->
+    <div
+      data-scroll-3d="hero-monolith"
+      class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[780px] sm:w-[980px] h-[780px] sm:h-[980px] will-change-transform flex items-center justify-center"
+    >
+      <svg viewBox="0 0 800 800" fill="none" class="w-full h-full opacity-55">
+        <defs>
+          <radialGradient id="jmkt3dGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#D4FF00" stop-opacity="0.22" />
+            <stop offset="52%" stop-color="#38BDF8" stop-opacity="0.10" />
+            <stop offset="100%" stop-color="#070B14" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="jmktBarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#D4FF00" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.08" />
+          </linearGradient>
+        </defs>
+        <circle cx="400" cy="400" r="360" fill="url(#jmkt3dGlow)" />
+        <circle cx="400" cy="400" r="290" stroke="#D4FF00" stroke-opacity="0.16" stroke-width="1.5" stroke-dasharray="10 14" />
+        <circle cx="400" cy="400" r="210" stroke="#38BDF8" stroke-opacity="0.18" stroke-width="1.2" />
+        <!-- Oversized Sculptural JMKT 3-Bar Emblem -->
+        <g transform="translate(215 240)">
+          <path d="M126 10H358L318 82H86L126 10Z" fill="url(#jmktBarGrad)" stroke="#D4FF00" stroke-opacity="0.35" stroke-width="1.5" />
+          <path d="M74 114H306L266 186H34L74 114Z" fill="url(#jmktBarGrad)" stroke="#D4FF00" stroke-opacity="0.28" stroke-width="1.5" />
+          <path d="M22 218H254L214 290H-18L22 218Z" fill="url(#jmktBarGrad)" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="1.5" />
+        </g>
+      </svg>
+    </div>
+
     <div class="absolute -top-24 -right-24 w-[520px] h-[520px] rounded-full bg-[#D4FF00]/10 blur-[140px]"></div>
     <div class="absolute bottom-0 left-1/4 w-[420px] h-[420px] rounded-full bg-blue-600/10 blur-[130px]"></div>
-    <div
-      class="absolute inset-0 opacity-[0.04]"
-      style="background-image: linear-gradient(to right, #94A3B8 1px, transparent 1px), linear-gradient(to bottom, #94A3B8 1px, transparent 1px); background-size: 56px 56px;"
-    ></div>
   </div>
 
   <!-- Main Hero Grid -->
@@ -99,20 +131,24 @@ const metrics = [
 
       <!-- Right Column: B2B AI System Performance Card -->
       <div class="lg:col-span-6 relative">
-        <!-- Giant Geometric Electric-Lime Accent Bars Behind Card -->
+        <!-- Giant Geometric Electric-Lime Accent Bars Behind Card (expands on scroll) -->
         <svg
+          data-scroll-3d="hero-bars"
           viewBox="0 0 260 200"
           fill="none"
           aria-hidden="true"
-          class="hidden sm:block absolute -top-10 -left-8 w-64 h-auto opacity-90 pointer-events-none select-none"
+          class="hidden sm:block absolute -top-10 -left-8 w-64 h-auto opacity-90 pointer-events-none select-none will-change-transform"
         >
           <path d="M90 10H235L210 56H65L90 10Z" fill="#D4FF00" />
           <path d="M58 72H203L178 118H33L58 72Z" fill="#D4FF00" opacity="0.88" />
           <path d="M26 134H171L146 180H1L26 134Z" fill="#D4FF00" opacity="0.72" />
         </svg>
 
-        <!-- Dashboard Card -->
-        <div class="relative z-10 rounded-3xl bg-[#131B2E]/95 backdrop-blur-xl border border-slate-800 p-6 sm:p-7 shadow-[0_25px_70px_rgba(0,0,0,0.65)]">
+        <!-- Dashboard Card (3D depth lift on scroll) -->
+        <div
+          data-scroll-3d="hero-card"
+          class="relative z-10 rounded-3xl bg-[#131B2E]/95 backdrop-blur-xl border border-slate-800 p-6 sm:p-7 shadow-[0_25px_70px_rgba(0,0,0,0.65)] will-change-transform"
+        >
           <!-- Top Bar -->
           <div class="flex items-center justify-between pb-5 border-b border-slate-800/90">
             <div class="flex items-center gap-3">
