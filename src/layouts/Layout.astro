@@ -254,15 +254,23 @@ const schemaMarkup = JSON.stringify({
         });
       }
 
-      // 60fps Smooth 3D Scroll-Zoom Backdrop & Perspective Engine
+      // 60fps Futuristic 3D Scroll-Zoom, Rotation & Dynamic Color-Shift Engine
       if (!prefersReducedMotion) {
         const heroStage = document.getElementById('hero-3d-stage');
+        const heroAtmosphere = document.querySelector<HTMLElement>('[data-scroll-3d="hero-atmosphere"]');
         const heroGrid = document.querySelector<HTMLElement>('[data-scroll-3d="hero-grid"]');
+        const heroRingOuter = document.querySelector<HTMLElement>('[data-scroll-3d="hero-ring-outer"]');
         const heroMonolith = document.querySelector<HTMLElement>('[data-scroll-3d="hero-monolith"]');
+        const heroOrb1 = document.querySelector<HTMLElement>('[data-scroll-3d="hero-orb-1"]');
+        const heroOrb2 = document.querySelector<HTMLElement>('[data-scroll-3d="hero-orb-2"]');
         const heroBars = document.querySelector<HTMLElement>('[data-scroll-3d="hero-bars"]');
         const heroCard = document.querySelector<HTMLElement>('[data-scroll-3d="hero-card"]');
+
         const aiSection = document.getElementById('ia');
+        const aiAtmosphere = document.querySelector<HTMLElement>('[data-scroll-3d="ai-atmosphere"]');
+        const aiGrid = document.querySelector<HTMLElement>('[data-scroll-3d="ai-grid"]');
         const aiPrism = document.querySelector<HTMLElement>('[data-scroll-3d="ai-prism"]');
+        const aiPrismInner = document.querySelector<HTMLElement>('[data-scroll-3d="ai-prism-inner"]');
         const aiVideoStage = document.querySelector<HTMLElement>('[data-scroll-3d="ai-video-stage"]');
 
         let currentY = window.scrollY;
@@ -270,6 +278,7 @@ const schemaMarkup = JSON.stringify({
         let rafId = 0;
 
         const clamp = (v: number, min: number, max: number) => Math.max(min, Math.min(max, v));
+        const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
         const render3d = () => {
           currentY += (targetY - currentY) * 0.14;
@@ -277,48 +286,105 @@ const schemaMarkup = JSON.stringify({
 
           if (heroStage) {
             const heroH = Math.max(heroStage.offsetHeight, vh);
-            const p = clamp(currentY / heroH, 0, 1.25);
+            const p = clamp(currentY / heroH, 0, 1.3);
+            const p01 = clamp(p, 0, 1);
 
+            // Dynamic background color shift: Obsidian Navy (#070B14) -> Deep Luminous Cyber-Indigo (#0E1E42)
+            const rBg = Math.round(lerp(7, 14, p01));
+            const gBg = Math.round(lerp(11, 30, p01));
+            const bBg = Math.round(lerp(20, 66, p01));
+            heroStage.style.backgroundColor = `rgb(${rBg}, ${gBg}, ${bBg})`;
+
+            if (heroAtmosphere) {
+              heroAtmosphere.style.opacity = (0.42 + p01 * 0.58).toFixed(3);
+              heroAtmosphere.style.transform = `scale(${(1 + p * 0.45).toFixed(3)}) translate3d(0, ${(-p * 65).toFixed(1)}px, 0)`;
+            }
             if (heroGrid) {
-              const gridScale = 1 + p * 0.45;
-              const gridTilt = 14 + p * 22;
-              heroGrid.style.transform = `perspective(1200px) rotateX(${gridTilt.toFixed(2)}deg) scale(${gridScale.toFixed(3)}) translate3d(0, ${(p * 54).toFixed(1)}px, 0)`;
+              const gridScale = 1.0 + p * 1.05;
+              const gridTilt = 20 + p * 42;
+              const gridRotZ = -p * 14;
+              heroGrid.style.opacity = (0.26 + p01 * 0.34).toFixed(3);
+              heroGrid.style.transform = `perspective(1050px) rotateX(${gridTilt.toFixed(2)}deg) rotateZ(${gridRotZ.toFixed(2)}deg) scale(${gridScale.toFixed(3)}) translate3d(0, ${(-p * 95).toFixed(1)}px, 0)`;
+            }
+            if (heroRingOuter) {
+              const rScale = 0.92 + p * 1.15;
+              const rRotZ = p * 95;
+              const rRotX = 10 + p * 36;
+              const rRotY = -p * 24;
+              heroRingOuter.style.transform = `translate3d(-50%, calc(-50% - ${(p * 60).toFixed(1)}px), 0) perspective(1100px) rotateX(${rRotX.toFixed(2)}deg) rotateY(${rRotY.toFixed(2)}deg) rotateZ(${rRotZ.toFixed(2)}deg) scale(${rScale.toFixed(3)})`;
             }
             if (heroMonolith) {
-              const mScale = 0.92 + p * 0.72;
-              const mRotZ = -4 + p * 14;
-              const mRotX = p * 18;
-              heroMonolith.style.transform = `translate3d(-50%, calc(-50% + ${(p * 70).toFixed(1)}px), 0) perspective(1100px) rotateX(${mRotX.toFixed(2)}deg) rotateZ(${mRotZ.toFixed(2)}deg) scale(${mScale.toFixed(3)})`;
+              const mScale = 0.88 + p * 1.25;
+              const mRotZ = -8 - p * 68;
+              const mRotX = p * 32;
+              const mRotY = p * 22;
+              heroMonolith.style.transform = `translate3d(-50%, calc(-50% - ${(p * 95).toFixed(1)}px), 0) perspective(1100px) rotateX(${mRotX.toFixed(2)}deg) rotateY(${mRotY.toFixed(2)}deg) rotateZ(${mRotZ.toFixed(2)}deg) scale(${mScale.toFixed(3)})`;
+            }
+            if (heroOrb1) {
+              heroOrb1.style.transform = `translate3d(${(-p * 140).toFixed(1)}px, ${(p * 90).toFixed(1)}px, 0) scale(${(1 + p * 0.5).toFixed(3)})`;
+            }
+            if (heroOrb2) {
+              heroOrb2.style.transform = `translate3d(${(p * 130).toFixed(1)}px, ${(-p * 110).toFixed(1)}px, 0) scale(${(1 + p * 0.55).toFixed(3)})`;
             }
             if (heroBars) {
-              const bScale = 1 + p * 0.42;
-              heroBars.style.transform = `translate3d(${(-p * 28).toFixed(1)}px, ${(p * 42).toFixed(1)}px, 0) scale(${bScale.toFixed(3)}) rotate(${(-p * 6).toFixed(2)}deg)`;
+              const bScale = 1 + p * 0.62;
+              heroBars.style.transform = `translate3d(${(-p * 42).toFixed(1)}px, ${(-p * 55).toFixed(1)}px, 0) scale(${bScale.toFixed(3)}) rotate(${(-p * 16).toFixed(2)}deg)`;
             }
             if (heroCard) {
-              const cRotX = p * 5;
-              const cRotY = -p * 3.5;
-              const cScale = 1 - p * 0.03;
-              heroCard.style.transform = `perspective(1200px) rotateX(${cRotX.toFixed(2)}deg) rotateY(${cRotY.toFixed(2)}deg) translate3d(0, ${(-p * 16).toFixed(1)}px, 0) scale(${cScale.toFixed(3)})`;
+              const cRotX = p * 8;
+              const cRotY = -p * 6;
+              const cScale = 1 - p * 0.04;
+              heroCard.style.transform = `perspective(1200px) rotateX(${cRotX.toFixed(2)}deg) rotateY(${cRotY.toFixed(2)}deg) translate3d(0, ${(-p * 28).toFixed(1)}px, 0) scale(${cScale.toFixed(3)})`;
             }
           }
 
           if (aiSection) {
             const rect = aiSection.getBoundingClientRect();
-            // Progress 0 when section enters viewport bottom -> 1 as user scrolls through section
-            const rawP = (vh - rect.top) / (vh + rect.height * 0.7);
-            const ap = clamp(rawP, 0, 1.2);
+            const rawP = (vh - rect.top) / (vh + rect.height * 0.65);
+            const ap = clamp(rawP, 0, 1.25);
+            const ap01 = clamp(ap, 0, 1);
 
+            // Dynamic background color shift across section: Obsidian (#070B14) -> Cyber Violet (#141136) -> Deep Emerald (#072227)
+            let rAi = 7, gAi = 11, bAi = 20;
+            if (ap01 < 0.5) {
+              const t = ap01 * 2;
+              rAi = Math.round(lerp(7, 22, t));
+              gAi = Math.round(lerp(11, 18, t));
+              bAi = Math.round(lerp(20, 58, t));
+            } else {
+              const t = (ap01 - 0.5) * 2;
+              rAi = Math.round(lerp(22, 8, t));
+              gAi = Math.round(lerp(18, 36, t));
+              bAi = Math.round(lerp(58, 44, t));
+            }
+            aiSection.style.backgroundColor = `rgb(${rAi}, ${gAi}, ${bAi})`;
+
+            if (aiAtmosphere) {
+              aiAtmosphere.style.opacity = (0.35 + Math.sin(ap01 * Math.PI) * 0.65).toFixed(3);
+              aiAtmosphere.style.transform = `scale(${(0.95 + ap * 0.55).toFixed(3)}) rotate(${((ap - 0.5) * 26).toFixed(2)}deg)`;
+            }
+            if (aiGrid) {
+              aiGrid.style.opacity = (0.18 + Math.sin(ap01 * Math.PI) * 0.34).toFixed(3);
+              aiGrid.style.transform = `perspective(1000px) rotateX(${(18 + ap * 44).toFixed(2)}deg) rotateZ(${((ap - 0.5) * 20).toFixed(2)}deg) scale(${(0.95 + ap * 0.95).toFixed(3)}) translate3d(0, ${((0.5 - ap) * 110).toFixed(1)}px, 0)`;
+            }
             if (aiPrism) {
-              const pScale = 0.72 + ap * 0.92;
-              const pRotZ = ap * 38;
-              const pRotX = 12 - ap * 18;
-              aiPrism.style.transform = `translate3d(-50%, calc(-50% + ${((ap - 0.5) * 90).toFixed(1)}px), 0) perspective(1200px) rotateX(${pRotX.toFixed(2)}deg) rotateZ(${pRotZ.toFixed(2)}deg) scale(${pScale.toFixed(3)})`;
+              const pScale = 0.68 + ap * 1.35;
+              const pRotZ = ap * 115;
+              const pRotX = 24 - ap * 42;
+              const pRotY = -18 + ap * 36;
+              aiPrism.style.transform = `translate3d(-50%, calc(-50% + ${((0.45 - ap) * 140).toFixed(1)}px), 0) perspective(1100px) rotateX(${pRotX.toFixed(2)}deg) rotateY(${pRotY.toFixed(2)}deg) rotateZ(${pRotZ.toFixed(2)}deg) scale(${pScale.toFixed(3)})`;
+            }
+            if (aiPrismInner) {
+              const iScale = 0.72 + ap * 1.15;
+              const iRotZ = -ap * 145;
+              const iRotX = -16 + ap * 38;
+              const iRotY = 20 - ap * 34;
+              aiPrismInner.style.transform = `translate3d(-50%, calc(-50% + ${((0.45 - ap) * 90).toFixed(1)}px), 0) perspective(1100px) rotateX(${iRotX.toFixed(2)}deg) rotateY(${iRotY.toFixed(2)}deg) rotateZ(${iRotZ.toFixed(2)}deg) scale(${iScale.toFixed(3)})`;
             }
             if (aiVideoStage) {
-              // Unfurls cleanly from subtle 3D tilt (8deg) to crisp flat (0deg) as it centers
-              const enterP = clamp((vh - rect.top) / (vh * 0.78), 0, 1);
-              const vRotX = (1 - enterP) * 9;
-              const vScale = 0.93 + enterP * 0.07;
+              const enterP = clamp((vh - rect.top) / (vh * 0.72), 0, 1);
+              const vRotX = (1 - enterP) * 16;
+              const vScale = 0.88 + enterP * 0.12;
               aiVideoStage.style.transform = `perspective(1400px) rotateX(${vRotX.toFixed(2)}deg) scale(${vScale.toFixed(3)})`;
             }
           }

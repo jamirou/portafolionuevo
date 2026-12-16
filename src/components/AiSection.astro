@@ -68,28 +68,59 @@ const pipelineSteps = [
 ---
 
 <section id="ia" class="scroll-mt-20 relative bg-[#070B14] text-white py-20 sm:py-28 overflow-hidden" style="perspective: 1400px;">
-  <!-- 3D Scroll-Expanding Geometric Prism Backdrop -->
+  <!-- 3D Scroll-Expanding & Color-Shifting Futuristic Prism Backdrop -->
   <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+    <!-- Dynamic Color Shift Wash (transitions from deep obsidian -> electric indigo/violet -> luminous cyber-emerald) -->
+    <div
+      data-scroll-3d="ai-atmosphere"
+      class="absolute inset-0 will-change-transform"
+      style="background: radial-gradient(ellipse 90% 65% at 50% 35%, rgba(168,85,247,0.26) 0%, rgba(56,189,248,0.16) 45%, rgba(7,11,20,0) 80%); opacity: 0.35;"
+    ></div>
+
+    <!-- 3D Tilted Cyber Floor Grid -->
+    <div
+      data-scroll-3d="ai-grid"
+      class="absolute -inset-32 origin-center will-change-transform"
+      style="opacity: 0.22; background-image: linear-gradient(to right, rgba(168,85,247,0.38) 1px, transparent 1px), linear-gradient(to bottom, rgba(212,255,0,0.32) 1px, transparent 1px); background-size: 64px 64px; mask-image: radial-gradient(ellipse 78% 70% at 50% 42%, #000 30%, transparent 86%); -webkit-mask-image: radial-gradient(ellipse 78% 70% at 50% 42%, #000 30%, transparent 86%);"
+    ></div>
+
+    <!-- Outer 3D Rotating Geometric Prism -->
     <div
       data-scroll-3d="ai-prism"
-      class="absolute left-1/2 top-[34%] -translate-x-1/2 -translate-y-1/2 w-[720px] sm:w-[980px] h-[720px] sm:h-[980px] will-change-transform flex items-center justify-center"
+      class="absolute left-1/2 top-[30%] -translate-x-1/2 -translate-y-1/2 w-[740px] sm:w-[1060px] h-[740px] sm:h-[1060px] will-change-transform flex items-center justify-center"
     >
-      <svg viewBox="0 0 800 800" fill="none" class="w-full h-full opacity-50">
+      <svg viewBox="0 0 800 800" fill="none" class="w-full h-full">
         <defs>
           <radialGradient id="aiPrismGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#D4FF00" stop-opacity="0.20" />
-            <stop offset="48%" stop-color="#A855F7" stop-opacity="0.12" />
+            <stop offset="0%" stop-color="#D4FF00" stop-opacity="0.34" />
+            <stop offset="46%" stop-color="#A855F7" stop-opacity="0.22" />
+            <stop offset="76%" stop-color="#38BDF8" stop-opacity="0.12" />
             <stop offset="100%" stop-color="#070B14" stop-opacity="0" />
           </radialGradient>
         </defs>
-        <circle cx="400" cy="400" r="360" fill="url(#aiPrismGlow)" />
-        <polygon points="400,65 690,232 690,568 400,735 110,568 110,232" stroke="#D4FF00" stroke-opacity="0.20" stroke-width="1.5" />
-        <polygon points="400,150 616,275 616,525 400,650 184,525 184,275" stroke="#38BDF8" stroke-opacity="0.24" stroke-width="1.5" stroke-dasharray="8 10" />
-        <circle cx="400" cy="400" r="170" stroke="#A855F7" stroke-opacity="0.22" stroke-width="1.2" />
+        <circle cx="400" cy="400" r="370" fill="url(#aiPrismGlow)" />
+        <polygon points="400,52 702,226 702,574 400,748 98,574 98,226" stroke="#D4FF00" stroke-opacity="0.48" stroke-width="2.2" />
+        <polygon points="400,122 640,261 640,539 400,678 160,539 160,261" stroke="#38BDF8" stroke-opacity="0.52" stroke-width="2" stroke-dasharray="14 10" />
+        <circle cx="400" cy="400" r="320" stroke="#A855F7" stroke-opacity="0.36" stroke-width="1.5" stroke-dasharray="6 14" />
       </svg>
     </div>
-    <div class="absolute top-1/2 -left-32 -translate-y-1/2 w-[420px] h-[420px] rounded-full bg-[#D4FF00]/8 blur-[130px]"></div>
-    <div class="absolute bottom-0 right-0 w-[380px] h-[380px] rounded-full bg-blue-500/8 blur-[120px]"></div>
+
+    <!-- Inner Counter-Rotating 3D Core Ring -->
+    <div
+      data-scroll-3d="ai-prism-inner"
+      class="absolute left-1/2 top-[30%] -translate-x-1/2 -translate-y-1/2 w-[480px] sm:w-[680px] h-[480px] sm:h-[680px] will-change-transform flex items-center justify-center"
+    >
+      <svg viewBox="0 0 600 600" fill="none" class="w-full h-full">
+        <polygon points="300,40 525,170 525,430 300,560 75,430 75,170" stroke="#A855F7" stroke-opacity="0.55" stroke-width="2" />
+        <circle cx="300" cy="300" r="195" stroke="#D4FF00" stroke-opacity="0.42" stroke-width="1.8" stroke-dasharray="18 12" />
+        <line x1="300" y1="40" x2="300" y2="560" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1" />
+        <line x1="75" y1="170" x2="525" y2="430" stroke="#D4FF00" stroke-opacity="0.22" stroke-width="1" />
+        <line x1="525" y1="170" x2="75" y2="430" stroke="#A855F7" stroke-opacity="0.22" stroke-width="1" />
+      </svg>
+    </div>
+
+    <div class="absolute top-1/2 -left-32 -translate-y-1/2 w-[480px] h-[480px] rounded-full bg-[#D4FF00]/14 blur-[130px]"></div>
+    <div class="absolute bottom-0 right-0 w-[460px] h-[460px] rounded-full bg-purple-500/18 blur-[130px]"></div>
   </div>
 
   <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
