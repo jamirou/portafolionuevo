@@ -37,7 +37,7 @@ const faqs = [
 
 <section id="preguntas" class="py-20 sm:py-28 bg-white">
   <div class="max-w-6xl mx-auto px-4 sm:px-6">
-    <div class="max-w-3xl">
+    <div class="reveal max-w-3xl">
       <div class="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
         Preguntas frecuentes
       </div>
@@ -52,8 +52,11 @@ const faqs = [
 
     <div class="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
       {
-        faqs.map((item) => (
-          <details class="group rounded-2xl border border-slate-200/90 bg-[#f8fafc] open:bg-white open:border-slate-300 transition-colors">
+        faqs.map((item, idx) => (
+          <details
+            style={`--reveal-delay: ${(idx % 2) * 80}ms;`}
+            class="reveal group rounded-2xl border border-slate-200/90 bg-[#f8fafc] open:bg-white open:border-slate-300 transition-all duration-200 hover:border-slate-300"
+          >
             <summary class="flex items-center justify-between gap-4 cursor-pointer list-none p-5 sm:p-6 text-left">
               <span class="text-sm sm:text-base font-bold text-[#070a10] leading-snug">
                 {item.q}
@@ -73,7 +76,7 @@ const faqs = [
     </div>
 
     <!-- Cierre Final CTA -->
-    <div class="mt-16 rounded-[2rem] bg-[#070a10] text-white p-8 sm:p-12 text-center relative overflow-hidden">
+    <div class="reveal-scale mt-16 rounded-[2rem] bg-[#070a10] text-white p-8 sm:p-12 text-center relative overflow-hidden">
       <div class="max-w-2xl mx-auto relative z-10">
         <div class="text-xs font-semibold uppercase tracking-[0.14em] text-[#c4ff00]">
           Comienza esta semana

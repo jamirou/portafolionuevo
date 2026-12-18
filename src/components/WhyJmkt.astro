@@ -41,7 +41,7 @@ const reasons = [
 
 <section class="py-20 sm:py-28 bg-[#f8fafc] border-y border-slate-200/70">
   <div class="max-w-6xl mx-auto px-4 sm:px-6">
-    <div class="max-w-3xl">
+    <div class="reveal max-w-3xl">
       <div class="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
         Por qué elegir JMKT Chile
       </div>
@@ -56,10 +56,11 @@ const reasons = [
 
     <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
       {
-        reasons.map((item) => (
+        reasons.map((item, idx) => (
           <div
+            style={`--reveal-delay: ${(idx % 2) * 100 + Math.floor(idx / 2) * 70}ms;`}
             class:list={[
-              'relative overflow-hidden rounded-3xl p-7 sm:p-8 border transition-transform duration-200 hover:-translate-y-0.5',
+              'reveal relative overflow-hidden rounded-3xl p-7 sm:p-8 border transition-all duration-300 hover:-translate-y-1 hover:shadow-lg',
               item.tone === 'dark'
                 ? 'bg-[#070a10] text-white border-slate-800'
                 : item.tone === 'lime'

@@ -40,34 +40,149 @@ h6 {
   color: #070B14;
 }
 
-/* Smooth Scroll Reveal */
+/* Keyframes estilo SaaS moderno (GPU-accelerated) */
+@keyframes jmkt-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes jmkt-float-slow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes jmkt-stage-cycle-1 {
+  0%, 28% { border-color: rgba(196, 255, 0, 0.55); box-shadow: 0 0 24px -8px rgba(196, 255, 0, 0.35); }
+  36%, 100% { border-color: rgba(30, 41, 59, 1); box-shadow: none; }
+}
+
+@keyframes jmkt-stage-cycle-2 {
+  0%, 31% { border-color: rgba(30, 41, 59, 1); box-shadow: none; }
+  34%, 62% { border-color: rgba(56, 189, 248, 0.55); box-shadow: 0 0 24px -8px rgba(56, 189, 248, 0.35); }
+  70%, 100% { border-color: rgba(30, 41, 59, 1); box-shadow: none; }
+}
+
+@keyframes jmkt-stage-cycle-3 {
+  0%, 64% { border-color: rgba(16, 185, 129, 0.25); box-shadow: none; }
+  68%, 96% { border-color: rgba(16, 185, 129, 0.75); box-shadow: 0 0 26px -6px rgba(16, 185, 129, 0.4); }
+  100% { border-color: rgba(16, 185, 129, 0.25); box-shadow: none; }
+}
+
+@keyframes jmkt-hero-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 @layer components {
+  /* Hero staggered intro */
+  .hero-enter {
+    animation: jmkt-hero-enter 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .hero-enter-2 {
+    animation: jmkt-hero-enter 750ms cubic-bezier(0.16, 1, 0.3, 1) 110ms both;
+  }
+  .hero-enter-3 {
+    animation: jmkt-hero-enter 800ms cubic-bezier(0.16, 1, 0.3, 1) 210ms both;
+  }
+  .hero-enter-4 {
+    animation: jmkt-hero-enter 900ms cubic-bezier(0.16, 1, 0.3, 1) 310ms both;
+  }
+
+  /* Smooth Scroll Reveal */
   .reveal:not(.revealed) {
     opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 600ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
-      transform 600ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+    transform: translate3d(0, 26px, 0);
+    transition: opacity 680ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+      transform 680ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
     will-change: opacity, transform;
   }
 
   .reveal.active:not(.revealed) {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
+  }
+
+  .reveal-scale:not(.revealed) {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.97);
+    transition: opacity 720ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+      transform 720ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+  }
+
+  .reveal-scale.active:not(.revealed) {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  /* Infinite Marquee */
+  .marquee-mask {
+    mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: jmkt-marquee 28s linear infinite;
+    will-change: transform;
+  }
+
+  .marquee-track:hover {
+    animation-play-state: paused;
+  }
+
+  .stage-pulse-1 {
+    animation: jmkt-stage-cycle-1 9s ease-in-out infinite;
+  }
+  .stage-pulse-2 {
+    animation: jmkt-stage-cycle-2 9s ease-in-out infinite;
+  }
+  .stage-pulse-3 {
+    animation: jmkt-stage-cycle-3 9s ease-in-out infinite;
+  }
+
+  .float-slow {
+    animation: jmkt-float-slow 6s ease-in-out infinite;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-
   .reveal:not(.revealed),
-  .reveal.active:not(.revealed) {
-    opacity: 1;
-    transform: none;
-    transition: none;
-    will-change: auto;
+  .reveal.active:not(.revealed),
+  .reveal-scale:not(.revealed),
+  .reveal-scale.active:not(.revealed),
+  .hero-enter,
+  .hero-enter-2,
+  .hero-enter-3,
+  .hero-enter-4,
+  .marquee-track,
+  .stage-pulse-1,
+  .stage-pulse-2,
+  .stage-pulse-3,
+  .float-slow {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+    will-change: auto !important;
   }
 }
 
-/* Hide scrollbars cleanly where used for interactive horizontal tracks */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }

@@ -2,21 +2,33 @@
 const metrics = [
   {
     value: '< 5 seg',
+    countTo: 5,
+    prefix: '< ',
+    suffix: ' seg',
     label: 'Tiempo promedio de respuesta',
     detail: 'Incluso en horarios peak, noches, sábados y feriados.',
   },
   {
     value: '100%',
+    countTo: 100,
+    prefix: '',
+    suffix: '%',
     label: 'Precios verificados en origen',
     detail: 'Cotiza estrictamente desde tu Excel, PDF, Bsale o tienda.',
   },
   {
     value: '+15 hrs',
+    countTo: 15,
+    prefix: '+',
+    suffix: ' hrs',
     label: 'Ahorro semanal por vendedor',
     detail: 'Tu equipo se enfoca en cerrar ventas y despachar, no en repetir precios.',
   },
   {
     value: '$0 CLP',
+    countTo: 0,
+    prefix: '$',
+    suffix: ' CLP',
     label: 'Costo Meta por rescate en 24h',
     detail: 'Seguimiento anti-"visto" automático dentro de la ventana gratuita oficial.',
   },
@@ -41,13 +53,13 @@ const pillars = [
   },
   {
     number: '02',
-    tag: 'Visibilidad y Stock en Vivo',
-    title: 'JMKT Portal & ERP',
+    tag: 'CRM Kanban & Stock en Vivo',
+    title: 'JMKT Portal CRM & ERP',
     description:
-      'Un panel móvil diseñado para dueños y jefes comerciales. Visualiza exactamente cuánto dinero se cotizó, qué buscan tus clientes fuera de horario y mantén el stock sincronizado sin planillas manuales.',
+      'Un CRM visual tipo Kanban pensado para dueños y vendedores en Chile. Arrastra clientes entre etapas, revisa cada chat, mide cuánto vendiste y sincroniza stock en vivo sin planillas manuales.',
     bullets: [
-      'Portal Privado del Dueño con KPIs y gráficos en tiempo real',
-      'Radar de demanda perdida (productos o servicios sin stock)',
+      'Tablero CRM Kanban (Nuevos, Seguimiento, Vendidos, Perdidos)',
+      'Métricas en tiempo real, dinero cotizado y radar de demanda',
       'Sincronización con Bsale, Shopify, WooCommerce, Excel y PDF',
       'Resumen ejecutivo semanal generado por IA',
     ],
@@ -81,9 +93,17 @@ const pillars = [
   <div class="max-w-6xl mx-auto px-4 sm:px-6">
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
       {
-        metrics.map((item) => (
-          <div class="rounded-2xl bg-[#f8fafc] border border-slate-200/80 p-6 transition-colors hover:border-slate-300">
-            <div class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#070a10] font-heading">
+        metrics.map((item, idx) => (
+          <div
+            class="reveal-scale rounded-2xl bg-[#f8fafc] border border-slate-200/80 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-md"
+            style={`--reveal-delay: ${idx * 80}ms;`}
+          >
+            <div
+              class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#070a10] font-heading"
+              data-count-to={item.countTo > 0 ? String(item.countTo) : undefined}
+              data-count-prefix={item.countTo > 0 ? item.prefix : undefined}
+              data-count-suffix={item.countTo > 0 ? item.suffix : undefined}
+            >
               {item.value}
             </div>
             <div class="mt-2 text-sm font-semibold text-[#070a10]">{item.label}</div>
@@ -98,7 +118,7 @@ const pillars = [
 <!-- Suite de 3 Pilares JMKT -->
 <section id="pilares" class="py-20 sm:py-28 bg-white">
   <div class="max-w-6xl mx-auto px-4 sm:px-6">
-    <div class="max-w-3xl">
+    <div class="reveal max-w-3xl">
       <div class="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
         Ecosistema comercial integrado
       </div>
@@ -113,13 +133,14 @@ const pillars = [
 
     <div class="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-6">
       {
-        pillars.map((pillar) => (
+        pillars.map((pillar, idx) => (
           <article
+            style={`--reveal-delay: ${idx * 110}ms;`}
             class:list={[
-              'rounded-3xl p-7 sm:p-8 flex flex-col justify-between border transition-all duration-200',
+              'reveal-scale rounded-3xl p-7 sm:p-8 flex flex-col justify-between border transition-all duration-300 hover:-translate-y-1',
               pillar.dark
                 ? 'bg-[#070a10] text-white border-slate-800 shadow-[0_24px_60px_-20px_rgba(7,10,16,0.45)]'
-                : 'bg-[#f8fafc] text-[#070a10] border-slate-200/90 hover:border-slate-300',
+                : 'bg-[#f8fafc] text-[#070a10] border-slate-200/90 hover:border-slate-300 hover:shadow-lg',
             ]}
           >
             <div>

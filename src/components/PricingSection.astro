@@ -16,7 +16,7 @@ const plans = [
       'Comprensión de texto, notas de voz y fotos de listas',
       'Seguimiento automático anti-"visto" dentro de 24h',
       'Alertas en vivo al dueño sin pausar el agente',
-      'Acceso al Portal Privado del Dueño (móvil y escritorio)',
+      'Portal del Dueño con Tablero CRM Kanban (móvil y escritorio)',
     ],
   },
   {
@@ -63,7 +63,7 @@ const plans = [
 
 <section id="planes" class="py-20 sm:py-28 bg-[#f8fafc] border-t border-slate-200/70">
   <div class="max-w-6xl mx-auto px-4 sm:px-6">
-    <div class="max-w-3xl mx-auto text-center">
+    <div class="reveal max-w-3xl mx-auto text-center">
       <div class="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
         Planes transparentes en pesos chilenos
       </div>
@@ -78,13 +78,14 @@ const plans = [
 
     <div class="mt-14 grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
       {
-        plans.map((plan) => (
+        plans.map((plan, idx) => (
           <div
+            style={`--reveal-delay: ${idx * 110}ms;`}
             class:list={[
-              'rounded-3xl p-7 sm:p-8 flex flex-col justify-between border transition-all',
+              'reveal-scale rounded-3xl p-7 sm:p-8 flex flex-col justify-between border transition-all duration-300',
               plan.featured
-                ? 'bg-[#070a10] text-white border-slate-800 shadow-[0_28px_70px_-24px_rgba(7,10,16,0.55)] lg:-translate-y-2'
-                : 'bg-white text-[#070a10] border-slate-200/90',
+                ? 'bg-[#070a10] text-white border-slate-800 shadow-[0_28px_70px_-24px_rgba(7,10,16,0.55)] lg:-translate-y-2 hover:lg:-translate-y-3'
+                : 'bg-white text-[#070a10] border-slate-200/90 hover:-translate-y-1 hover:shadow-lg',
             ]}
           >
             <div>
@@ -160,7 +161,7 @@ const plans = [
     </div>
 
     <!-- Banner Demo Personalizada -->
-    <div class="mt-10 rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+    <div class="reveal mt-10 rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
       <div class="max-w-2xl">
         <div class="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
           Prueba antes de decidir

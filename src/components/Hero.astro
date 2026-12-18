@@ -1,36 +1,47 @@
 ---
 const waScheduleUrl =
   'https://wa.me/56947185397?text=Hola%20equipo%20JMKT%2C%20quiero%20agendar%20una%20demo%20online%20de%2015%20min%20con%20datos%20reales%20de%20mi%20empresa';
+
+const integrations = [
+  { name: 'WhatsApp Cloud API', desc: 'Canal oficial Meta', dot: '#22c55e' },
+  { name: 'Bsale Chile', desc: 'Stock y precios en vivo', dot: '#38bdf8' },
+  { name: 'Shopify', desc: 'Catálogo e-commerce', dot: '#84cc16' },
+  { name: 'WooCommerce', desc: 'Sincronización web', dot: '#a855f7' },
+  { name: 'Excel & PDF', desc: 'Listas de precios directas', dot: '#f59e0b' },
+  { name: 'Google Sheets', desc: 'Actualización automática', dot: '#10b981' },
+  { name: 'CRM Kanban JMKT', desc: 'Embudo en tu celular', dot: '#c4ff00' },
+];
 ---
 
-<section class="bg-white pt-22 sm:pt-26 pb-12 sm:pb-16 px-3 sm:px-6">
+<section class="bg-white pt-18 sm:pt-26 pb-10 sm:pb-16 px-3 sm:px-6">
   <div class="max-w-6xl mx-auto">
     <!-- Contained High-Contrast Obsidian Hero Card (JMKT Signature) -->
     <div class="relative rounded-[28px] sm:rounded-[36px] bg-[#070a10] text-white overflow-hidden border border-slate-800/80 shadow-[0_30px_90px_rgb(7,10,16,0.22)]">
       <!-- Subtle architectural grid & soft radial highlight -->
       <div
         class="pointer-events-none absolute inset-0 opacity-25"
-        style="background-image: radial-gradient(circle at 50% 0%, rgba(196,255,0,0.22), transparent 55%), linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 100% 100%, 44px 44px, 44px 44px;"
+        style="background-image: radial-gradient(circle at 50% 0%, rgba(196,255,0,0.24), transparent 55%), linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 100% 100%, 44px 44px, 44px 44px;"
       ></div>
 
-      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-12 sm:pt-16 pb-0 text-center">
-        <div class="text-[11px] font-mono uppercase tracking-[0.22em] text-slate-400 mb-4">
-          Sistema comercial IA &middot; WhatsApp Cloud API Oficial
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-10 sm:pt-16 pb-0 text-center">
+        <div class="hero-enter inline-flex items-center gap-2 rounded-full bg-white/[0.05] border border-white/10 px-3.5 py-1 text-[11px] font-mono uppercase tracking-[0.18em] text-slate-300 mb-5">
+          <span class="h-1.5 w-1.5 rounded-full bg-[#c4ff00] animate-pulse"></span>
+          <span>Sistema comercial IA &middot; WhatsApp Oficial</span>
         </div>
 
-        <h1 class="text-3xl sm:text-5xl lg:text-[56px] font-extrabold tracking-tight text-white leading-[1.06] max-w-3xl mx-auto">
+        <h1 class="hero-enter-2 text-3xl sm:text-5xl lg:text-[56px] font-extrabold tracking-tight text-white leading-[1.06] max-w-3xl mx-auto">
           Atiende, cotiza y cierra ventas por WhatsApp las 24 horas<span class="text-[#c4ff00]">.</span>
         </h1>
 
-        <p class="mt-5 text-sm sm:text-base lg:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
-          Entrenamos un agente de IA con tus precios, protocolos y mejores vendedores. Entiende textos, notas de voz y fotos en segundos, retoma clientes en visto y te muestra cada resultado en tu celular.
+        <p class="hero-enter-3 mt-5 text-sm sm:text-base lg:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
+          Entrenamos un agente de IA con tus precios, protocolos y mejores vendedores. Responde textos, notas de voz y fotos en segundos, retoma clientes en visto y ordena tu embudo en un CRM Kanban en tu celular.
         </p>
 
         <!-- Primary & Secondary CTAs -->
-        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <div class="hero-enter-3 mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
           <a
             href="/demo"
-            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#c4ff00] hover:bg-[#d2ff3b] text-[#070a10] font-bold text-sm px-6 py-3.5 transition shadow-lg shadow-[#c4ff00]/15"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#c4ff00] hover:bg-[#d2ff3b] text-[#070a10] font-bold text-sm px-6 py-3.5 transition-all duration-200 hover:-translate-y-0.5 shadow-lg shadow-[#c4ff00]/15"
           >
             <span>Probar Simulador con mi Empresa</span>
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -39,7 +50,7 @@ const waScheduleUrl =
             href={waScheduleUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm px-6 py-3.5 transition"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm px-6 py-3.5 transition-all duration-200 hover:-translate-y-0.5"
           >
             <span>Agendar Demo 15 min</span>
           </a>
@@ -52,9 +63,12 @@ const waScheduleUrl =
           </a>
         </div>
 
-        <!-- Framed Platform Preview Rising from Bottom Edge -->
-        <div class="mt-10 sm:mt-12 max-w-5xl mx-auto">
-          <div class="rounded-t-2xl border border-b-0 border-slate-700/80 bg-[#0d1424] shadow-2xl overflow-hidden text-left">
+        <!-- Framed Animated CRM Kanban Preview Rising from Bottom Edge -->
+        <div class="hero-enter-4 mt-10 sm:mt-12 max-w-5xl mx-auto">
+          <div
+            data-hero-kanban
+            class="rounded-t-2xl border border-b-0 border-slate-700/80 bg-[#0d1424] shadow-2xl overflow-hidden text-left transition-transform duration-150 will-change-transform"
+          >
             <!-- Window Topbar -->
             <div class="px-4 py-2.5 border-b border-slate-800 bg-[#0b101d] flex items-center justify-between gap-4">
               <div class="flex items-center gap-1.5">
@@ -63,20 +77,23 @@ const waScheduleUrl =
                 <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
               </div>
               <div class="text-[11px] font-mono text-slate-400 truncate">
-                Plataforma JMKT &mdash; Embudo Comercial y Portal en Tiempo Real
+                Portal del Dueño JMKT &mdash; Tablero CRM Kanban en Vivo
               </div>
               <span class="hidden sm:inline-flex items-center gap-1.5 text-[10px] font-mono text-[#c4ff00]">
-                <span class="h-1.5 w-1.5 rounded-full bg-[#c4ff00]"></span>
-                IA Operativa 24/7
+                <span class="h-1.5 w-1.5 rounded-full bg-[#c4ff00] animate-pulse"></span>
+                Sincronizado 24/7
               </span>
             </div>
 
-            <!-- 3-Column Live Pipeline Mockup -->
+            <!-- 3-Column Live Animated Pipeline Mockup -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3 p-4 sm:p-5 bg-[#0b1120]">
               <!-- Stage 1 -->
-              <div class="rounded-xl border border-slate-800 bg-[#0f172a] p-3.5 space-y-2.5">
+              <div class="stage-pulse-1 rounded-xl border border-slate-800 bg-[#0f172a] p-3.5 space-y-2.5 transition-all">
                 <div class="flex items-center justify-between text-[11px] font-semibold">
-                  <span class="text-slate-300">01 &middot; Atención IA Instantánea</span>
+                  <span class="inline-flex items-center gap-1.5 text-slate-300">
+                    <span class="h-2 w-2 rounded-full bg-[#c4ff00]"></span>
+                    01 &middot; Atención IA
+                  </span>
                   <span class="font-mono text-[10px] text-[#c4ff00]">&lt; 3 seg</span>
                 </div>
                 <div class="rounded-lg border border-slate-800 bg-[#0b1120] p-3 space-y-1.5">
@@ -95,9 +112,12 @@ const waScheduleUrl =
               </div>
 
               <!-- Stage 2 -->
-              <div class="rounded-xl border border-slate-800 bg-[#0f172a] p-3.5 space-y-2.5">
+              <div class="stage-pulse-2 rounded-xl border border-slate-800 bg-[#0f172a] p-3.5 space-y-2.5 transition-all">
                 <div class="flex items-center justify-between text-[11px] font-semibold">
-                  <span class="text-slate-300">02 &middot; Calificación y Seguimiento</span>
+                  <span class="inline-flex items-center gap-1.5 text-slate-300">
+                    <span class="h-2 w-2 rounded-full bg-sky-400"></span>
+                    02 &middot; En Seguimiento
+                  </span>
                   <span class="font-mono text-[10px] text-sky-400">Anti-visto</span>
                 </div>
                 <div class="rounded-lg border border-slate-800 bg-[#0b1120] p-3 space-y-1.5">
@@ -106,7 +126,7 @@ const waScheduleUrl =
                     <span class="text-[10px] font-mono text-slate-400">Domingo</span>
                   </div>
                   <p class="text-[11px] text-slate-400 leading-snug">
-                    Paciente nuevo orientado por evaluación de implantes y convenio Isapre.
+                    Paciente orientado por evaluación de implantes y convenio Isapre.
                   </p>
                   <div class="flex items-center justify-between pt-1">
                     <span class="text-[10px] font-mono text-sky-400">Protocolo clínico</span>
@@ -116,10 +136,13 @@ const waScheduleUrl =
               </div>
 
               <!-- Stage 3 -->
-              <div class="rounded-xl border border-slate-800 bg-[#0f172a] p-3.5 space-y-2.5">
+              <div class="stage-pulse-3 rounded-xl border border-emerald-500/30 bg-[#0f172a] p-3.5 space-y-2.5 transition-all">
                 <div class="flex items-center justify-between text-[11px] font-semibold">
-                  <span class="text-slate-300">03 &middot; Aviso al Dueño y Portal</span>
-                  <span class="font-mono text-[10px] text-emerald-400">Sin pausar IA</span>
+                  <span class="inline-flex items-center gap-1.5 text-slate-200">
+                    <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+                    03 &middot; Venta / Cierre
+                  </span>
+                  <span class="font-mono text-[10px] text-emerald-400">CRM Kanban</span>
                 </div>
                 <div class="rounded-lg border border-emerald-500/30 bg-emerald-950/20 p-3 space-y-1.5">
                   <div class="flex items-center justify-between text-xs font-semibold text-white">
@@ -127,10 +150,10 @@ const waScheduleUrl =
                     <span class="text-[10px] font-mono text-emerald-400">Lead listo</span>
                   </div>
                   <p class="text-[11px] text-slate-300 leading-snug">
-                    SUV 2024 ($12.890.000) · Pie 20% + foto de auto en parte de pago recibida.
+                    SUV 2024 ($12.890.000) &middot; Pie 20% + foto de auto en parte de pago recibida.
                   </p>
                   <div class="flex items-center justify-between pt-1">
-                    <span class="text-[10px] font-mono text-emerald-400">Resumen enviado al dueño</span>
+                    <span class="text-[10px] font-mono text-emerald-400">Movido a Cerrado</span>
                     <span class="text-[11px] font-bold text-[#c4ff00]">Visita mañana</span>
                   </div>
                 </div>
@@ -141,23 +164,31 @@ const waScheduleUrl =
       </div>
     </div>
 
-    <!-- Clean Compatibility & Trust Strip (100% Honest) -->
-    <div class="mt-10 sm:mt-12 text-center space-y-5">
-      <p class="text-xs font-mono uppercase tracking-[0.18em] text-slate-500">
-        Conectado con las herramientas que ya usan las PyMEs en Chile
-      </p>
-      <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-xs sm:text-sm font-semibold text-slate-500">
-        <span class="text-slate-800">WhatsApp Cloud API (Meta)</span>
-        <span class="text-slate-300">&middot;</span>
-        <span class="text-slate-800">Bsale Chile</span>
-        <span class="text-slate-300">&middot;</span>
-        <span class="text-slate-800">Shopify</span>
-        <span class="text-slate-300">&middot;</span>
-        <span class="text-slate-800">WooCommerce</span>
-        <span class="text-slate-300">&middot;</span>
-        <span class="text-slate-800">Excel &amp; PDF</span>
-        <span class="text-slate-300">&middot;</span>
-        <span class="text-slate-800">Google Sheets</span>
+    <!-- Crystal-Clear Animated Integrations Marquee Strip -->
+    <div class="mt-10 sm:mt-14 space-y-4">
+      <div class="text-center space-y-1">
+        <p class="text-[11px] font-mono uppercase tracking-[0.18em] text-slate-500">
+          Integraciones nativas incluidas
+        </p>
+        <p class="text-xs sm:text-sm text-slate-600">
+          Conectamos tu agente directo con el sistema donde hoy manejas precios, stock o agenda
+        </p>
+      </div>
+
+      <div class="marquee-mask overflow-hidden py-2">
+        <div class="marquee-track gap-3">
+          {
+            [...integrations, ...integrations].map((item) => (
+              <div class="shrink-0 inline-flex items-center gap-3 rounded-2xl border border-slate-200/90 bg-[#f8fafc] hover:bg-white hover:border-slate-300 px-4 py-2.5 shadow-[0_2px_10px_rgb(15,23,42,0.03)] transition-colors">
+                <span class="h-2.5 w-2.5 rounded-full shrink-0" style={`background-color:${item.dot}`}></span>
+                <div class="text-left leading-tight">
+                  <div class="text-xs font-bold text-[#070a10] whitespace-nowrap">{item.name}</div>
+                  <div class="text-[10px] text-slate-500 whitespace-nowrap">{item.desc}</div>
+                </div>
+              </div>
+            ))
+          }
+        </div>
       </div>
     </div>
   </div>
