@@ -14,12 +14,12 @@ import Layout from '../layouts/Layout.astro';
       <div
         id="demo-progress-bar"
         class="h-full bg-[#c4ff00] transition-all duration-500 ease-out"
-        style="width: 25%;"
+        style="width: 20%;"
       ></div>
     </div>
 
     <!-- ================================================================
-         FLUJO EDITORIAL PREGUNTA POR PREGUNTA (01 -> 04)
+         FLUJO EDITORIAL PREGUNTA POR PREGUNTA (01 -> 05)
          ================================================================ -->
     <div id="demo-wizard" class="flex-1 w-full max-w-full flex items-center justify-center px-5 sm:px-8 pt-24 pb-16">
       <div class="w-full min-w-0 max-w-2xl">
@@ -27,7 +27,7 @@ import Layout from '../layouts/Layout.astro';
         <div id="step-1" class="demo-step space-y-7 sm:space-y-8">
           <div class="space-y-3">
             <div class="text-[11px] font-mono uppercase tracking-[0.22em] text-slate-400">
-              01 / 04 &mdash; Identificaci&oacute;n
+              01 / 05 &mdash; Identificaci&oacute;n
             </div>
             <h1 class="text-2xl sm:text-5xl font-semibold tracking-tight text-white leading-[1.14] break-words">
               &iquest;C&oacute;mo se llama tu empresa?
@@ -69,7 +69,7 @@ import Layout from '../layouts/Layout.astro';
         <div id="step-2" class="demo-step hidden space-y-7">
           <div class="space-y-3">
             <div class="text-[11px] font-mono uppercase tracking-[0.22em] text-slate-400">
-              02 / 04 &mdash; Industria
+              02 / 05 &mdash; Industria
             </div>
             <h2 class="text-2xl sm:text-4xl font-semibold tracking-tight text-white leading-[1.15]">
               &iquest;En qu&eacute; rubro opera <span data-company-slot class="text-[#c4ff00]">tu empresa</span>?
@@ -162,11 +162,80 @@ import Layout from '../layouts/Layout.astro';
           </div>
         </div>
 
-        <!-- PASO 03: PRINCIPAL CUELLO DE BOTELLA -->
+        <!-- PASO 03: TAMAÑO DE LA EMPRESA -->
         <div id="step-3" class="demo-step hidden space-y-7">
           <div class="space-y-3">
             <div class="text-[11px] font-mono uppercase tracking-[0.22em] text-slate-400">
-              03 / 04 &mdash; Operaci&oacute;n
+              03 / 05 &mdash; Tama&ntilde;o del equipo
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-semibold tracking-tight text-white leading-[1.15]">
+              &iquest;Cu&aacute;ntas personas trabajan en <span data-company-slot class="text-[#c4ff00]">tu empresa</span>?
+            </h2>
+            <p class="text-sm text-slate-400">
+              Con este dato calibramos el flujo de derivaci&oacute;n, el ahorro de horas y el plan exacto para tu realidad.
+            </p>
+          </div>
+
+          <input id="demo-team-size" type="hidden" value="1_3" />
+          <div id="demo-team-list" class="space-y-2.5">
+            <button type="button" data-team="1_3" class="demo-team-row group w-full text-left flex items-center justify-between gap-4 rounded-xl border border-slate-800/90 bg-slate-950/60 hover:border-slate-600 px-4 py-3.5 transition cursor-pointer">
+              <div class="flex items-start gap-3.5">
+                <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-slate-700 font-mono text-[11px] font-semibold text-slate-300 group-hover:border-[#c4ff00] group-hover:text-[#c4ff00] transition">A</span>
+                <div>
+                  <div class="text-sm font-semibold text-white">1 a 3 personas</div>
+                  <div class="text-xs text-slate-400 mt-0.5">El due&ntilde;o o un equipo peque&ntilde;o atiende directo y necesita recuperar horas</div>
+                </div>
+              </div>
+              <svg class="w-4 h-4 text-slate-600 group-hover:text-[#c4ff00] shrink-0 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+
+            <button type="button" data-team="4_10" class="demo-team-row group w-full text-left flex items-center justify-between gap-4 rounded-xl border border-slate-800/90 bg-slate-950/60 hover:border-slate-600 px-4 py-3.5 transition cursor-pointer">
+              <div class="flex items-start gap-3.5">
+                <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-slate-700 font-mono text-[11px] font-semibold text-slate-300 group-hover:border-[#c4ff00] group-hover:text-[#c4ff00] transition">B</span>
+                <div>
+                  <div class="text-sm font-semibold text-white">4 a 10 personas</div>
+                  <div class="text-xs text-slate-400 mt-0.5">Vendedores o recepci&oacute;n con volumen diario constante por WhatsApp</div>
+                </div>
+              </div>
+              <svg class="w-4 h-4 text-slate-600 group-hover:text-[#c4ff00] shrink-0 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+
+            <button type="button" data-team="11_30" class="demo-team-row group w-full text-left flex items-center justify-between gap-4 rounded-xl border border-slate-800/90 bg-slate-950/60 hover:border-slate-600 px-4 py-3.5 transition cursor-pointer">
+              <div class="flex items-start gap-3.5">
+                <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-slate-700 font-mono text-[11px] font-semibold text-slate-300 group-hover:border-[#c4ff00] group-hover:text-[#c4ff00] transition">C</span>
+                <div>
+                  <div class="text-sm font-semibold text-white">11 a 30 personas</div>
+                  <div class="text-xs text-slate-400 mt-0.5">PyME consolidada que necesita CRM Kanban y stock sincronizado con ERP</div>
+                </div>
+              </div>
+              <svg class="w-4 h-4 text-slate-600 group-hover:text-[#c4ff00] shrink-0 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+
+            <button type="button" data-team="30_plus" class="demo-team-row group w-full text-left flex items-center justify-between gap-4 rounded-xl border border-slate-800/90 bg-slate-950/60 hover:border-slate-600 px-4 py-3.5 transition cursor-pointer">
+              <div class="flex items-start gap-3.5">
+                <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-slate-700 font-mono text-[11px] font-semibold text-slate-300 group-hover:border-[#c4ff00] group-hover:text-[#c4ff00] transition">D</span>
+                <div>
+                  <div class="text-sm font-semibold text-white">M&aacute;s de 30 personas / Varias sucursales</div>
+                  <div class="text-xs text-slate-400 mt-0.5">Alto volumen, derivaci&oacute;n por sucursal/vendedor e integraci&oacute;n ERP en vivo</div>
+                </div>
+              </div>
+              <svg class="w-4 h-4 text-slate-600 group-hover:text-[#c4ff00] shrink-0 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+
+          <div class="pt-1">
+            <button type="button" data-back="2" class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 hover:text-white transition cursor-pointer">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+              <span>Volver</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- PASO 04: PRINCIPAL CUELLO DE BOTELLA -->
+        <div id="step-4" class="demo-step hidden space-y-7">
+          <div class="space-y-3">
+            <div class="text-[11px] font-mono uppercase tracking-[0.22em] text-slate-400">
+              04 / 05 &mdash; Operaci&oacute;n
             </div>
             <h2 class="text-2xl sm:text-4xl font-semibold tracking-tight text-white leading-[1.15]">
               &iquest;Qu&eacute; consume m&aacute;s tiempo hoy en el WhatsApp de <span data-company-slot class="text-[#c4ff00]">tu empresa</span>?
@@ -200,12 +269,12 @@ import Layout from '../layouts/Layout.astro';
           </div>
 
           <div class="flex items-center justify-between pt-2">
-            <button type="button" data-back="2" class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 hover:text-white transition cursor-pointer">
+            <button type="button" data-back="3" class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 hover:text-white transition cursor-pointer">
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
               <span>Volver</span>
             </button>
             <button
-              id="step-3-next"
+              id="step-4-next"
               type="button"
               class="inline-flex items-center gap-2.5 rounded-xl bg-[#c4ff00] hover:bg-[#d2ff3b] text-slate-950 font-bold text-sm px-6 py-3 transition cursor-pointer"
             >
@@ -215,11 +284,11 @@ import Layout from '../layouts/Layout.astro';
           </div>
         </div>
 
-        <!-- PASO 04: CONTACTO OPCIONAL & ACTIVACIÓN -->
-        <div id="step-4" class="demo-step hidden space-y-7">
+        <!-- PASO 05: CONTACTO OPCIONAL & ACTIVACIÓN -->
+        <div id="step-5" class="demo-step hidden space-y-7">
           <div class="space-y-3">
             <div class="text-[11px] font-mono uppercase tracking-[0.22em] text-slate-400">
-              04 / 04 &mdash; Activaci&oacute;n
+              05 / 05 &mdash; Activaci&oacute;n
             </div>
             <h2 class="text-2xl sm:text-4xl font-semibold tracking-tight text-white leading-[1.15]">
               Listo para simular el WhatsApp de <span data-company-slot class="text-[#c4ff00]">tu empresa</span>
@@ -253,7 +322,7 @@ import Layout from '../layouts/Layout.astro';
           <p id="demo-setup-error" class="hidden text-xs text-rose-400"></p>
 
           <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
-            <button type="button" data-back="3" class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 hover:text-white transition cursor-pointer">
+            <button type="button" data-back="4" class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 hover:text-white transition cursor-pointer">
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
               <span>Volver</span>
             </button>
@@ -307,6 +376,18 @@ import Layout from '../layouts/Layout.astro';
           >
             Cambiar empresa
           </button>
+        </div>
+
+        <!-- Diagnóstico Calibrado por Tamaño de Empresa -->
+        <div id="demo-team-diagnosis-card" class="hidden rounded-2xl border border-[#c4ff00]/25 bg-[#0e1714] p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="rounded-full bg-[#c4ff00]/15 border border-[#c4ff00]/40 px-2.5 py-0.5 text-[11px] font-bold text-[#c4ff00]" id="diag-team-badge">Equipo</span>
+              <span class="text-xs font-semibold text-white" id="diag-plan-label">Plan recomendado</span>
+            </div>
+            <span class="text-xs font-mono font-bold text-emerald-300" id="diag-hours-badge">Ahorro estimado</span>
+          </div>
+          <p id="diag-summary-text" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
         </div>
 
         <!-- Ventana Conversacional estilo WhatsApp Dark -->
@@ -420,6 +501,7 @@ import Layout from '../layouts/Layout.astro';
       2: document.getElementById('step-2'),
       3: document.getElementById('step-3'),
       4: document.getElementById('step-4'),
+      5: document.getElementById('step-5'),
       loading: document.getElementById('step-loading'),
     };
 
@@ -429,14 +511,21 @@ import Layout from '../layouts/Layout.astro';
     const rubroKeyInput = document.getElementById('demo-rubro-key');
     const rubroDetailWrap = document.getElementById('demo-rubro-detail-wrap');
     const rubroTextInput = document.getElementById('demo-rubro-text');
+    const teamSizeInput = document.getElementById('demo-team-size');
     const step2Next = document.getElementById('step-2-next');
-    const step3Next = document.getElementById('step-3-next');
+    const step4Next = document.getElementById('step-4-next');
     const contactNameInput = document.getElementById('demo-contact-name');
     const whatsappInput = document.getElementById('demo-whatsapp');
     const setupError = document.getElementById('demo-setup-error');
     const launchBtn = document.getElementById('demo-launch-btn');
     const skipLaunchBtn = document.getElementById('demo-skip-launch-btn');
     const loadingTitle = document.getElementById('loading-title');
+
+    const teamDiagCard = document.getElementById('demo-team-diagnosis-card');
+    const diagTeamBadge = document.getElementById('diag-team-badge');
+    const diagPlanLabel = document.getElementById('diag-plan-label');
+    const diagHoursBadge = document.getElementById('diag-hours-badge');
+    const diagSummaryText = document.getElementById('diag-summary-text');
 
     const recognitionBanner = document.getElementById('demo-recognition-banner');
     const recognitionKicker = document.getElementById('demo-recognition-kicker');
@@ -479,11 +568,11 @@ import Layout from '../layouts/Layout.astro';
         el.classList.toggle('hidden', String(step) !== k);
       });
       if (progressBar) {
-        const pct = step === 'loading' ? 100 : Math.min(100, Number(step) * 25);
+        const pct = step === 'loading' ? 100 : Math.min(100, Number(step) * 20);
         progressBar.style.width = `${pct}%`;
       }
       if (step === 1) companyInput?.focus();
-      if (step === 4) contactNameInput?.focus();
+      if (step === 5) contactNameInput?.focus();
     }
 
     // Pre-cargar ?e=Empresa si viene en la URL
@@ -546,7 +635,23 @@ import Layout from '../layouts/Layout.astro';
       }
     });
 
-    // Paso 3: Prioridades multi-selección limpia
+    // Paso 3: Tamaño del equipo (avanza automático)
+    document.querySelectorAll('.demo-team-row').forEach((row) => {
+      row.addEventListener('click', () => {
+        const val = row.getAttribute('data-team') || '1_3';
+        if (teamSizeInput) teamSizeInput.value = val;
+        document.querySelectorAll('.demo-team-row').forEach((other) => {
+          const active = other === row;
+          other.classList.toggle('border-[#c4ff00]', active);
+          other.classList.toggle('bg-[#c4ff00]/[0.06]', active);
+          other.classList.toggle('border-slate-800/90', !active);
+          other.classList.toggle('bg-slate-950/60', !active);
+        });
+        setTimeout(() => showStep(4), 180);
+      });
+    });
+
+    // Paso 4: Prioridades multi-selección limpia
     document.querySelectorAll('.demo-pain-row').forEach((row) => {
       row.addEventListener('click', () => {
         const pain = row.getAttribute('data-pain') || '';
@@ -572,7 +677,7 @@ import Layout from '../layouts/Layout.astro';
       });
     });
 
-    step3Next?.addEventListener('click', () => showStep(4));
+    step4Next?.addEventListener('click', () => showStep(5));
 
     // Botones Volver
     document.querySelectorAll('[data-back]').forEach((btn) => {
@@ -643,6 +748,7 @@ import Layout from '../layouts/Layout.astro';
             company_name: companyName,
             rubro_key: rubroKeyInput?.value || 'otro_rubro',
             rubro_text: (rubroTextInput?.value || '').trim(),
+            team_size: teamSizeInput?.value || '1_3',
             contact_name: skipContact ? '' : (contactNameInput?.value || '').trim(),
             whatsapp: skipContact ? '' : (whatsappInput?.value || '').trim(),
             pain_points: Array.from(selectedPains),
@@ -670,6 +776,13 @@ import Layout from '../layouts/Layout.astro';
 
         if (welcomeHeadline) welcomeHeadline.textContent = data.welcome_headline || '';
         if (welcomeMessage) welcomeMessage.textContent = data.welcome_message || '';
+        if (teamDiagCard && data.team_diagnosis) {
+          if (diagTeamBadge) diagTeamBadge.textContent = `Equipo: ${data.team_size_label || 'PyME'}`;
+          if (diagPlanLabel) diagPlanLabel.textContent = `${data.recommended_plan || ''} (${data.recommended_price || ''})`;
+          if (diagHoursBadge) diagHoursBadge.textContent = `Ahorro est.: ${data.hours_saved_weekly || ''}`;
+          if (diagSummaryText) diagSummaryText.textContent = data.team_diagnosis;
+          teamDiagCard.classList.remove('hidden');
+        }
         if (chatAgentName) chatAgentName.textContent = data.agent_name || `Asistente · ${companyName}`;
         if (chatInitials) {
           const initials = (data.company_name || companyName)
@@ -708,7 +821,7 @@ import Layout from '../layouts/Layout.astro';
         liveWrap?.classList.remove('hidden');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } catch (err) {
-        showStep(4);
+        showStep(5);
         if (setupError) {
           setupError.textContent = err instanceof Error ? err.message : 'Error de conexión con el servidor.';
           setupError.classList.remove('hidden');
@@ -744,6 +857,7 @@ import Layout from '../layouts/Layout.astro';
             company_name: activeSession.company_name,
             rubro_key: activeSession.vertical,
             rubro_text: activeSession.rubro_display,
+            team_size: activeSession.team_size || teamSizeInput?.value || '1_3',
             pain_points: Array.from(selectedPains),
             message: clean,
             history: chatHistory,

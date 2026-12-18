@@ -142,7 +142,7 @@ const schemaMarkup = JSON.stringify({
 
     <slot name="head" />
   </head>
-  <body class:list={['antialiased', isDark ? 'bg-[#070a10] text-slate-100' : 'bg-[#F3F5FA] text-[#111827]']}>
+  <body class:list={['antialiased', isDark ? 'bg-[#070a10] text-slate-100' : 'bg-[#F4F7F5] text-[#0E1F18]']}>
     <Navbar theme={theme} />
 
     <main>
@@ -267,6 +267,34 @@ const schemaMarkup = JSON.stringify({
           { passive: true }
         );
         updateHeroLift();
+      }
+
+      // Interactive 3D Mouse Parallax on Floating Hero 3D Icons
+      const parallaxEls = document.querySelectorAll<HTMLElement>('[data-parallax-3d]');
+      if (parallaxEls.length > 0 && !prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
+        let px = 0;
+        let py = 0;
+        let pTick = false;
+        const applyParallax = () => {
+          pTick = false;
+          parallaxEls.forEach((el) => {
+            const depth = Number(el.dataset.parallax3d || 18);
+            el.style.marginLeft = `${(px * depth).toFixed(1)}px`;
+            el.style.marginTop = `${(py * depth).toFixed(1)}px`;
+          });
+        };
+        window.addEventListener(
+          'mousemove',
+          (e) => {
+            px = e.clientX / window.innerWidth - 0.5;
+            py = e.clientY / window.innerHeight - 0.5;
+            if (!pTick) {
+              pTick = true;
+              requestAnimationFrame(applyParallax);
+            }
+          },
+          { passive: true }
+        );
       }
 
       // Scroll to Top Button

@@ -8,16 +8,16 @@
   --color-midnight-950: #070B14;
   --color-midnight-900: #0D1321;
   --color-midnight-800: #131B2E;
-  --color-lime-electric: #D4FF00;
-  --color-lime-hover: #CCFF00;
-  --color-ink-900: #111827;
-  --color-surface-light: #F3F5FA;
+  --color-lime-electric: #C4FF00;
+  --color-lime-hover: #D2FF3B;
+  --color-ink-900: #0E1F18;
+  --color-surface-light: #F4F7F5;
 }
 
 html {
   font-family: var(--font-sans);
-  background-color: #F3F5FA;
-  color: #111827;
+  background-color: #F4F7F5;
+  color: #0E1F18;
   scroll-behavior: smooth;
   overflow-x: clip;
 }
@@ -41,11 +41,11 @@ h6 {
 }
 
 ::selection {
-  background-color: #3B63E6;
-  color: #ffffff;
+  background-color: #C4FF00;
+  color: #08241A;
 }
 
-/* Smooth GPU-accelerated motion keyframes */
+/* Lively GPU-accelerated 3D motion keyframes */
 @keyframes jmkt-marquee {
   0% {
     transform: translate3d(0, 0, 0);
@@ -57,28 +57,28 @@ h6 {
 
 @keyframes jmkt-float-a {
   0%, 100% {
-    transform: translate3d(0, 0, 0) rotate(-3deg);
+    transform: translate3d(0, 0, 0) rotate(-5deg) scale(1);
   }
   50% {
-    transform: translate3d(0, -12px, 0) rotate(2deg);
+    transform: translate3d(4px, -16px, 0) rotate(4deg) scale(1.04);
   }
 }
 
 @keyframes jmkt-float-b {
   0%, 100% {
-    transform: translate3d(0, 0, 0) rotate(4deg);
+    transform: translate3d(0, 0, 0) rotate(6deg) scale(1);
   }
   50% {
-    transform: translate3d(0, -14px, 0) rotate(-2deg);
+    transform: translate3d(-6px, -18px, 0) rotate(-4deg) scale(1.05);
   }
 }
 
 @keyframes jmkt-float-c {
   0%, 100% {
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translate3d(0, 0, 0) rotate(-2deg) scale(0.99);
   }
   50% {
-    transform: translate3d(0, -10px, 0) scale(1.04);
+    transform: translate3d(0, -14px, 0) rotate(3deg) scale(1.04);
   }
 }
 
@@ -112,8 +112,35 @@ h6 {
 }
 
 @keyframes jmkt-wave-bar {
-  0%, 100% { transform: scaleY(0.35); }
-  50% { transform: scaleY(1); }
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1.05); }
+}
+
+@keyframes jmkt-kanban-glow-1 {
+  0%, 28% { box-shadow: 0 0 0 2px rgba(19, 111, 72, 0.35), 0 12px 26px -10px rgba(19, 111, 72, 0.25); transform: translateY(-2px); }
+  36%, 100% { box-shadow: none; transform: translateY(0); }
+}
+
+@keyframes jmkt-kanban-glow-2 {
+  0%, 30% { box-shadow: none; transform: translateY(0); }
+  34%, 62% { box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.35), 0 12px 26px -10px rgba(217, 119, 6, 0.25); transform: translateY(-2px); }
+  70%, 100% { box-shadow: none; transform: translateY(0); }
+}
+
+@keyframes jmkt-kanban-glow-3 {
+  0%, 64% { box-shadow: none; transform: translateY(0); }
+  68%, 96% { box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.45), 0 14px 28px -10px rgba(16, 185, 129, 0.3); transform: translateY(-3px); }
+  100% { box-shadow: none; transform: translateY(0); }
+}
+
+@keyframes jmkt-shimmer {
+  0% { transform: translateX(-120%) skewX(-18deg); }
+  100% { transform: translateX(220%) skewX(-18deg); }
+}
+
+@keyframes jmkt-ambient-pulse {
+  0%, 100% { opacity: 0.38; transform: translateX(-50%) scale(1); }
+  50% { opacity: 0.6; transform: translateX(-50%) scale(1.08); }
 }
 
 @layer components {
@@ -145,7 +172,7 @@ h6 {
 
   .reveal-scale:not(.revealed) {
     opacity: 0;
-    transform: translate3d(0, 24px, 0) scale(0.96);
+    transform: translate3d(0, 24px, 0) scale(0.95);
     transition: opacity 720ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
       transform 720ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
     will-change: opacity, transform;
@@ -157,33 +184,61 @@ h6 {
   }
 
   .float-3d-a {
-    animation: jmkt-float-a 5.4s ease-in-out infinite;
+    animation: jmkt-float-a 4.6s ease-in-out infinite;
     will-change: transform;
   }
 
   .float-3d-b {
-    animation: jmkt-float-b 6.2s ease-in-out 0.6s infinite;
+    animation: jmkt-float-b 5.2s ease-in-out 0.4s infinite;
     will-change: transform;
   }
 
   .float-3d-c {
-    animation: jmkt-float-c 4.8s ease-in-out 1.1s infinite;
+    animation: jmkt-float-c 4.2s ease-in-out 0.9s infinite;
     will-change: transform;
   }
 
+  .ambient-glow {
+    animation: jmkt-ambient-pulse 7s ease-in-out infinite;
+  }
+
+  .kanban-col-pulse-1 {
+    animation: jmkt-kanban-glow-1 7.5s ease-in-out infinite;
+  }
+  .kanban-col-pulse-2 {
+    animation: jmkt-kanban-glow-2 7.5s ease-in-out infinite;
+  }
+  .kanban-col-pulse-3 {
+    animation: jmkt-kanban-glow-3 7.5s ease-in-out infinite;
+  }
+
+  .btn-shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-shimmer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 45%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+    animation: jmkt-shimmer 3.8s ease-in-out infinite;
+    pointer-events: none;
+  }
+
   .orbit-ring {
-    animation: jmkt-orbit-spin 28s linear infinite;
+    animation: jmkt-orbit-spin 22s linear infinite;
     will-change: transform;
   }
 
   .orbit-item-counter {
-    animation: jmkt-orbit-counter 28s linear infinite;
+    animation: jmkt-orbit-counter 22s linear infinite;
     will-change: transform;
   }
 
   .wave-bar {
     transform-origin: center;
-    animation: jmkt-wave-bar 1.3s ease-in-out infinite;
+    animation: jmkt-wave-bar 1.1s ease-in-out infinite;
   }
 
   .marquee-mask {
@@ -194,7 +249,7 @@ h6 {
   .marquee-track {
     display: flex;
     width: max-content;
-    animation: jmkt-marquee 28s linear infinite;
+    animation: jmkt-marquee 24s linear infinite;
     will-change: transform;
   }
 
@@ -215,6 +270,11 @@ h6 {
   .float-3d-a,
   .float-3d-b,
   .float-3d-c,
+  .ambient-glow,
+  .kanban-col-pulse-1,
+  .kanban-col-pulse-2,
+  .kanban-col-pulse-3,
+  .btn-shimmer::after,
   .orbit-ring,
   .orbit-item-counter,
   .wave-bar,

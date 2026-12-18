@@ -45,10 +45,10 @@ const pillars = [
     icon: '/assets/3d/whatsapp-3d.png',
     href: '/demo',
     cta: 'Probar agente',
-    bgStyle: 'background: linear-gradient(155deg, #F6B25E 0%, #E78D35 100%);',
+    bgStyle: 'background: linear-gradient(155deg, #F5B458 0%, #E48F2E 100%);',
     textClass: 'text-white',
     pillBg: 'bg-white/20 text-white',
-    cardBottom: 'bg-white text-[#111827]',
+    cardBottom: 'bg-white text-[#0E1F18]',
     elevated: false,
   },
   {
@@ -57,10 +57,10 @@ const pillars = [
     icon: '/assets/3d/kanban-crm-3d.png',
     href: '#flujos',
     cta: 'Ver cómo opera',
-    bgStyle: 'background: linear-gradient(155deg, #4B74EA 0%, #2448BC 100%);',
+    bgStyle: 'background: linear-gradient(155deg, #177B53 0%, #0D5037 100%);',
     textClass: 'text-white',
-    pillBg: 'bg-[#C4FF00] text-[#0A1530]',
-    cardBottom: 'bg-white text-[#111827]',
+    pillBg: 'bg-[#C4FF00] text-[#08241A]',
+    cardBottom: 'bg-white text-[#0E1F18]',
     elevated: true,
   },
   {
@@ -70,42 +70,42 @@ const pillars = [
     href: 'https://wa.me/56947185397?text=Hola%20equipo%20JMKT%2C%20quiero%20conocer%20JMKT%20Crecimiento%20(Web%20y%20Campañas)%20junto%20al%20Agente%20IA',
     external: true,
     cta: 'Consultar',
-    bgStyle: 'background: linear-gradient(155deg, #162447 0%, #0B132B 100%);',
+    bgStyle: 'background: linear-gradient(155deg, #102B22 0%, #071913 100%);',
     textClass: 'text-white',
-    pillBg: 'bg-white/15 text-blue-100',
-    cardBottom: 'bg-white text-[#111827]',
+    pillBg: 'bg-white/15 text-emerald-100',
+    cardBottom: 'bg-white text-[#0E1F18]',
     elevated: false,
   },
 ];
 ---
 
 <!-- Resultados Comprobados (Vambe-style 3D Vibrant Gradient Cards + Soft Frosted Strip) -->
-<section class="py-16 sm:py-24 bg-[#F3F5FA] px-4 sm:px-6">
+<section class="py-16 sm:py-24 bg-[#F4F7F5] px-4 sm:px-6">
   <div class="max-w-6xl mx-auto">
     <div class="text-center max-w-2xl mx-auto reveal">
-      <p class="font-script text-3xl sm:text-4xl font-bold text-[#2D55D6]">
+      <p class="font-script text-3xl sm:text-4xl font-bold text-[#0F5E3F]">
         Resultados reales
       </p>
-      <h2 class="mt-1 font-heading text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-tight text-[#111827] leading-[1.1]">
+      <h2 class="mt-1 font-heading text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-tight text-[#0E1F18] leading-[1.1]">
         Números que hablan por sí mismos
       </h2>
     </div>
 
-    <!-- 3 Vibrant Indigo-Blue Cards with Floating 3D Renders -->
+    <!-- 3 Vibrant JMKT Emerald Cards with Floating 3D Renders -->
     <div class="mt-14 grid grid-cols-1 md:grid-cols-3 gap-6">
       {
         topMetrics.map((item, idx) => (
           <div
-            style={`--reveal-delay: ${idx * 100}ms; background: linear-gradient(160deg, #567DF2 0%, #3858D6 100%);`}
-            class="reveal-scale relative rounded-[26px] p-7 pt-12 text-white shadow-[0_22px_50px_-20px_rgba(45,85,214,0.5)] transition-transform duration-300 hover:-translate-y-1.5"
+            style={`--reveal-delay: ${idx * 100}ms; background: linear-gradient(160deg, #187C54 0%, #0E543A 100%);`}
+            class="reveal-scale group relative rounded-[26px] p-7 pt-12 text-white shadow-[0_22px_50px_-20px_rgba(14,84,58,0.48)] transition-transform duration-300 hover:-translate-y-2"
           >
             <img
               src={item.icon}
               alt=""
-              class={`${item.floatClass} absolute -top-9 right-6 w-20 h-20 object-contain drop-shadow-[0_16px_22px_rgba(12,24,78,0.4)]`}
+              class={`${item.floatClass} absolute -top-9 right-6 w-20 h-20 object-contain drop-shadow-[0_16px_22px_rgba(4,28,19,0.42)] group-hover:scale-110 transition-transform duration-300`}
             />
             <div
-              class="font-heading text-4xl sm:text-5xl font-bold tracking-tight"
+              class="font-heading text-4xl sm:text-5xl font-bold tracking-tight text-[#C4FF00]"
               data-count-to={String(item.countTo)}
               data-count-prefix={item.prefix}
               data-count-suffix={item.suffix}
@@ -113,21 +113,21 @@ const pillars = [
               {item.value}
             </div>
             <div class="mt-2.5 text-base font-bold text-white">{item.title}</div>
-            <p class="mt-1.5 text-xs sm:text-sm text-blue-100/90 leading-relaxed">{item.detail}</p>
+            <p class="mt-1.5 text-xs sm:text-sm text-emerald-50/90 leading-relaxed">{item.detail}</p>
           </div>
         ))
       }
     </div>
 
-    <!-- Soft Pastel Periwinkle Frosted Sub-Bar -->
+    <!-- Soft Pastel Mint-Lime Frosted Sub-Bar -->
     <div
-      class="reveal mt-6 rounded-[24px] border border-indigo-200/70 p-6 sm:p-7 grid grid-cols-1 sm:grid-cols-3 gap-6 text-center sm:text-left"
-      style="background: linear-gradient(135deg, #E3EBFC 0%, #D7E3FB 100%);"
+      class="reveal mt-6 rounded-[24px] border border-emerald-200/80 p-6 sm:p-7 grid grid-cols-1 sm:grid-cols-3 gap-6 text-center sm:text-left"
+      style="background: linear-gradient(135deg, #E5F6EC 0%, #EEFCE0 100%);"
     >
       {
         bottomStrip.map((stat) => (
           <div class="space-y-1">
-            <div class="font-heading text-3xl sm:text-4xl font-bold text-[#2448BC]">{stat.value}</div>
+            <div class="font-heading text-3xl sm:text-4xl font-bold text-[#0F5E3F]">{stat.value}</div>
             <div class="text-xs sm:text-sm font-medium text-slate-700">{stat.label}</div>
           </div>
         ))
@@ -137,13 +137,13 @@ const pillars = [
 </section>
 
 <!-- Una Plataforma · Tres Superpoderes (Color-Blocked 3D Cards!) -->
-<section id="pilares" class="py-16 sm:py-24 bg-[#E9EEF9] px-4 sm:px-6">
+<section id="pilares" class="py-16 sm:py-24 bg-[#E9F2EC] px-4 sm:px-6">
   <div class="max-w-6xl mx-auto">
     <div class="text-center max-w-2xl mx-auto reveal">
-      <p class="font-script text-3xl sm:text-4xl font-bold text-[#2D55D6]">
+      <p class="font-script text-3xl sm:text-4xl font-bold text-[#0F5E3F]">
         Una plataforma
       </p>
-      <h2 class="mt-1 font-heading text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-tight text-[#111827] leading-[1.1]">
+      <h2 class="mt-1 font-heading text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-tight text-[#0E1F18] leading-[1.1]">
         Tres superpoderes para vender más.
       </h2>
     </div>
@@ -154,8 +154,8 @@ const pillars = [
           <article
             style={`--reveal-delay: ${idx * 110}ms; ${pillar.bgStyle}`}
             class:list={[
-              'reveal-scale rounded-[28px] p-4 flex flex-col justify-between overflow-hidden shadow-[0_24px_56px_-22px_rgba(15,23,42,0.3)] transition-transform duration-300',
-              pillar.elevated ? 'lg:-translate-y-3 hover:lg:-translate-y-4' : 'hover:-translate-y-1.5',
+              'reveal-scale group rounded-[28px] p-4 flex flex-col justify-between overflow-hidden shadow-[0_24px_56px_-22px_rgba(14,31,24,0.3)] transition-transform duration-300',
+              pillar.elevated ? 'lg:-translate-y-3 hover:lg:-translate-y-4' : 'hover:-translate-y-2',
             ]}
           >
             <!-- Visual 3D Stage Top -->
@@ -163,21 +163,21 @@ const pillars = [
               <img
                 src={pillar.icon}
                 alt={pillar.name}
-                class="float-3d-b w-32 h-32 object-contain drop-shadow-[0_22px_26px_rgba(10,20,55,0.38)]"
+                class="float-3d-b w-34 h-34 object-contain drop-shadow-[0_22px_26px_rgba(6,24,18,0.42)] group-hover:scale-110 transition-transform duration-500"
               />
             </div>
 
-            <!-- Crisp White Footer Card (Exactly like Vambe's superpower cards!) -->
+            <!-- Crisp White Footer Card -->
             <div class="rounded-[20px] bg-white/95 backdrop-blur-md p-5 flex items-end justify-between gap-4 shadow-sm">
               <div class="space-y-1.5 min-w-0">
-                <h3 class="font-heading text-lg font-bold text-[#111827]">{pillar.name}</h3>
+                <h3 class="font-heading text-lg font-bold text-[#0E1F18]">{pillar.name}</h3>
                 <p class="text-xs text-slate-600 leading-relaxed">{pillar.tagline}</p>
               </div>
               <a
                 href={pillar.href}
                 target={pillar.external ? '_blank' : undefined}
                 rel={pillar.external ? 'noopener noreferrer' : undefined}
-                class="shrink-0 rounded-xl bg-[#EEF2FF] hover:bg-[#2D55D6] text-[#2D55D6] hover:text-white text-xs font-bold px-3.5 py-2 transition-colors"
+                class="shrink-0 rounded-xl bg-[#EAF7F0] hover:bg-[#0F5E3F] text-[#0F5E3F] hover:text-white text-xs font-bold px-3.5 py-2 transition-colors"
               >
                 {pillar.cta}
               </a>

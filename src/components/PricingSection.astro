@@ -61,13 +61,13 @@ const plans = [
 ];
 ---
 
-<section id="planes" class="py-18 sm:py-26 bg-[#F3F5FA] px-4 sm:px-6">
+<section id="planes" class="py-18 sm:py-26 bg-[#F4F7F5] px-4 sm:px-6">
   <div class="max-w-6xl mx-auto">
     <div class="reveal max-w-2xl mx-auto text-center">
-      <p class="font-script text-3xl sm:text-4xl font-bold text-[#2D55D6]">
+      <p class="font-script text-3xl sm:text-4xl font-bold text-[#0F5E3F]">
         Planes claros en Chile
       </p>
-      <h2 class="mt-1 font-heading text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-tight text-[#111827] leading-[1.08]">
+      <h2 class="mt-1 font-heading text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-tight text-[#0E1F18] leading-[1.08]">
         Sin contratos anuales ni cobros sorpresa
       </h2>
       <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -81,14 +81,14 @@ const plans = [
           <div
             style={
               plan.featured
-                ? `--reveal-delay: ${idx * 100}ms; background: linear-gradient(160deg, #4B74EA 0%, #2448BC 100%);`
+                ? `--reveal-delay: ${idx * 100}ms; background: linear-gradient(160deg, #177B53 0%, #0D4F36 100%);`
                 : `--reveal-delay: ${idx * 100}ms;`
             }
             class:list={[
               'reveal-scale rounded-[28px] p-7 sm:p-8 flex flex-col justify-between border transition-all duration-300',
               plan.featured
-                ? 'text-white border-blue-400/40 shadow-[0_28px_70px_-24px_rgba(37,71,197,0.55)] lg:-translate-y-2 hover:lg:-translate-y-3'
-                : 'bg-white text-[#111827] border-slate-200/80 shadow-[0_12px_32px_-16px_rgba(15,23,42,0.08)] hover:-translate-y-1',
+                ? 'text-white border-emerald-400/35 shadow-[0_28px_70px_-24px_rgba(11,74,49,0.55)] lg:-translate-y-2 hover:lg:-translate-y-3'
+                : 'bg-white text-[#0E1F18] border-emerald-100/90 shadow-[0_12px_32px_-16px_rgba(14,31,24,0.08)] hover:-translate-y-1',
             ]}
           >
             <div>
@@ -127,7 +127,7 @@ const plans = [
                     <svg
                       class:list={[
                         'w-4 h-4 mt-0.5 shrink-0',
-                        plan.featured ? 'text-[#D4FF66]' : 'text-[#2D55D6]',
+                        plan.featured ? 'text-[#C4FF00]' : 'text-[#0F5E3F]',
                       ]}
                       viewBox="0 0 20 20"
                       fill="none"
@@ -151,8 +151,8 @@ const plans = [
                 class:list={[
                   'inline-flex items-center justify-center w-full rounded-xl px-5 py-3.5 text-sm font-bold transition-colors shadow-sm',
                   plan.featured
-                    ? 'bg-white hover:bg-blue-50 text-[#1D3FA8]'
-                    : 'bg-[#EEF2FF] hover:bg-[#2D55D6] text-[#2D55D6] hover:text-white',
+                    ? 'btn-shimmer bg-[#C4FF00] hover:bg-[#D2FF3B] text-[#08241A]'
+                    : 'bg-[#EAF7F0] hover:bg-[#0F5E3F] text-[#0F5E3F] hover:text-white',
                 ]}
               >
                 {plan.ctaLabel}
@@ -165,8 +165,8 @@ const plans = [
 
     <!-- Soft Pastel Demo Callout -->
     <div
-      class="reveal mt-10 rounded-[28px] border border-indigo-200/70 p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
-      style="background: linear-gradient(135deg, #FFFFFF 0%, #EAF0FE 100%);"
+      class="reveal mt-10 rounded-[28px] border border-emerald-200/70 p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
+      style="background: linear-gradient(135deg, #FFFFFF 0%, #EAF7F0 100%);"
     >
       <div class="flex items-center gap-4 max-w-2xl">
         <img src="/assets/3d/calendar-3d.png" alt="" class="hidden sm:block w-16 h-16 object-contain shrink-0 float-3d-c" />
@@ -190,7 +190,7 @@ const plans = [
           href="https://wa.me/56947185397?text=Hola%20equipo%20JMKT%2C%20quiero%20agendar%20una%20demo%20online%20de%2015%20minutos%20con%20una%20muestra%20de%20mi%20negocio"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center justify-center rounded-xl bg-[#2D55D6] hover:bg-[#2244B5] text-white font-bold text-sm px-6 py-3 transition-colors shadow-sm"
+          class="btn-shimmer inline-flex items-center justify-center rounded-xl bg-[#0F5E3F] hover:bg-[#0B4A31] text-white font-bold text-sm px-6 py-3 transition-colors shadow-sm"
         >
           Agendar demo 15 min
         </a>

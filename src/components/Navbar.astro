@@ -29,7 +29,7 @@ const waDemoUrl =
     <!-- Brand -->
     <a href="/" class="inline-flex items-center gap-2.5 shrink-0" aria-label="JMKT Chile inicio">
       <svg viewBox="0 0 80 64" class="w-7 h-5.5" fill="none" aria-hidden="true">
-        <g fill={isDark ? '#c4ff00' : '#2D55D6'}>
+        <g fill={isDark ? '#c4ff00' : '#0F5E3F'}>
           <path d="M33.5 8H74L67.6 19.6C67 20.7 65.8 21.4 64.5 21.4H26L32.4 9.8C32.7 9.2 33.1 8 33.5 8Z" />
           <path d="M23.5 25.3H64L57.6 36.9C57 38 55.8 38.7 54.5 38.7H16L22.4 27.1C22.7 26.5 23.1 25.3 23.5 25.3Z" />
           <path d="M13.5 42.6H54L47.6 54.2C47 55.3 45.8 56 44.5 56H6L12.4 44.4C12.7 43.8 13.1 42.6 13.5 42.6Z" />
@@ -75,13 +75,14 @@ const waDemoUrl =
         target="_blank"
         rel="noopener noreferrer"
         class:list={[
-          'rounded-xl px-4 py-2 text-xs font-bold transition inline-flex items-center gap-1.5 shadow-sm',
+          'btn-shimmer rounded-xl px-4 py-2 text-xs font-bold transition inline-flex items-center gap-1.5 shadow-sm',
           isDark
             ? 'bg-[#c4ff00] hover:bg-[#d2ff3b] text-[#070a10]'
-            : 'bg-[#2D55D6] hover:bg-[#2244B5] text-white',
+            : 'bg-[#0F5E3F] hover:bg-[#0B4A31] text-white',
         ]}
       >
         <span>Agendar Asesoría Gratis</span>
+        <span class="h-1.5 w-1.5 rounded-full bg-[#C4FF00]"></span>
       </a>
     </div>
 
