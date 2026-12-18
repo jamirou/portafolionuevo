@@ -163,12 +163,13 @@ const schemaMarkup = JSON.stringify({
       <span class="text-xs font-semibold tracking-tight">Probar en WhatsApp</span>
     </a>
 
-    <!-- Scroll to Top Button (solo desktop/tablet para nunca tapar texto en celular) -->
+    <!-- Botón Scroll to Top con flecha visible en desktop y móvil al bajar -->
     <button
       id="scroll-to-top"
       type="button"
       aria-label="Volver arriba"
-      class="hidden sm:flex fixed bottom-20 right-6 z-40 w-10 h-10 rounded-full bg-white hover:bg-[#070a10] text-[#070a10] hover:text-[#c4ff00] border border-slate-200 hover:border-[#070a10] shadow-lg translate-y-20 opacity-0 pointer-events-none transition-all duration-300 items-center justify-center cursor-pointer"
+      title="Volver arriba"
+      class="flex fixed bottom-20 right-5 z-40 w-11 h-11 rounded-full bg-white hover:bg-[#0F5E3F] text-[#0F5E3F] hover:text-[#C4FF00] border border-emerald-200 hover:border-[#0F5E3F] shadow-[0_10px_28px_-6px_rgba(15,94,63,0.3)] translate-y-20 opacity-0 pointer-events-none transition-all duration-300 items-center justify-center cursor-pointer"
     >
       <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
         <path stroke-linecap="round" stroke-linejoin="round" d="m18 15-6-6-6 6" />
@@ -301,7 +302,7 @@ const schemaMarkup = JSON.stringify({
       const scrollBtn = document.getElementById('scroll-to-top');
       if (scrollBtn) {
         const onScroll = () => {
-          if (window.scrollY > 520) {
+          if (window.scrollY > 360) {
             scrollBtn.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
           } else {
             scrollBtn.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');

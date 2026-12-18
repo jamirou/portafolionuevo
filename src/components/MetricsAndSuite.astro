@@ -5,8 +5,8 @@ const topMetrics = [
     countTo: 5,
     prefix: '< ',
     suffix: ' seg',
-    title: 'Respuesta instantánea',
-    detail: 'Incluso en horarios peak, noches, sábados y feriados.',
+    title: 'Respuesta al instante',
+    detail: 'Incluso de noche, fines de semana y feriados.',
     icon: '/assets/3d/ai-spark-3d.png',
     floatClass: 'float-3d-a',
   },
@@ -15,8 +15,8 @@ const topMetrics = [
     countTo: 100,
     prefix: '',
     suffix: '%',
-    title: 'Precios verificados',
-    detail: 'Cotiza estrictamente desde tu Bsale, Shopify, Excel o PDF sin inventar.',
+    title: 'Precios exactos',
+    detail: 'Responde solo desde tu Excel, PDF, Bsale o tienda.',
     icon: '/assets/3d/catalog-sync-3d.png',
     floatClass: 'float-3d-b',
   },
@@ -25,73 +25,62 @@ const topMetrics = [
     countTo: 15,
     prefix: '+',
     suffix: ' hrs',
-    title: 'Ahorro semanal por vendedor',
-    detail: 'Tu equipo se enfoca en cerrar ventas y despachar, no en repetir precios.',
+    title: 'Ahorro por vendedor',
+    detail: 'Menos consultas repetitivas y más tiempo para cerrar ventas.',
     icon: '/assets/3d/kanban-crm-3d.png',
     floatClass: 'float-3d-c',
   },
 ];
 
 const bottomStrip = [
-  { value: '24/7', label: 'Atención sin interrupciones' },
-  { value: '$0 CLP', label: 'Costo Meta por rescate en 24h' },
-  { value: '48–72 h', label: 'Puesta en marcha llave en mano' },
+  { value: '24/7', label: 'Atención sin pausas' },
+  { value: '$0 CLP', label: 'Costo Meta por seguimiento en 24h' },
+  { value: '48–72 h', label: 'Listo para funcionar' },
 ];
 
 const pillars = [
   {
-    name: 'JMKT Agentes IA',
-    tagline: 'Atención, audios, fotos y seguimiento anti-"visto" en WhatsApp Oficial.',
+    name: 'Agentes IA',
+    tagline: 'Responde audios, fotos y retoma clientes en visto por WhatsApp.',
     icon: '/assets/3d/whatsapp-3d.png',
     href: '/demo',
-    cta: 'Probar agente',
+    cta: 'Probar',
     bgStyle: 'background: linear-gradient(155deg, #F5B458 0%, #E48F2E 100%);',
-    textClass: 'text-white',
-    pillBg: 'bg-white/20 text-white',
-    cardBottom: 'bg-white text-[#0E1F18]',
     elevated: false,
   },
   {
-    name: 'JMKT Portal CRM',
-    tagline: 'Tablero CRM Kanban Drag & Drop, métricas en vivo y sync con Bsale/Shopify.',
+    name: 'Panel de Ventas',
+    tagline: 'Ordena a tus clientes en columnas, revisa tus ventas y conecta tu stock.',
     icon: '/assets/3d/kanban-crm-3d.png',
     href: '#flujos',
-    cta: 'Ver cómo opera',
+    cta: 'Ver más',
     bgStyle: 'background: linear-gradient(155deg, #177B53 0%, #0D5037 100%);',
-    textClass: 'text-white',
-    pillBg: 'bg-[#C4FF00] text-[#08241A]',
-    cardBottom: 'bg-white text-[#0E1F18]',
     elevated: true,
   },
   {
-    name: 'JMKT Crecimiento',
-    tagline: 'Webs orientadas a WhatsApp, Google Maps y campañas Meta/Google Ads.',
+    name: 'Web y Campañas',
+    tagline: 'Páginas rápidas, Google Maps y anuncios para atraer clientes a tu WhatsApp.',
     icon: '/assets/3d/calendar-3d.png',
-    href: 'https://wa.me/56947185397?text=Hola%20equipo%20JMKT%2C%20quiero%20conocer%20JMKT%20Crecimiento%20(Web%20y%20Campañas)%20junto%20al%20Agente%20IA',
+    href: 'https://wa.me/56947185397?text=Hola%20equipo%20JMKT%2C%20quiero%20informaci%C3%B3n%20sobre%20Web%20y%20Campa%C3%B1as%20junto%20al%20Agente%20IA',
     external: true,
     cta: 'Consultar',
     bgStyle: 'background: linear-gradient(155deg, #102B22 0%, #071913 100%);',
-    textClass: 'text-white',
-    pillBg: 'bg-white/15 text-emerald-100',
-    cardBottom: 'bg-white text-[#0E1F18]',
     elevated: false,
   },
 ];
 ---
 
-<!-- Resultados Comprobados (Vambe-style 3D Vibrant Gradient Cards + Soft Frosted Strip) -->
 <section class="py-16 sm:py-24 bg-[#F4F7F5] px-4 sm:px-6">
   <div class="max-w-6xl mx-auto">
     <div class="text-center max-w-2xl mx-auto reveal">
       <p class="font-script text-3xl sm:text-4xl font-bold text-[#0F5E3F]">
-        Resultados reales
+        Resultados visibles
       </p>
       <h2 class="mt-1 font-heading text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-tight text-[#0E1F18] leading-[1.1]">
-        Números que hablan por sí mismos
+        Números que hablan por sí solos
       </h2>
     </div>
 
-    <!-- 3 Vibrant JMKT Emerald Cards with Floating 3D Renders -->
     <div class="mt-14 grid grid-cols-1 md:grid-cols-3 gap-6">
       {
         topMetrics.map((item, idx) => (
@@ -119,7 +108,6 @@ const pillars = [
       }
     </div>
 
-    <!-- Soft Pastel Mint-Lime Frosted Sub-Bar -->
     <div
       class="reveal mt-6 rounded-[24px] border border-emerald-200/80 p-6 sm:p-7 grid grid-cols-1 sm:grid-cols-3 gap-6 text-center sm:text-left"
       style="background: linear-gradient(135deg, #E5F6EC 0%, #EEFCE0 100%);"
@@ -136,7 +124,7 @@ const pillars = [
   </div>
 </section>
 
-<!-- Una Plataforma · Tres Superpoderes (Color-Blocked 3D Cards!) -->
+<!-- Una Plataforma · Tres Soluciones (Sin repetir JMKT en cada tarjeta) -->
 <section id="pilares" class="py-16 sm:py-24 bg-[#E9F2EC] px-4 sm:px-6">
   <div class="max-w-6xl mx-auto">
     <div class="text-center max-w-2xl mx-auto reveal">
@@ -144,7 +132,7 @@ const pillars = [
         Una plataforma
       </p>
       <h2 class="mt-1 font-heading text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-tight text-[#0E1F18] leading-[1.1]">
-        Tres superpoderes para vender más.
+        Tres herramientas para vender más.
       </h2>
     </div>
 
@@ -158,7 +146,6 @@ const pillars = [
               pillar.elevated ? 'lg:-translate-y-3 hover:lg:-translate-y-4' : 'hover:-translate-y-2',
             ]}
           >
-            <!-- Visual 3D Stage Top -->
             <div class="relative pt-6 pb-8 px-4 flex flex-col items-center justify-center min-h-[195px]">
               <img
                 src={pillar.icon}
@@ -167,7 +154,6 @@ const pillars = [
               />
             </div>
 
-            <!-- Crisp White Footer Card -->
             <div class="rounded-[20px] bg-white/95 backdrop-blur-md p-5 flex items-end justify-between gap-4 shadow-sm">
               <div class="space-y-1.5 min-w-0">
                 <h3 class="font-heading text-lg font-bold text-[#0E1F18]">{pillar.name}</h3>

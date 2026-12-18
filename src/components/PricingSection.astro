@@ -2,60 +2,60 @@
 const plans = [
   {
     name: 'Piloto Fundador',
-    subtitle: 'Ideal para validar ventas automáticas en 1 sucursal.',
+    subtitle: 'Ideal para comenzar en 1 sucursal.',
     price: '$95.000',
     period: '/ mes + IVA',
-    setup: '$0 costo de implementación',
+    setup: '$0 costo de instalación',
     featured: false,
-    ctaLabel: 'Solicitar Piloto Fundador',
+    ctaLabel: 'Elegir Piloto',
     ctaHref:
       'https://wa.me/56947185397?text=Hola%20equipo%20JMKT%2C%20quiero%20comenzar%20con%20el%20Plan%20Piloto%20Fundador%20(%2495.000%2Fmes)',
     features: [
-      '1 número de WhatsApp Business Oficial (Meta Cloud API)',
-      'Base de precios/servicios desde Excel, PDF o Google Sheets',
-      'Comprensión de texto, notas de voz y fotos de listas',
-      'Seguimiento automático anti-"visto" dentro de 24h',
-      'Alertas en vivo al dueño sin pausar el agente',
-      'Portal del Dueño con Tablero CRM Kanban (móvil y escritorio)',
+      '1 número de WhatsApp Oficial',
+      'Tus precios desde Excel, PDF o Google Sheets',
+      'Entiende texto, audios y fotos de listas',
+      'Seguimiento automático dentro de 24h',
+      'Avisos al dueño sin pausar el asistente',
+      'Panel de clientes y ventas en tu celular',
     ],
   },
   {
     name: 'PyME Pro',
-    subtitle: 'Para empresas con alto volumen diario de consultas.',
+    subtitle: 'Para negocios con consultas diarias constantes.',
     price: '$149.000',
     period: '/ mes + IVA',
-    setup: '$0 costo de implementación',
+    setup: '$0 costo de instalación',
     featured: true,
     badge: 'Más elegido',
     ctaLabel: 'Elegir PyME Pro',
     ctaHref:
-      'https://wa.me/56947185397?text=Hola%20equipo%20JMKT%2C%20me%20interesa%20el%20Plan%20PyME%20Pro%20(%24149.000%2Fmes)%20para%20mi%20empresa',
+      'https://wa.me/56947185397?text=Hola%20equipo%20JMKT%2C%20me%20interesa%20el%20Plan%20PyME%20Pro%20(%24149.000%2Fmes)',
     features: [
       'Todo lo incluido en Piloto Fundador',
-      'Cobertura para 1 a 2 sucursales o líneas de negocio',
-      'Entrenamiento con historial real de tus mejores vendedores',
-      'Envío automático de fotos, fichas técnicas y videos',
-      'Resumen ejecutivo semanal por IA en el Portal CRM',
-      'Ajustes continuos de guion comercial y soporte prioritario',
+      'Cobertura para 1 a 2 sucursales',
+      'Entrenado con chats de tus mejores vendedores',
+      'Envío automático de fotos, fichas y videos',
+      'Resumen semanal inteligente de tus ventas',
+      'Ajustes continuos y soporte prioritario',
     ],
   },
   {
-    name: 'Empresas ERP Sync',
-    subtitle: 'Stock y precios sincronizados en vivo con tu sistema.',
+    name: 'Empresas Pro',
+    subtitle: 'Stock y precios conectados a tu sistema.',
     price: '$229.000',
     period: '/ mes + IVA',
-    setup: 'Integración llave en mano incluida',
+    setup: 'Integración incluida',
     featured: false,
-    ctaLabel: 'Cotizar ERP Sync',
+    ctaLabel: 'Cotizar Empresas',
     ctaHref:
-      'https://wa.me/56947185397?text=Hola%20equipo%20JMKT%2C%20quiero%20evaluar%20el%20Plan%20Empresas%20ERP%20Sync%20(%24229.000%2Fmes)',
+      'https://wa.me/56947185397?text=Hola%20equipo%20JMKT%2C%20quiero%20evaluar%20el%20Plan%20Empresas%20Pro%20(%24229.000%2Fmes)',
     features: [
       'Todo lo incluido en PyME Pro',
-      'Sincronización automática con Bsale, Shopify o WooCommerce',
-      'Reglas comerciales por sucursal, despacho o lista de precios',
-      'Derivación inteligente a múltiples vendedores por especialidad',
-      'Radar avanzado de demanda perdida y exportación PDF',
-      'Acompañamiento mensual con Gerencia Comercial JMKT',
+      'Conexión automática con Bsale, Shopify o WooCommerce',
+      'Reglas por sucursal, despacho o lista de precios',
+      'Derivación a varios vendedores por área',
+      'Reportes exportables y alertas de faltantes',
+      'Acompañamiento mensual con nuestro equipo',
     ],
   },
 ];
@@ -65,13 +65,13 @@ const plans = [
   <div class="max-w-6xl mx-auto">
     <div class="reveal max-w-2xl mx-auto text-center">
       <p class="font-script text-3xl sm:text-4xl font-bold text-[#0F5E3F]">
-        Planes claros en Chile
+        Planes claros
       </p>
       <h2 class="mt-1 font-heading text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-tight text-[#0E1F18] leading-[1.08]">
         Sin contratos anuales ni cobros sorpresa
       </h2>
       <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-        Partimos con una demo online de 15 minutos usando tus propios productos o servicios. Si te encanta cómo responde, activamos en 48 a 72 horas.
+        Partimos con una reunión de 15 minutos usando tus propios productos o servicios.
       </p>
     </div>
 
@@ -95,19 +95,19 @@ const plans = [
               <div class="flex items-center justify-between gap-3">
                 <h3 class="font-heading text-xl font-bold tracking-tight">{plan.name}</h3>
                 {plan.badge && (
-                  <span class="rounded-full bg-[#C4FF00] text-[#0A1530] text-[11px] font-extrabold px-3 py-1">
+                  <span class="rounded-full bg-[#C4FF00] text-[#08241A] text-[11px] font-extrabold px-3 py-1">
                     {plan.badge}
                   </span>
                 )}
               </div>
 
-              <p class:list={['mt-2 text-sm', plan.featured ? 'text-blue-100' : 'text-slate-600']}>
+              <p class:list={['mt-2 text-sm', plan.featured ? 'text-emerald-100' : 'text-slate-600']}>
                 {plan.subtitle}
               </p>
 
               <div class="mt-6 flex items-baseline gap-1.5">
                 <span class="font-heading text-4xl font-bold tracking-tight">{plan.price}</span>
-                <span class:list={['text-xs font-medium', plan.featured ? 'text-blue-100/80' : 'text-slate-500']}>
+                <span class:list={['text-xs font-medium', plan.featured ? 'text-emerald-100/80' : 'text-slate-500']}>
                   {plan.period}
                 </span>
               </div>
@@ -115,7 +115,7 @@ const plans = [
               <div
                 class:list={[
                   'mt-2 text-xs font-bold',
-                  plan.featured ? 'text-[#D4FF66]' : 'text-emerald-700',
+                  plan.featured ? 'text-[#C4FF00]' : 'text-emerald-700',
                 ]}
               >
                 {plan.setup}
@@ -137,7 +137,7 @@ const plans = [
                     >
                       <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 10.5l3.5 3.5 7.5-7.5" />
                     </svg>
-                    <span class={plan.featured ? 'text-blue-50' : 'text-slate-700'}>{feat}</span>
+                    <span class={plan.featured ? 'text-emerald-50' : 'text-slate-700'}>{feat}</span>
                   </li>
                 ))}
               </ul>
@@ -163,7 +163,6 @@ const plans = [
       }
     </div>
 
-    <!-- Soft Pastel Demo Callout -->
     <div
       class="reveal mt-10 rounded-[28px] border border-emerald-200/70 p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
       style="background: linear-gradient(135deg, #FFFFFF 0%, #EAF7F0 100%);"
@@ -171,28 +170,28 @@ const plans = [
       <div class="flex items-center gap-4 max-w-2xl">
         <img src="/assets/3d/calendar-3d.png" alt="" class="hidden sm:block w-16 h-16 object-contain shrink-0 float-3d-c" />
         <div>
-          <h3 class="font-heading text-xl sm:text-2xl font-bold text-[#111827]">
-            ¿Quieres verlo respondiendo con los datos de tu propia empresa?
+          <h3 class="font-heading text-xl sm:text-2xl font-bold text-[#0E1F18]">
+            ¿Quieres verlo respondiendo con los datos de tu empresa?
           </h3>
           <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">
-            Envíanos una muestra de tus productos o servicios y en 15 minutos probamos juntos un agente configurado para tu negocio.
+            Envíanos una muestra de tus productos o servicios y en 15 minutos lo probamos juntos.
           </p>
         </div>
       </div>
       <div class="flex flex-wrap gap-3 shrink-0">
         <a
           href="/demo"
-          class="inline-flex items-center justify-center rounded-xl bg-white hover:bg-slate-50 text-[#111827] border border-slate-200 font-semibold text-sm px-5 py-3 transition-colors"
+          class="inline-flex items-center justify-center rounded-xl bg-white hover:bg-slate-50 text-[#0E1F18] border border-slate-200 font-semibold text-sm px-5 py-3 transition-colors"
         >
-          Simulador interactivo
+          Probar simulador
         </a>
         <a
-          href="https://wa.me/56947185397?text=Hola%20equipo%20JMKT%2C%20quiero%20agendar%20una%20demo%20online%20de%2015%20minutos%20con%20una%20muestra%20de%20mi%20negocio"
+          href="https://wa.me/56947185397?text=Hola%20equipo%20JMKT%2C%20quiero%20agendar%20una%20asesor%C3%ADa%20de%2015%20minutos%20con%20una%20muestra%20de%20mi%20negocio"
           target="_blank"
           rel="noopener noreferrer"
           class="btn-shimmer inline-flex items-center justify-center rounded-xl bg-[#0F5E3F] hover:bg-[#0B4A31] text-white font-bold text-sm px-6 py-3 transition-colors shadow-sm"
         >
-          Agendar demo 15 min
+          Agendar 15 min
         </a>
       </div>
     </div>

@@ -1,36 +1,36 @@
 ---
 const faqs = [
   {
-    q: '¿Qué necesito para comenzar a usar JMKT en mi empresa?',
-    a: 'Solo necesitas definir el número dedicado para WhatsApp Business API (puede ser un chip prepago nuevo de $2.000 o un número comercial que ya no uses en la app móvil normal) y enviarnos tu lista de precios, PDF, catálogo o acceso a Bsale/Shopify. Nosotros dejamos todo listo en 48 a 72 horas.',
+    q: '¿Qué necesito para empezar?',
+    a: 'Solo un número dedicado para tu asistente (puede ser un chip prepago nuevo o un número comercial) y tus precios o servicios en Excel, PDF, Bsale o tienda. En 48 a 72 horas queda listo.',
   },
   {
-    q: '¿Si conecto un número a JMKT puedo seguir usándolo en mi celular?',
-    a: 'Al operar sobre la API oficial de Meta Cloud, ese número queda dedicado al agente y se gestiona desde tu Portal CRM Kanban en celular o computador, no desde la app tradicional de WhatsApp. Por eso recomendamos un chip prepago dedicado para ventas.',
+    q: '¿Puedo seguir usando ese número en mi WhatsApp normal?',
+    a: 'No: ese número queda conectado a la plataforma oficial de Meta y lo administras desde tu panel en el celular o computador. Por eso recomendamos un chip dedicado para ventas.',
   },
   {
-    q: '¿Cómo funciona el Tablero CRM Kanban incluido para mis clientes?',
-    a: 'Cada conversación que entra por WhatsApp aparece automáticamente como tarjeta en tu Portal Privado. Puedes arrastrar clientes entre columnas (Nuevos, En Seguimiento, Ventas Cerradas, Perdidos), editar montos vendidos, leer chats y ver métricas en vivo.',
+    q: '¿Cómo funciona el panel de clientes incluido?',
+    a: 'Cada persona que escribe por WhatsApp aparece como una tarjeta ordenada por etapa (Nuevo, Seguimiento, Vendido o Perdido). Puedes moverlas, leer los chats y ver cuánto vendiste.',
   },
   {
-    q: '¿Cómo funciona el seguimiento automático anti-"visto"?',
-    a: 'Si un cliente inicia conversación, recibe su cotización o respuesta y luego queda en silencio entre 4 y 20 horas, JMKT envía automáticamente 1 mensaje cálido en horario diurno chileno (09:00 a 20:00). Al ocurrir dentro de las 24h de Meta, tiene costo $0.',
+    q: '¿Cómo retoma a quien deja en visto?',
+    a: 'Si un cliente consulta y queda en silencio entre 4 y 20 horas, el asistente le envía un mensaje amable en horario diurno (09:00 a 20:00) sin costo extra en Meta.',
   },
   {
-    q: '¿Se conecta con Bsale, Shopify, WooCommerce o solo con Excel?',
-    a: 'Funciona con ambos. Puedes partir el primer día subiendo tu archivo Excel, CSV, PDF o Google Sheets, o activar sincronización automática con Bsale, Shopify y WooCommerce para que stock y precios se actualicen solos.',
+    q: '¿Se conecta con Bsale, Shopify, WooCommerce o Excel?',
+    a: 'Con todos. Puedes partir subiendo tu Excel o PDF, o conectar Bsale, Shopify y WooCommerce para que precios y stock se actualicen solos.',
   },
   {
-    q: '¿Sirve para clínicas, automotoras o servicios que no usan SKU?',
-    a: 'Sí. Cada agente adopta el vocabulario real de tu negocio: en clínicas orienta sobre tratamientos, previsión y agenda horas; en automotoras responde financiamiento y visitas; en ferreterías y eléctricas cotiza listas por texto, audio o foto.',
+    q: '¿Sirve para clínicas, automotoras o servicios?',
+    a: 'Sí. Se adapta a cada negocio: en clínicas orienta tratamientos y horas; en automotoras responde financiamiento y visitas; en ferreterías cotiza audios y fotos de listas.',
   },
   {
-    q: '¿Meta cobra aparte por los mensajes entrantes de mis clientes?',
-    a: 'Las conversaciones iniciadas por tus clientes y todas las respuestas o seguimientos dentro de las 24 horas siguientes son 100% gratuitas en Meta WhatsApp Cloud API.',
+    q: '¿Meta cobra aparte por responder a mis clientes?',
+    a: 'No. Todas las respuestas y seguimientos dentro de las 24 horas desde que el cliente te escribe son 100% gratuitos en Meta.',
   },
   {
-    q: '¿También pueden ayudarnos si no tenemos página web o queremos más clientes?',
-    a: 'Sí. Además de los Agentes IA y el Portal CRM, JMKT construye páginas web rápidas enfocadas en WhatsApp, posicionamiento en Google Maps y campañas de Meta Ads y Google Ads.',
+    q: '¿También hacen página web o campañas para conseguir clientes?',
+    a: 'Sí. Creamos páginas rápidas pensadas para recibir mensajes en WhatsApp, perfil de Google Maps y campañas en Instagram, Facebook y Google.',
   },
 ];
 ---
@@ -54,7 +54,7 @@ const faqs = [
             class="reveal group rounded-[22px] border border-white/80 bg-white/90 open:bg-white shadow-[0_6px_22px_-12px_rgba(15,23,42,0.08)] transition-all duration-200 hover:shadow-md"
           >
             <summary class="flex items-center justify-between gap-4 cursor-pointer list-none p-5 sm:p-6 text-left">
-              <span class="font-heading text-sm sm:text-base font-bold text-[#111827] leading-snug">
+              <span class="font-heading text-sm sm:text-base font-bold text-[#0E1F18] leading-snug">
                 {item.q}
               </span>
               <span class="shrink-0 w-8 h-8 rounded-full bg-[#EAF7F0] text-[#0F5E3F] flex items-center justify-center transition-transform duration-200 group-open:rotate-45 group-open:bg-[#0F5E3F] group-open:text-white">
@@ -71,7 +71,6 @@ const faqs = [
       }
     </div>
 
-    <!-- Luminous Classic JMKT Emerald Final CTA Card with Floating 3D Icons -->
     <div
       class="reveal-scale mt-16 rounded-[32px] text-white p-8 sm:p-14 text-center relative overflow-hidden shadow-[0_30px_80px_-24px_rgba(11,74,49,0.52)]"
       style="background: linear-gradient(155deg, #177B53 0%, #0E543A 55%, #083827 100%);"
@@ -80,13 +79,13 @@ const faqs = [
         src="/assets/3d/whatsapp-3d.png"
         alt=""
         aria-hidden="true"
-        class="float-3d-a hidden md:block pointer-events-none select-none absolute left-10 top-1/2 -translate-y-1/2 w-24 h-24 object-contain drop-shadow-[0_18px_24px_rgba(10,20,66,0.42)]"
+        class="float-3d-a hidden md:block pointer-events-none select-none absolute left-10 top-1/2 -translate-y-1/2 w-24 h-24 object-contain drop-shadow-[0_18px_24px_rgba(4,28,19,0.42)]"
       />
       <img
         src="/assets/3d/kanban-crm-3d.png"
         alt=""
         aria-hidden="true"
-        class="float-3d-b hidden md:block pointer-events-none select-none absolute right-10 top-1/2 -translate-y-1/2 w-28 h-28 object-contain drop-shadow-[0_18px_24px_rgba(10,20,66,0.42)]"
+        class="float-3d-b hidden md:block pointer-events-none select-none absolute right-10 top-1/2 -translate-y-1/2 w-28 h-28 object-contain drop-shadow-[0_18px_24px_rgba(4,28,19,0.42)]"
       />
 
       <div class="max-w-xl mx-auto relative z-10">
@@ -97,7 +96,7 @@ const faqs = [
           Deja de perder ventas por demoras en WhatsApp
         </h2>
         <p class="mt-4 text-sm sm:text-base text-emerald-100 leading-relaxed">
-          Prueba el simulador con el nombre de tu empresa o conversa ahora mismo con el Agente Comercial de JMKT por WhatsApp.
+          Prueba el simulador con el nombre de tu empresa o escríbenos directo por WhatsApp.
         </p>
         <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
           <a
@@ -107,12 +106,12 @@ const faqs = [
             Probar Simulador Gratis
           </a>
           <a
-            href="https://wa.me/56943801754?text=Hola%20equipo%20JMKT%2C%20quiero%20probar%20c%C3%B3mo%20responde%20el%20Agente%20IA%20y%20evaluarlo%20para%20mi%20empresa"
+            href="https://wa.me/56943801754?text=Hola%20equipo%20JMKT%2C%20quiero%20probar%20c%C3%B3mo%20responde%20el%20asistente%20para%20mi%20empresa"
             target="_blank"
             rel="noopener noreferrer"
             class="inline-flex items-center justify-center rounded-xl bg-white/14 hover:bg-white/22 text-white border border-white/25 font-semibold text-sm px-7 py-3.5 transition-all"
           >
-            Hablar con Agente JMKT
+            Hablar por WhatsApp
           </a>
         </div>
       </div>
