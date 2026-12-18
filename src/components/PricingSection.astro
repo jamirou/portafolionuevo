@@ -35,7 +35,7 @@ const plans = [
       'Cobertura para 1 a 2 sucursales o líneas de negocio',
       'Entrenamiento con historial real de tus mejores vendedores',
       'Envío automático de fotos, fichas técnicas y videos',
-      'Resumen ejecutivo semanal por IA en el Portal del Dueño',
+      'Resumen ejecutivo semanal por IA en el Portal CRM',
       'Ajustes continuos de guion comercial y soporte prioritario',
     ],
   },
@@ -61,18 +61,17 @@ const plans = [
 ];
 ---
 
-<section id="planes" class="py-20 sm:py-28 bg-[#f8fafc] border-t border-slate-200/70">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6">
-    <div class="reveal max-w-3xl mx-auto text-center">
-      <div class="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
-        Planes transparentes en pesos chilenos
-      </div>
-      <h2 class="mt-3 text-3xl sm:text-5xl font-extrabold tracking-tight text-[#070a10] leading-[1.08]">
-        Sin contratos anuales ni cobros sorpresa de instalación
+<section id="planes" class="py-18 sm:py-26 bg-[#F3F5FA] px-4 sm:px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="reveal max-w-2xl mx-auto text-center">
+      <p class="font-script text-3xl sm:text-4xl font-bold text-[#2D55D6]">
+        Planes claros en Chile
+      </p>
+      <h2 class="mt-1 font-heading text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-tight text-[#111827] leading-[1.08]">
+        Sin contratos anuales ni cobros sorpresa
       </h2>
-      <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
-        Empiezas con una demo online de 15 minutos usando tus propios productos o servicios. Si ves
-        que el agente responde como tu equipo, activamos en 48 a 72 horas.
+      <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+        Partimos con una demo online de 15 minutos usando tus propios productos o servicios. Si te encanta cómo responde, activamos en 48 a 72 horas.
       </p>
     </div>
 
@@ -80,61 +79,65 @@ const plans = [
       {
         plans.map((plan, idx) => (
           <div
-            style={`--reveal-delay: ${idx * 110}ms;`}
-            class:list={[
-              'reveal-scale rounded-3xl p-7 sm:p-8 flex flex-col justify-between border transition-all duration-300',
+            style={
               plan.featured
-                ? 'bg-[#070a10] text-white border-slate-800 shadow-[0_28px_70px_-24px_rgba(7,10,16,0.55)] lg:-translate-y-2 hover:lg:-translate-y-3'
-                : 'bg-white text-[#070a10] border-slate-200/90 hover:-translate-y-1 hover:shadow-lg',
+                ? `--reveal-delay: ${idx * 100}ms; background: linear-gradient(160deg, #4B74EA 0%, #2448BC 100%);`
+                : `--reveal-delay: ${idx * 100}ms;`
+            }
+            class:list={[
+              'reveal-scale rounded-[28px] p-7 sm:p-8 flex flex-col justify-between border transition-all duration-300',
+              plan.featured
+                ? 'text-white border-blue-400/40 shadow-[0_28px_70px_-24px_rgba(37,71,197,0.55)] lg:-translate-y-2 hover:lg:-translate-y-3'
+                : 'bg-white text-[#111827] border-slate-200/80 shadow-[0_12px_32px_-16px_rgba(15,23,42,0.08)] hover:-translate-y-1',
             ]}
           >
             <div>
               <div class="flex items-center justify-between gap-3">
-                <h3 class="text-xl font-extrabold tracking-tight">{plan.name}</h3>
+                <h3 class="font-heading text-xl font-bold tracking-tight">{plan.name}</h3>
                 {plan.badge && (
-                  <span class="rounded-full bg-[#c4ff00] text-[#070a10] text-[11px] font-extrabold px-3 py-1">
+                  <span class="rounded-full bg-[#C4FF00] text-[#0A1530] text-[11px] font-extrabold px-3 py-1">
                     {plan.badge}
                   </span>
                 )}
               </div>
 
-              <p class:list={['mt-2 text-sm', plan.featured ? 'text-slate-300' : 'text-slate-600']}>
+              <p class:list={['mt-2 text-sm', plan.featured ? 'text-blue-100' : 'text-slate-600']}>
                 {plan.subtitle}
               </p>
 
               <div class="mt-6 flex items-baseline gap-1.5">
-                <span class="text-4xl font-extrabold tracking-tight font-heading">{plan.price}</span>
-                <span class:list={['text-xs font-medium', plan.featured ? 'text-slate-400' : 'text-slate-500']}>
+                <span class="font-heading text-4xl font-bold tracking-tight">{plan.price}</span>
+                <span class:list={['text-xs font-medium', plan.featured ? 'text-blue-100/80' : 'text-slate-500']}>
                   {plan.period}
                 </span>
               </div>
 
               <div
                 class:list={[
-                  'mt-2 text-xs font-semibold',
-                  plan.featured ? 'text-[#c4ff00]' : 'text-emerald-700',
+                  'mt-2 text-xs font-bold',
+                  plan.featured ? 'text-[#D4FF66]' : 'text-emerald-700',
                 ]}
               >
                 {plan.setup}
               </div>
 
-              <ul class="mt-7 space-y-3 border-t border-current/10 pt-6">
+              <ul class="mt-7 space-y-3 border-t border-current/12 pt-6">
                 {plan.features.map((feat) => (
                   <li class="flex items-start gap-2.5 text-sm">
                     <svg
                       class:list={[
                         'w-4 h-4 mt-0.5 shrink-0',
-                        plan.featured ? 'text-[#c4ff00]' : 'text-[#070a10]',
+                        plan.featured ? 'text-[#D4FF66]' : 'text-[#2D55D6]',
                       ]}
                       viewBox="0 0 20 20"
                       fill="none"
                       stroke="currentColor"
-                      stroke-width="2.2"
+                      stroke-width="2.4"
                       aria-hidden="true"
                     >
                       <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 10.5l3.5 3.5 7.5-7.5" />
                     </svg>
-                    <span class={plan.featured ? 'text-slate-200' : 'text-slate-700'}>{feat}</span>
+                    <span class={plan.featured ? 'text-blue-50' : 'text-slate-700'}>{feat}</span>
                   </li>
                 ))}
               </ul>
@@ -146,10 +149,10 @@ const plans = [
                 target="_blank"
                 rel="noopener noreferrer"
                 class:list={[
-                  'inline-flex items-center justify-center w-full rounded-xl px-5 py-3.5 text-sm font-bold transition-colors',
+                  'inline-flex items-center justify-center w-full rounded-xl px-5 py-3.5 text-sm font-bold transition-colors shadow-sm',
                   plan.featured
-                    ? 'bg-[#c4ff00] hover:bg-[#d6ff4d] text-[#070a10]'
-                    : 'bg-[#070a10] hover:bg-slate-800 text-white',
+                    ? 'bg-white hover:bg-blue-50 text-[#1D3FA8]'
+                    : 'bg-[#EEF2FF] hover:bg-[#2D55D6] text-[#2D55D6] hover:text-white',
                 ]}
               >
                 {plan.ctaLabel}
@@ -160,24 +163,26 @@ const plans = [
       }
     </div>
 
-    <!-- Banner Demo Personalizada -->
-    <div class="reveal mt-10 rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-      <div class="max-w-2xl">
-        <div class="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
-          Prueba antes de decidir
+    <!-- Soft Pastel Demo Callout -->
+    <div
+      class="reveal mt-10 rounded-[28px] border border-indigo-200/70 p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
+      style="background: linear-gradient(135deg, #FFFFFF 0%, #EAF0FE 100%);"
+    >
+      <div class="flex items-center gap-4 max-w-2xl">
+        <img src="/assets/3d/calendar-3d.png" alt="" class="hidden sm:block w-16 h-16 object-contain shrink-0 float-3d-c" />
+        <div>
+          <h3 class="font-heading text-xl sm:text-2xl font-bold text-[#111827]">
+            ¿Quieres verlo respondiendo con los datos de tu propia empresa?
+          </h3>
+          <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">
+            Envíanos una muestra de tus productos o servicios y en 15 minutos probamos juntos un agente configurado para tu negocio.
+          </p>
         </div>
-        <h3 class="mt-1.5 text-xl sm:text-2xl font-extrabold text-[#070a10]">
-          ¿Quieres verlo respondiendo con los precios o servicios de tu propia empresa?
-        </h3>
-        <p class="mt-2 text-sm text-slate-600 leading-relaxed">
-          Envíanos una muestra de tu catálogo o servicios y en una reunión online de 15 minutos
-          probamos juntos un agente configurado para tu negocio.
-        </p>
       </div>
       <div class="flex flex-wrap gap-3 shrink-0">
         <a
           href="/demo"
-          class="inline-flex items-center justify-center rounded-full bg-[#f8fafc] hover:bg-slate-100 text-[#070a10] border border-slate-300 font-semibold text-sm px-5 py-3 transition-colors"
+          class="inline-flex items-center justify-center rounded-xl bg-white hover:bg-slate-50 text-[#111827] border border-slate-200 font-semibold text-sm px-5 py-3 transition-colors"
         >
           Simulador interactivo
         </a>
@@ -185,7 +190,7 @@ const plans = [
           href="https://wa.me/56947185397?text=Hola%20equipo%20JMKT%2C%20quiero%20agendar%20una%20demo%20online%20de%2015%20minutos%20con%20una%20muestra%20de%20mi%20negocio"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center justify-center rounded-full bg-[#070a10] hover:bg-slate-800 text-white font-semibold text-sm px-6 py-3 transition-colors"
+          class="inline-flex items-center justify-center rounded-xl bg-[#2D55D6] hover:bg-[#2244B5] text-white font-bold text-sm px-6 py-3 transition-colors shadow-sm"
         >
           Agendar demo 15 min
         </a>

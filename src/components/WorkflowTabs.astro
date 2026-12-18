@@ -1,78 +1,77 @@
 ---
 ---
 
-<section id="flujos" class="bg-[#f8fafc] border-y border-slate-200/80 py-16 sm:py-24 px-4 sm:px-6">
+<section id="flujos" class="bg-[#E9EEF9] py-18 sm:py-26 px-4 sm:px-6">
   <div class="max-w-6xl mx-auto space-y-10">
-    <div class="max-w-2xl mx-auto text-center space-y-3 reveal">
-      <p class="text-xs font-mono uppercase tracking-[0.2em] text-slate-500">
-        Flujos adaptados por industria
+    <div class="max-w-2xl mx-auto text-center space-y-2 reveal">
+      <p class="font-script text-3xl sm:text-4xl font-bold text-[#2D55D6]">
+        Flujos a tu medida
       </p>
-      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#070a10] leading-[1.1]">
-        Para cada tipo de negocio, su propio lenguaje y flujo<span class="text-[#65a30d]">.</span>
+      <h2 class="font-heading text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-tight text-[#111827] leading-[1.08]">
+        Para cada industria, <span class="text-[#2D55D6]">su propia solución.</span>
       </h2>
-      <p class="text-sm sm:text-base text-slate-600">
-        No usamos plantillas genéricas. Adaptamos vocabulario, reglas y métricas a cómo realmente compra tu cliente.
+      <p class="text-sm sm:text-base text-slate-600 pt-1">
+        Adaptamos vocabulario, reglas y métricas a cómo realmente compra o agenda tu cliente en Chile.
       </p>
     </div>
 
     <!-- Interactive Industry Pill Tabs -->
-    <div class="flex flex-wrap items-center justify-center gap-2" role="tablist" aria-label="Flujos por rubro">
-      <button type="button" data-wf-tab="ferreteria" class="wf-tab-btn rounded-xl bg-[#070a10] text-white px-4 py-2.5 text-xs sm:text-sm font-semibold transition cursor-pointer">
+    <div class="reveal flex flex-wrap items-center justify-center gap-2.5" role="tablist" aria-label="Flujos por rubro">
+      <button type="button" data-wf-tab="ferreteria" class="wf-tab-btn rounded-xl bg-[#2D55D6] text-white shadow-md shadow-blue-600/20 px-4 py-2.5 text-xs sm:text-sm font-semibold transition-all cursor-pointer">
         Ferreterías y Eléctricas
       </button>
-      <button type="button" data-wf-tab="salud" class="wf-tab-btn rounded-xl bg-white border border-slate-200 text-slate-700 hover:border-slate-400 px-4 py-2.5 text-xs sm:text-sm font-semibold transition cursor-pointer">
+      <button type="button" data-wf-tab="salud" class="wf-tab-btn rounded-xl bg-white border border-slate-200/80 text-slate-700 hover:border-blue-300 px-4 py-2.5 text-xs sm:text-sm font-semibold transition-all cursor-pointer">
         Clínicas y Salud
       </button>
-      <button type="button" data-wf-tab="automotora" class="wf-tab-btn rounded-xl bg-white border border-slate-200 text-slate-700 hover:border-slate-400 px-4 py-2.5 text-xs sm:text-sm font-semibold transition cursor-pointer">
+      <button type="button" data-wf-tab="automotora" class="wf-tab-btn rounded-xl bg-white border border-slate-200/80 text-slate-700 hover:border-blue-300 px-4 py-2.5 text-xs sm:text-sm font-semibold transition-all cursor-pointer">
         Automotoras y Talleres
       </button>
-      <button type="button" data-wf-tab="proyectos" class="wf-tab-btn rounded-xl bg-white border border-slate-200 text-slate-700 hover:border-slate-400 px-4 py-2.5 text-xs sm:text-sm font-semibold transition cursor-pointer">
+      <button type="button" data-wf-tab="proyectos" class="wf-tab-btn rounded-xl bg-white border border-slate-200/80 text-slate-700 hover:border-blue-300 px-4 py-2.5 text-xs sm:text-sm font-semibold transition-all cursor-pointer">
         Proyectos a Medida
       </button>
     </div>
 
-    <!-- 2-Column Dynamic Showcase -->
+    <!-- 2-Column Dynamic Showcase (Vambe-style Light Pastel Steps + Rich Mockup + Floating 3D Icon) -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-      <!-- Left: 4 Operational Stages -->
-      <div class="lg:col-span-6 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 flex flex-col justify-between gap-6">
+      <!-- Left: 4 Colorful Pastel Steps -->
+      <div class="reveal-scale lg:col-span-6 rounded-[28px] border border-white/80 bg-white/95 shadow-[0_18px_48px_-20px_rgba(15,23,42,0.12)] p-6 sm:p-8 flex flex-col justify-between gap-6">
         <div class="space-y-5">
           <div>
-            <div id="wf-kicker" class="text-[11px] font-mono uppercase tracking-[0.18em] text-[#4d7c0f] font-bold">
+            <div id="wf-kicker" class="text-xs font-bold text-[#2D55D6]">
               Ferreterías, eléctricas y repuestos
             </div>
-            <h3 id="wf-title" class="text-xl sm:text-2xl font-bold text-[#070a10] mt-1">
+            <h3 id="wf-title" class="font-heading text-xl sm:text-2xl font-bold text-[#111827] mt-1 leading-snug">
               Cotiza listas por audio o foto en segundos sin colapsar el mesón
             </h3>
           </div>
 
-          <div id="wf-steps" class="space-y-4">
-            <!-- Populated cleanly via inline script + SSR default -->
-            <div class="flex gap-3.5">
-              <span class="font-mono text-xs font-bold text-[#4d7c0f] pt-0.5">01</span>
+          <div id="wf-steps" class="space-y-3.5">
+            <div class="flex items-start gap-3.5 rounded-2xl bg-[#FFF6EB] border border-amber-100 p-3.5">
+              <span class="shrink-0 w-8 h-8 rounded-xl bg-amber-400/20 text-amber-800 text-xs font-extrabold flex items-center justify-center">01</span>
               <div>
-                <div class="text-sm font-bold text-[#070a10]">Captura multimodal</div>
-                <p class="text-xs text-slate-600 mt-0.5">Recibe textos, notas de voz largas de maestros y fotos de listas escritas a mano.</p>
+                <div class="text-sm font-bold text-[#111827]">Captura multimodal</div>
+                <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">Recibe textos, notas de voz largas de maestros y fotos de listas escritas a mano.</p>
               </div>
             </div>
-            <div class="flex gap-3.5">
-              <span class="font-mono text-xs font-bold text-[#4d7c0f] pt-0.5">02</span>
+            <div class="flex items-start gap-3.5 rounded-2xl bg-[#EEF4FF] border border-blue-100 p-3.5">
+              <span class="shrink-0 w-8 h-8 rounded-xl bg-blue-500/15 text-[#2D55D6] text-xs font-extrabold flex items-center justify-center">02</span>
               <div>
-                <div class="text-sm font-bold text-[#070a10]">Consulta SKUs y stock real</div>
-                <p class="text-xs text-slate-600 mt-0.5">Busca códigos exactos y equivalentes en Bsale, Excel, PDF o WooCommerce con precios netos reales.</p>
+                <div class="text-sm font-bold text-[#111827]">Consulta SKUs y stock real</div>
+                <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">Busca códigos exactos y equivalentes en Bsale, Excel, PDF o WooCommerce con precios netos reales.</p>
               </div>
             </div>
-            <div class="flex gap-3.5">
-              <span class="font-mono text-xs font-bold text-[#4d7c0f] pt-0.5">03</span>
+            <div class="flex items-start gap-3.5 rounded-2xl bg-[#F4EEFF] border border-purple-100 p-3.5">
+              <span class="shrink-0 w-8 h-8 rounded-xl bg-purple-500/15 text-purple-700 text-xs font-extrabold flex items-center justify-center">03</span>
               <div>
-                <div class="text-sm font-bold text-[#070a10]">Seguimiento automático</div>
-                <p class="text-xs text-slate-600 mt-0.5">Si el maestro cotizó y no confirmó, retoma dentro de 24 h sin costo extra en Meta.</p>
+                <div class="text-sm font-bold text-[#111827]">Seguimiento automático</div>
+                <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">Si el maestro cotizó y no confirmó, retoma dentro de 24 h sin costo extra en Meta.</p>
               </div>
             </div>
-            <div class="flex gap-3.5">
-              <span class="font-mono text-xs font-bold text-[#4d7c0f] pt-0.5">04</span>
+            <div class="flex items-start gap-3.5 rounded-2xl bg-[#EAFBF1] border border-emerald-100 p-3.5">
+              <span class="shrink-0 w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-700 text-xs font-extrabold flex items-center justify-center">04</span>
               <div>
-                <div class="text-sm font-bold text-[#070a10]">Derivación lista para facturar</div>
-                <p class="text-xs text-slate-600 mt-0.5">Avisa al vendedor de la sucursal exacta con cantidades, SKUs, RUT y despacho.</p>
+                <div class="text-sm font-bold text-[#111827]">Derivación lista para facturar</div>
+                <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">Avisa al vendedor de la sucursal exacta con cantidades, SKUs, RUT y despacho.</p>
               </div>
             </div>
           </div>
@@ -87,34 +86,45 @@
             href="https://wa.me/56976985274?text=Hola%2C%20vengo%20desde%20jmkt.cl%20y%20quiero%20probar%20la%20demo%20el%C3%A9ctrica"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 rounded-xl bg-[#070a10] hover:bg-slate-800 text-white font-bold text-xs px-4 py-2.5 transition"
+            class="inline-flex items-center gap-2 rounded-xl bg-[#2D55D6] hover:bg-[#2244B5] text-white font-bold text-xs px-4 py-2.5 transition shadow-sm"
           >
             <span id="wf-cta-label">Probar bot eléctrico en WhatsApp</span>
-            <svg class="w-3.5 h-3.5 text-[#c4ff00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
         </div>
       </div>
 
-      <!-- Right: Live Visual Conversation & KPI Card -->
-      <div class="lg:col-span-6 rounded-2xl border border-slate-800 bg-[#070a10] text-white p-6 sm:p-7 flex flex-col justify-between gap-5">
-        <div class="flex items-center justify-between border-b border-slate-800 pb-4">
-          <div>
-            <div id="wf-mock-agent" class="text-sm font-bold text-white">Agente Eléctrico JMKT</div>
-            <div class="text-[11px] font-mono text-emerald-400">En línea &middot; Respuesta en tiempo real</div>
+      <!-- Right: Velvet Deep Indigo Live Chat Screen + Dynamic 3D Render -->
+      <div
+        class="reveal-scale lg:col-span-6 relative rounded-[28px] text-white p-6 sm:p-7 flex flex-col justify-between gap-5 shadow-[0_26px_60px_-20px_rgba(17,31,74,0.45)] overflow-hidden"
+        style="background: linear-gradient(155deg, #16254C 0%, #0C1633 100%);"
+      >
+        <div class="flex items-center justify-between gap-3 border-b border-white/10 pb-4 relative z-10">
+          <div class="flex items-center gap-3 min-w-0">
+            <img
+              id="wf-mock-3d"
+              src="/assets/3d/catalog-sync-3d.png"
+              alt=""
+              class="float-3d-a w-13 h-13 object-contain shrink-0 drop-shadow-lg"
+            />
+            <div class="min-w-0">
+              <div id="wf-mock-agent" class="font-heading text-base font-bold text-white truncate">Agente Eléctrico JMKT</div>
+              <div class="text-xs text-emerald-300 font-medium">En línea &middot; Respuesta en tiempo real</div>
+            </div>
           </div>
-          <span id="wf-mock-badge" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-[10px] font-mono text-[#c4ff00]">
+          <span id="wf-mock-badge" class="rounded-full bg-white/12 border border-white/15 px-3 py-1 text-[11px] font-semibold text-[#D4FF66] shrink-0">
             226 SKUs conectados
           </span>
         </div>
 
-        <div id="wf-mock-chat" class="space-y-3 text-xs leading-relaxed">
+        <div id="wf-mock-chat" class="space-y-3 text-xs sm:text-[13px] leading-relaxed relative z-10">
           <div class="flex justify-end">
-            <div class="max-w-[85%] rounded-2xl rounded-tr-sm bg-[#005c4b] text-slate-50 px-3.5 py-2.5">
+            <div class="max-w-[85%] rounded-2xl rounded-tr-sm bg-[#2D55D6] text-white px-4 py-3 shadow-sm">
               Hola, necesito 3 rollos de cable EVA 2.5mm y 4 automáticos 16A curva C con factura para retiro hoy.
             </div>
           </div>
           <div class="flex justify-start">
-            <div class="max-w-[88%] rounded-2xl rounded-tl-sm bg-[#182229] border border-slate-700/60 text-slate-100 px-3.5 py-2.5">
+            <div class="max-w-[88%] rounded-2xl rounded-tl-sm bg-white/10 backdrop-blur-md border border-white/15 text-blue-50 px-4 py-3">
               Hola! Tenemos stock para entrega hoy:
               <br />&bull; 3x Cable EVA 2.5mm Cocesa 100m &mdash; $128.970 neto
               <br />&bull; 4x Automático 1P 16A Curva C CHINT &mdash; $9.960 neto
@@ -123,18 +133,18 @@
           </div>
         </div>
 
-        <div id="wf-mock-metrics" class="grid grid-cols-3 gap-2.5 pt-3 border-t border-slate-800 text-center">
-          <div class="rounded-xl bg-[#0d1424] border border-slate-800 p-2.5">
-            <div class="text-sm font-extrabold text-[#c4ff00]">1,8 s</div>
-            <div class="text-[10px] text-slate-400">Velocidad</div>
+        <div id="wf-mock-metrics" class="grid grid-cols-3 gap-2.5 pt-4 border-t border-white/10 text-center relative z-10">
+          <div class="rounded-2xl bg-white/8 border border-white/10 p-3">
+            <div class="font-heading text-base font-bold text-[#D4FF66]">1,8 s</div>
+            <div class="text-[11px] text-blue-100/80">Velocidad</div>
           </div>
-          <div class="rounded-xl bg-[#0d1424] border border-slate-800 p-2.5">
-            <div class="text-sm font-extrabold text-white">0%</div>
-            <div class="text-[10px] text-slate-400">Alucinación</div>
+          <div class="rounded-2xl bg-white/8 border border-white/10 p-3">
+            <div class="font-heading text-base font-bold text-white">0%</div>
+            <div class="text-[11px] text-blue-100/80">Alucinación</div>
           </div>
-          <div class="rounded-xl bg-[#0d1424] border border-slate-800 p-2.5">
-            <div class="text-sm font-extrabold text-emerald-400">24/7</div>
-            <div class="text-[10px] text-slate-400">Cobertura</div>
+          <div class="rounded-2xl bg-white/8 border border-white/10 p-3">
+            <div class="font-heading text-base font-bold text-emerald-300">24/7</div>
+            <div class="text-[11px] text-blue-100/80">Cobertura</div>
           </div>
         </div>
       </div>
@@ -143,6 +153,13 @@
 </section>
 
 <script>
+  const STEP_STYLES = [
+    ['bg-[#FFF6EB] border-amber-100', 'bg-amber-400/20 text-amber-800'],
+    ['bg-[#EEF4FF] border-blue-100', 'bg-blue-500/15 text-[#2D55D6]'],
+    ['bg-[#F4EEFF] border-purple-100', 'bg-purple-500/15 text-purple-700'],
+    ['bg-[#EAFBF1] border-emerald-100', 'bg-emerald-500/15 text-emerald-700'],
+  ];
+
   const WORKFLOW_DATA = {
     ferreteria: {
       kicker: 'Ferreterías, eléctricas y repuestos',
@@ -151,6 +168,7 @@
       ctaHref: 'https://wa.me/56976985274?text=Hola%2C%20vengo%20desde%20jmkt.cl%20y%20quiero%20probar%20la%20demo%20el%C3%A9ctrica',
       ctaLabel: 'Probar bot eléctrico en WhatsApp',
       ctaExternal: true,
+      icon3d: '/assets/3d/catalog-sync-3d.png',
       agent: 'Agente Eléctrico JMKT',
       badge: '226 SKUs conectados',
       userMsg: 'Hola, necesito 3 rollos de cable EVA 2.5mm y 4 automáticos 16A curva C con factura para retiro hoy.',
@@ -169,12 +187,13 @@
       ctaHref: '/demo',
       ctaLabel: 'Simular mi clínica ahora',
       ctaExternal: false,
+      icon3d: '/assets/3d/calendar-3d.png',
       agent: 'Recepción IA · Clínica Salud',
       badge: 'Protocolos clínicos',
       userMsg: 'Hola, quiero consultar por evaluación de implantes y saber si atienden con Isapre.',
       botMsg: 'Hola! Qué gusto saludarte. Para implantes partimos con una evaluación con nuestro implantólogo para revisar tu caso.<br /><br />Emitimos boleta desglosada para reembolso directo en tu Isapre. ¿Es tu primera atención con nosotros o vienes a control?',
       steps: [
-        ['01', 'Trato cercano y humano', 'Cero lenguaje de "catálogo/SKU": responde dudas sobre tratamientos, convenios y aranceles referenciales.'],
+        ['01', 'Trato cercano y humano', 'Responde dudas sobre tratamientos, convenios, previsión y aranceles referenciales con lenguaje cercano.'],
         ['02', 'Diferencia nuevos vs controles', 'Separa pacientes nuevos de controles antiguos para no mezclar agendas ni saturar recepción.'],
         ['03', 'Recupera consultas nocturnas', 'Atiende noches y domingos cuando más escriben los pacientes y deja todo listo para confirmar hora.'],
         ['04', 'Aviso limpio a recepción', 'Envía resumen del paciente a recepción sin pausar la atención ni inventar diagnósticos médicos.'],
@@ -187,6 +206,7 @@
       ctaHref: 'https://wa.me/56943801749?text=Hola%2C%20vengo%20desde%20jmkt.cl%20y%20quiero%20probar%20la%20demo%20automotora',
       ctaLabel: 'Probar bot automotora en WhatsApp',
       ctaExternal: true,
+      icon3d: '/assets/3d/whatsapp-3d.png',
       agent: 'Automotora JMKT',
       badge: '18 vehículos en stock',
       userMsg: 'Hola, busco un SUV automático bajo 15 millones y quiero dejar mi Kia Morning 2017 en parte de pago.',
@@ -205,6 +225,7 @@
       ctaHref: '/demo',
       ctaLabel: 'Simular mi negocio a medida',
       ctaExternal: false,
+      icon3d: '/assets/3d/phone-voice-3d.png',
       agent: 'Asesor Técnico · Proyectos',
       badge: 'Filtro automático',
       userMsg: 'Hola, quiero cotizar instalación de aire acondicionado para un living de 32 m² en Puente Alto.',
@@ -227,8 +248,8 @@
       document.querySelectorAll('.wf-tab-btn').forEach((other) => {
         const active = other === btn;
         other.className = active
-          ? 'wf-tab-btn rounded-xl bg-[#070a10] text-white px-4 py-2.5 text-xs sm:text-sm font-semibold transition cursor-pointer'
-          : 'wf-tab-btn rounded-xl bg-white border border-slate-200 text-slate-700 hover:border-slate-400 px-4 py-2.5 text-xs sm:text-sm font-semibold transition cursor-pointer';
+          ? 'wf-tab-btn rounded-xl bg-[#2D55D6] text-white shadow-md shadow-blue-600/20 px-4 py-2.5 text-xs sm:text-sm font-semibold transition-all cursor-pointer'
+          : 'wf-tab-btn rounded-xl bg-white border border-slate-200/80 text-slate-700 hover:border-blue-300 px-4 py-2.5 text-xs sm:text-sm font-semibold transition-all cursor-pointer';
       });
 
       const kicker = document.getElementById('wf-kicker');
@@ -240,10 +261,12 @@
       const mockAgent = document.getElementById('wf-mock-agent');
       const mockBadge = document.getElementById('wf-mock-badge');
       const mockChat = document.getElementById('wf-mock-chat');
+      const mock3d = document.getElementById('wf-mock-3d');
 
       if (kicker) kicker.textContent = d.kicker;
       if (title) title.textContent = d.title;
       if (offer) offer.innerHTML = d.offer;
+      if (mock3d) mock3d.setAttribute('src', d.icon3d);
       if (cta) {
         cta.setAttribute('href', d.ctaHref);
         if (d.ctaExternal) {
@@ -261,14 +284,17 @@
       if (stepsWrap) {
         stepsWrap.innerHTML = d.steps
           .map(
-            ([num, stTitle, stDesc]) => `
-            <div class="flex gap-3.5">
-              <span class="font-mono text-xs font-bold text-[#4d7c0f] pt-0.5">${num}</span>
-              <div>
-                <div class="text-sm font-bold text-[#070a10]">${stTitle}</div>
-                <p class="text-xs text-slate-600 mt-0.5">${stDesc}</p>
-              </div>
-            </div>`,
+            ([num, stTitle, stDesc], i) => {
+              const [boxCls, badgeCls] = STEP_STYLES[i % STEP_STYLES.length];
+              return `
+                <div class="flex items-start gap-3.5 rounded-2xl border p-3.5 ${boxCls}">
+                  <span class="shrink-0 w-8 h-8 rounded-xl text-xs font-extrabold flex items-center justify-center ${badgeCls}">${num}</span>
+                  <div>
+                    <div class="text-sm font-bold text-[#111827]">${stTitle}</div>
+                    <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">${stDesc}</p>
+                  </div>
+                </div>`;
+            },
           )
           .join('');
       }
@@ -276,10 +302,10 @@
       if (mockChat) {
         mockChat.innerHTML = `
           <div class="flex justify-end">
-            <div class="max-w-[85%] rounded-2xl rounded-tr-sm bg-[#005c4b] text-slate-50 px-3.5 py-2.5">${d.userMsg}</div>
+            <div class="max-w-[85%] rounded-2xl rounded-tr-sm bg-[#2D55D6] text-white px-4 py-3 shadow-sm">${d.userMsg}</div>
           </div>
           <div class="flex justify-start">
-            <div class="max-w-[88%] rounded-2xl rounded-tl-sm bg-[#182229] border border-slate-700/60 text-slate-100 px-3.5 py-2.5">${d.botMsg}</div>
+            <div class="max-w-[88%] rounded-2xl rounded-tl-sm bg-white/10 backdrop-blur-md border border-white/15 text-blue-50 px-4 py-3">${d.botMsg}</div>
           </div>`;
       }
     });

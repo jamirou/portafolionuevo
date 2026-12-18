@@ -1,22 +1,22 @@
 ---
 const steps = [
   {
-    step: 'Paso 01',
+    step: '01',
     title: 'Conectamos tu número oficial de WhatsApp',
     description:
-      'Activamos un chip prepago dedicado o migramos tu número comercial a Meta Cloud API Oficial, sin interrumpir tus ventas actuales.',
+      'Activamos un chip prepago dedicado o migramos tu línea comercial a Meta Cloud API Oficial, sin interrumpir tus ventas actuales.',
   },
   {
-    step: 'Paso 02',
+    step: '02',
     title: 'Entrenamos con tus precios, reglas y chats reales',
     description:
-      'Subimos tu Excel, PDF, catálogo Bsale/Shopify o protocolo de atención, más ejemplos reales de tus mejores vendedores para replicar su criterio.',
+      'Subimos tu Excel, PDF, catálogo Bsale/Shopify o protocolo de atención, más conversaciones reales de tus mejores vendedores.',
   },
   {
-    step: 'Paso 03',
-    title: 'Pruebas en vivo y acceso al Portal del Dueño',
+    step: '03',
+    title: 'Pruebas en vivo y entrega de tu CRM Kanban',
     description:
-      'En 48 a 72 horas pruebas tu agente con audios, fotos y preguntas difíciles. Cuando apruebas cada respuesta, activamos producción y te entregamos tu panel.',
+      'En 48 a 72 horas pruebas tu agente con audios, fotos y preguntas difíciles. Cuando apruebas todo, activamos y te entregamos tu portal.',
   },
 ];
 
@@ -24,13 +24,30 @@ const videoUrl =
   'https://hpjpvrnukxokiotlkflk.supabase.co/storage/v1/object/public/jmkt-media/videos/jmkt_reel_focus_9x16_1080p.mp4';
 ---
 
-<section id="video" class="py-20 sm:py-28 bg-white">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6">
-    <div class="reveal-scale rounded-[2rem] bg-[#070a10] text-white border border-slate-800 p-6 sm:p-10 lg:p-12 overflow-hidden shadow-[0_28px_80px_-28px_rgba(7,10,16,0.5)]">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+<section id="video" class="py-18 sm:py-26 bg-[#E9EEF9] px-4 sm:px-6">
+  <div class="max-w-6xl mx-auto">
+    <div
+      class="reveal-scale rounded-[32px] text-white p-6 sm:p-10 lg:p-12 relative overflow-hidden shadow-[0_30px_80px_-24px_rgba(37,71,197,0.45)]"
+      style="background: linear-gradient(155deg, #4B74EA 0%, #274CC6 55%, #19359A 100%);"
+    >
+      <!-- Floating 3D Spark Accent -->
+      <img
+        src="/assets/3d/ai-spark-3d.png"
+        alt=""
+        aria-hidden="true"
+        class="float-3d-a hidden lg:block pointer-events-none select-none absolute right-10 top-8 w-20 h-20 object-contain drop-shadow-[0_14px_22px_rgba(10,20,66,0.35)]"
+      />
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10">
         <!-- Video Vertical Real JMKT -->
-        <div class="lg:col-span-5 flex justify-center">
-          <div class="w-full max-w-[300px] rounded-[2rem] bg-[#111827] border border-slate-700/80 p-2.5 shadow-2xl">
+        <div class="lg:col-span-5 flex justify-center relative">
+          <img
+            src="/assets/3d/whatsapp-3d.png"
+            alt=""
+            aria-hidden="true"
+            class="float-3d-b hidden sm:block pointer-events-none select-none absolute -left-2 -bottom-4 w-20 h-20 object-contain drop-shadow-[0_18px_24px_rgba(10,20,66,0.42)] z-20"
+          />
+          <div class="w-full max-w-[300px] rounded-[2rem] bg-white/15 backdrop-blur-md border border-white/25 p-2.5 shadow-2xl">
             <div class="relative rounded-[1.5rem] overflow-hidden bg-black aspect-[9/16]">
               <video
                 src={videoUrl}
@@ -42,41 +59,40 @@ const videoUrl =
                 Tu navegador no soporta la reproducción de video HTML5.
               </video>
             </div>
-            <div class="mt-3 px-2 pb-1 flex items-center justify-between text-[11px] text-slate-400">
-              <span class="font-semibold text-white">JMKT en acción</span>
-              <span>Demo real · 27 seg</span>
+            <div class="mt-3 px-2 pb-1 flex items-center justify-between text-[11px] text-blue-100">
+              <span class="font-bold text-white">JMKT en acción</span>
+              <span>Demo real &middot; 27 seg</span>
             </div>
           </div>
         </div>
 
         <!-- Copy + Timeline 48-72h -->
         <div class="lg:col-span-7">
-          <div class="inline-flex items-center gap-2 rounded-full bg-white/5 border border-white/10 px-3.5 py-1.5 text-xs font-medium text-[#c4ff00]">
-            <span>Puesta en marcha en 48 a 72 horas</span>
-          </div>
+          <p class="font-script text-3xl sm:text-4xl font-bold text-[#D4FF66]">
+            En menos de 72 horas
+          </p>
 
-          <h2 class="mt-5 text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.08] text-white">
+          <h2 class="mt-1 font-heading text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight leading-[1.08] text-white">
             Mira cómo trabaja JMKT en menos de un minuto
           </h2>
 
-          <p class="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl">
-            Sin proyectos eternos ni integraciones complejas. Nuestro equipo se encarga de la
-            configuración completa para que empieces a recuperar cotizaciones esta misma semana.
+          <p class="mt-4 text-sm sm:text-base text-blue-100/95 leading-relaxed max-w-xl">
+            Sin proyectos eternos ni integraciones complejas. Nuestro equipo deja todo configurado para que empieces a rescatar ventas esta misma semana.
           </p>
 
-          <div class="mt-8 space-y-5">
+          <div class="mt-7 space-y-4">
             {
               steps.map((item, idx) => (
                 <div
-                  class="reveal flex items-start gap-4 rounded-2xl bg-white/[0.04] hover:bg-white/[0.07] border border-white/[0.08] p-4 sm:p-5 transition-colors"
-                  style={`--reveal-delay: ${idx * 110}ms;`}
+                  class="reveal flex items-start gap-4 rounded-2xl bg-white/12 hover:bg-white/16 backdrop-blur-md border border-white/18 p-4 sm:p-5 transition-colors"
+                  style={`--reveal-delay: ${idx * 100}ms;`}
                 >
-                  <div class="shrink-0 rounded-xl bg-[#c4ff00] text-[#070a10] text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1.5">
+                  <div class="shrink-0 w-9 h-9 rounded-xl bg-white text-[#2448BC] text-xs font-extrabold flex items-center justify-center shadow-xs">
                     {item.step}
                   </div>
                   <div class="min-w-0">
-                    <h3 class="text-sm sm:text-base font-bold text-white">{item.title}</h3>
-                    <p class="mt-1 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    <h3 class="font-heading text-sm sm:text-base font-bold text-white">{item.title}</h3>
+                    <p class="mt-1 text-xs sm:text-sm text-blue-100/90 leading-relaxed">
                       {item.description}
                     </p>
                   </div>
@@ -88,7 +104,7 @@ const videoUrl =
           <div class="mt-8 flex flex-wrap items-center gap-3">
             <a
               href="/demo"
-              class="inline-flex items-center justify-center gap-2 rounded-full bg-[#c4ff00] hover:bg-[#d6ff4d] text-[#070a10] font-bold text-sm px-6 py-3.5 transition-colors"
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-white hover:bg-blue-50 text-[#1D3FA8] font-bold text-sm px-6 py-3.5 transition-all hover:-translate-y-0.5 shadow-lg"
             >
               Probar simulador con mi empresa
             </a>
@@ -96,9 +112,9 @@ const videoUrl =
               href="https://wa.me/56947185397?text=Hola%20equipo%20JMKT%2C%20vi%20el%20video%20en%20jmkt.cl%20y%20quiero%20agendar%20una%20demo%20de%2015%20min"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-2 rounded-full bg-white/10 hover:bg-white/15 text-white border border-white/15 font-semibold text-sm px-6 py-3.5 transition-colors"
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-white/14 hover:bg-white/22 text-white border border-white/25 font-semibold text-sm px-6 py-3.5 transition-all"
             >
-              Agendar demo de 15 min
+              Agendar asesoría 15 min
             </a>
           </div>
         </div>

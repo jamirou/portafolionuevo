@@ -1,113 +1,134 @@
 ---
-const metrics = [
+const topMetrics = [
   {
     value: '< 5 seg',
     countTo: 5,
     prefix: '< ',
     suffix: ' seg',
-    label: 'Tiempo promedio de respuesta',
+    title: 'Respuesta instantánea',
     detail: 'Incluso en horarios peak, noches, sábados y feriados.',
+    icon: '/assets/3d/ai-spark-3d.png',
+    floatClass: 'float-3d-a',
   },
   {
     value: '100%',
     countTo: 100,
     prefix: '',
     suffix: '%',
-    label: 'Precios verificados en origen',
-    detail: 'Cotiza estrictamente desde tu Excel, PDF, Bsale o tienda.',
+    title: 'Precios verificados',
+    detail: 'Cotiza estrictamente desde tu Bsale, Shopify, Excel o PDF sin inventar.',
+    icon: '/assets/3d/catalog-sync-3d.png',
+    floatClass: 'float-3d-b',
   },
   {
     value: '+15 hrs',
     countTo: 15,
     prefix: '+',
     suffix: ' hrs',
-    label: 'Ahorro semanal por vendedor',
+    title: 'Ahorro semanal por vendedor',
     detail: 'Tu equipo se enfoca en cerrar ventas y despachar, no en repetir precios.',
+    icon: '/assets/3d/kanban-crm-3d.png',
+    floatClass: 'float-3d-c',
   },
-  {
-    value: '$0 CLP',
-    countTo: 0,
-    prefix: '$',
-    suffix: ' CLP',
-    label: 'Costo Meta por rescate en 24h',
-    detail: 'Seguimiento anti-"visto" automático dentro de la ventana gratuita oficial.',
-  },
+];
+
+const bottomStrip = [
+  { value: '24/7', label: 'Atención sin interrupciones' },
+  { value: '$0 CLP', label: 'Costo Meta por rescate en 24h' },
+  { value: '48–72 h', label: 'Puesta en marcha llave en mano' },
 ];
 
 const pillars = [
   {
-    number: '01',
-    tag: 'Atención y Ventas 24/7',
-    title: 'JMKT Agentes IA',
-    description:
-      'Tu agente comercial en WhatsApp Business Oficial. Comprende texto, notas de voz y fotos de listas, responde con el tono real de tu empresa, rescata cotizaciones sin respuesta y avisa a tu equipo sin pausarse.',
-    bullets: [
-      'Conexión oficial vía Meta WhatsApp Cloud API',
-      'Comprensión de audios y fotos de pedidos',
-      'Seguimiento automático anti-"visto" en ventana gratuita',
-      'Envío de imágenes, fichas técnicas y videos de tu catálogo',
-    ],
-    ctaLabel: 'Probar simulador interactivo',
-    ctaHref: '/demo',
-    dark: false,
+    name: 'JMKT Agentes IA',
+    tagline: 'Atención, audios, fotos y seguimiento anti-"visto" en WhatsApp Oficial.',
+    icon: '/assets/3d/whatsapp-3d.png',
+    href: '/demo',
+    cta: 'Probar agente',
+    bgStyle: 'background: linear-gradient(155deg, #F6B25E 0%, #E78D35 100%);',
+    textClass: 'text-white',
+    pillBg: 'bg-white/20 text-white',
+    cardBottom: 'bg-white text-[#111827]',
+    elevated: false,
   },
   {
-    number: '02',
-    tag: 'CRM Kanban & Stock en Vivo',
-    title: 'JMKT Portal CRM & ERP',
-    description:
-      'Un CRM visual tipo Kanban pensado para dueños y vendedores en Chile. Arrastra clientes entre etapas, revisa cada chat, mide cuánto vendiste y sincroniza stock en vivo sin planillas manuales.',
-    bullets: [
-      'Tablero CRM Kanban (Nuevos, Seguimiento, Vendidos, Perdidos)',
-      'Métricas en tiempo real, dinero cotizado y radar de demanda',
-      'Sincronización con Bsale, Shopify, WooCommerce, Excel y PDF',
-      'Resumen ejecutivo semanal generado por IA',
-    ],
-    ctaLabel: 'Ver flujo por rubro',
-    ctaHref: '#flujos',
-    dark: true,
+    name: 'JMKT Portal CRM',
+    tagline: 'Tablero CRM Kanban Drag & Drop, métricas en vivo y sync con Bsale/Shopify.',
+    icon: '/assets/3d/kanban-crm-3d.png',
+    href: '#flujos',
+    cta: 'Ver cómo opera',
+    bgStyle: 'background: linear-gradient(155deg, #4B74EA 0%, #2448BC 100%);',
+    textClass: 'text-white',
+    pillBg: 'bg-[#C4FF00] text-[#0A1530]',
+    cardBottom: 'bg-white text-[#111827]',
+    elevated: true,
   },
   {
-    number: '03',
-    tag: 'Demanda y Posicionamiento',
-    title: 'JMKT Web & Crecimiento',
-    description:
-      'Si tu empresa necesita más consultas calificadas además de automatizar las que ya recibe, construimos la infraestructura digital completa para atraer tráfico directo a tu WhatsApp.',
-    bullets: [
-      'Sitios web rápidos orientados a cotización inmediata',
-      'Optimización en Google Maps y Google Business Profile',
-      'Campañas en Meta Ads y Google Ads con medición real',
-      'Secuencias comerciales y soporte continuo para crecer',
-    ],
-    ctaLabel: 'Consultar proyecto digital',
-    ctaHref:
-      'https://wa.me/56947185397?text=Hola%20equipo%20JMKT%2C%20quiero%20informaci%C3%B3n%20sobre%20JMKT%20Web%20y%20Crecimiento%20junto%20al%20Agente%20IA',
+    name: 'JMKT Crecimiento',
+    tagline: 'Webs orientadas a WhatsApp, Google Maps y campañas Meta/Google Ads.',
+    icon: '/assets/3d/calendar-3d.png',
+    href: 'https://wa.me/56947185397?text=Hola%20equipo%20JMKT%2C%20quiero%20conocer%20JMKT%20Crecimiento%20(Web%20y%20Campañas)%20junto%20al%20Agente%20IA',
     external: true,
-    dark: false,
+    cta: 'Consultar',
+    bgStyle: 'background: linear-gradient(155deg, #162447 0%, #0B132B 100%);',
+    textClass: 'text-white',
+    pillBg: 'bg-white/15 text-blue-100',
+    cardBottom: 'bg-white text-[#111827]',
+    elevated: false,
   },
 ];
 ---
 
-<!-- Franja de Métricas Operativas -->
-<section class="py-12 sm:py-16 bg-white border-y border-slate-100">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6">
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+<!-- Resultados Comprobados (Vambe-style 3D Vibrant Gradient Cards + Soft Frosted Strip) -->
+<section class="py-16 sm:py-24 bg-[#F3F5FA] px-4 sm:px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <p class="font-script text-3xl sm:text-4xl font-bold text-[#2D55D6]">
+        Resultados reales
+      </p>
+      <h2 class="mt-1 font-heading text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-tight text-[#111827] leading-[1.1]">
+        Números que hablan por sí mismos
+      </h2>
+    </div>
+
+    <!-- 3 Vibrant Indigo-Blue Cards with Floating 3D Renders -->
+    <div class="mt-14 grid grid-cols-1 md:grid-cols-3 gap-6">
       {
-        metrics.map((item, idx) => (
+        topMetrics.map((item, idx) => (
           <div
-            class="reveal-scale rounded-2xl bg-[#f8fafc] border border-slate-200/80 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-md"
-            style={`--reveal-delay: ${idx * 80}ms;`}
+            style={`--reveal-delay: ${idx * 100}ms; background: linear-gradient(160deg, #567DF2 0%, #3858D6 100%);`}
+            class="reveal-scale relative rounded-[26px] p-7 pt-12 text-white shadow-[0_22px_50px_-20px_rgba(45,85,214,0.5)] transition-transform duration-300 hover:-translate-y-1.5"
           >
+            <img
+              src={item.icon}
+              alt=""
+              class={`${item.floatClass} absolute -top-9 right-6 w-20 h-20 object-contain drop-shadow-[0_16px_22px_rgba(12,24,78,0.4)]`}
+            />
             <div
-              class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#070a10] font-heading"
-              data-count-to={item.countTo > 0 ? String(item.countTo) : undefined}
-              data-count-prefix={item.countTo > 0 ? item.prefix : undefined}
-              data-count-suffix={item.countTo > 0 ? item.suffix : undefined}
+              class="font-heading text-4xl sm:text-5xl font-bold tracking-tight"
+              data-count-to={String(item.countTo)}
+              data-count-prefix={item.prefix}
+              data-count-suffix={item.suffix}
             >
               {item.value}
             </div>
-            <div class="mt-2 text-sm font-semibold text-[#070a10]">{item.label}</div>
-            <p class="mt-1.5 text-xs leading-relaxed text-slate-600">{item.detail}</p>
+            <div class="mt-2.5 text-base font-bold text-white">{item.title}</div>
+            <p class="mt-1.5 text-xs sm:text-sm text-blue-100/90 leading-relaxed">{item.detail}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <!-- Soft Pastel Periwinkle Frosted Sub-Bar -->
+    <div
+      class="reveal mt-6 rounded-[24px] border border-indigo-200/70 p-6 sm:p-7 grid grid-cols-1 sm:grid-cols-3 gap-6 text-center sm:text-left"
+      style="background: linear-gradient(135deg, #E3EBFC 0%, #D7E3FB 100%);"
+    >
+      {
+        bottomStrip.map((stat) => (
+          <div class="space-y-1">
+            <div class="font-heading text-3xl sm:text-4xl font-bold text-[#2448BC]">{stat.value}</div>
+            <div class="text-xs sm:text-sm font-medium text-slate-700">{stat.label}</div>
           </div>
         ))
       }
@@ -115,112 +136,50 @@ const pillars = [
   </div>
 </section>
 
-<!-- Suite de 3 Pilares JMKT -->
-<section id="pilares" class="py-20 sm:py-28 bg-white">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6">
-    <div class="reveal max-w-3xl">
-      <div class="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
-        Ecosistema comercial integrado
-      </div>
-      <h2 class="mt-3 text-3xl sm:text-5xl font-extrabold tracking-tight text-[#070a10] leading-[1.08]">
-        Una plataforma completa para atender, medir y escalar tus ventas
-      </h2>
-      <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
-        No entregamos un bot aislado. Implementamos un sistema conectado a tu operación real para que
-        puedas ver con datos concretos el retorno de cada conversación.
+<!-- Una Plataforma · Tres Superpoderes (Color-Blocked 3D Cards!) -->
+<section id="pilares" class="py-16 sm:py-24 bg-[#E9EEF9] px-4 sm:px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <p class="font-script text-3xl sm:text-4xl font-bold text-[#2D55D6]">
+        Una plataforma
       </p>
+      <h2 class="mt-1 font-heading text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-tight text-[#111827] leading-[1.1]">
+        Tres superpoderes para vender más.
+      </h2>
     </div>
 
-    <div class="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <div class="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
       {
         pillars.map((pillar, idx) => (
           <article
-            style={`--reveal-delay: ${idx * 110}ms;`}
+            style={`--reveal-delay: ${idx * 110}ms; ${pillar.bgStyle}`}
             class:list={[
-              'reveal-scale rounded-3xl p-7 sm:p-8 flex flex-col justify-between border transition-all duration-300 hover:-translate-y-1',
-              pillar.dark
-                ? 'bg-[#070a10] text-white border-slate-800 shadow-[0_24px_60px_-20px_rgba(7,10,16,0.45)]'
-                : 'bg-[#f8fafc] text-[#070a10] border-slate-200/90 hover:border-slate-300 hover:shadow-lg',
+              'reveal-scale rounded-[28px] p-4 flex flex-col justify-between overflow-hidden shadow-[0_24px_56px_-22px_rgba(15,23,42,0.3)] transition-transform duration-300',
+              pillar.elevated ? 'lg:-translate-y-3 hover:lg:-translate-y-4' : 'hover:-translate-y-1.5',
             ]}
           >
-            <div>
-              <div class="flex items-center justify-between gap-3">
-                <span
-                  class:list={[
-                    'text-[11px] font-semibold uppercase tracking-[0.14em]',
-                    pillar.dark ? 'text-[#c4ff00]' : 'text-slate-500',
-                  ]}
-                >
-                  {pillar.tag}
-                </span>
-                <span
-                  class:list={[
-                    'text-xs font-mono font-bold px-2.5 py-1 rounded-lg',
-                    pillar.dark
-                      ? 'bg-white/10 text-slate-300'
-                      : 'bg-white text-slate-500 border border-slate-200',
-                  ]}
-                >
-                  {pillar.number}
-                </span>
-              </div>
-
-              <h3
-                class:list={[
-                  'mt-5 text-2xl font-extrabold tracking-tight',
-                  pillar.dark ? 'text-white' : 'text-[#070a10]',
-                ]}
-              >
-                {pillar.title}
-              </h3>
-
-              <p
-                class:list={[
-                  'mt-3 text-sm leading-relaxed',
-                  pillar.dark ? 'text-slate-300' : 'text-slate-600',
-                ]}
-              >
-                {pillar.description}
-              </p>
-
-              <ul class="mt-6 space-y-3">
-                {pillar.bullets.map((bullet) => (
-                  <li class="flex items-start gap-2.5 text-sm">
-                    <svg
-                      class:list={[
-                        'w-4 h-4 mt-0.5 shrink-0',
-                        pillar.dark ? 'text-[#c4ff00]' : 'text-[#070a10]',
-                      ]}
-                      viewBox="0 0 20 20"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2.2"
-                      aria-hidden="true"
-                    >
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 10.5l3.5 3.5 7.5-7.5" />
-                    </svg>
-                    <span class={pillar.dark ? 'text-slate-200' : 'text-slate-700'}>{bullet}</span>
-                  </li>
-                ))}
-              </ul>
+            <!-- Visual 3D Stage Top -->
+            <div class="relative pt-6 pb-8 px-4 flex flex-col items-center justify-center min-h-[195px]">
+              <img
+                src={pillar.icon}
+                alt={pillar.name}
+                class="float-3d-b w-32 h-32 object-contain drop-shadow-[0_22px_26px_rgba(10,20,55,0.38)]"
+              />
             </div>
 
-            <div class="mt-8 pt-6 border-t border-current/10">
+            <!-- Crisp White Footer Card (Exactly like Vambe's superpower cards!) -->
+            <div class="rounded-[20px] bg-white/95 backdrop-blur-md p-5 flex items-end justify-between gap-4 shadow-sm">
+              <div class="space-y-1.5 min-w-0">
+                <h3 class="font-heading text-lg font-bold text-[#111827]">{pillar.name}</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">{pillar.tagline}</p>
+              </div>
               <a
-                href={pillar.ctaHref}
+                href={pillar.href}
                 target={pillar.external ? '_blank' : undefined}
                 rel={pillar.external ? 'noopener noreferrer' : undefined}
-                class:list={[
-                  'inline-flex items-center justify-between w-full rounded-xl px-4 py-3 text-sm font-semibold transition-all',
-                  pillar.dark
-                    ? 'bg-[#c4ff00] text-[#070a10] hover:bg-[#d6ff4d]'
-                    : 'bg-white text-[#070a10] border border-slate-200 hover:bg-[#070a10] hover:text-white hover:border-[#070a10]',
-                ]}
+                class="shrink-0 rounded-xl bg-[#EEF2FF] hover:bg-[#2D55D6] text-[#2D55D6] hover:text-white text-xs font-bold px-3.5 py-2 transition-colors"
               >
-                <span>{pillar.ctaLabel}</span>
-                <svg class="w-4 h-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 10h12m0 0l-4-4m4 4l-4 4" />
-                </svg>
+                {pillar.cta}
               </a>
             </div>
           </article>
