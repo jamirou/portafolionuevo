@@ -1,0 +1,348 @@
+---
+const steps = [
+  {
+    num: '01',
+    pill: 'PASO 1',
+    listTitle: 'Pruebas el simulador gratis',
+    cardTitle: 'Prueba el simulador en 2 minutos',
+    cardDesc: 'Elige tu rubro y tamaño de equipo para ver cómo respondería tu asistente.',
+    badge: 'Sin registro ni tarjetas',
+    icon: '/assets/3d/ai-spark-3d.png',
+    accentBg: 'from-[#E9F9F0] via-[#D8F5E5] to-[#C4F0D7]',
+    chip: 'jmkt.cl/demo',
+    statLabel: 'Tiempo de prueba',
+    statValue: '2 min',
+    previewLine1: 'Rubro: Ferretería, Clínica o Automotora',
+    previewLine2: 'Plan sugerido + horas ahorradas al instante',
+  },
+  {
+    num: '02',
+    pill: 'PASO 2',
+    listTitle: 'Agendamos 10 minutos',
+    cardTitle: 'Agenda una llamada breve',
+    cardDesc: 'Elige el horario de lunes a viernes que mejor te acomode.',
+    badge: 'Lunes a viernes · 10 min',
+    icon: '/assets/3d/calendar-3d.png',
+    accentBg: 'from-[#EEF5FF] via-[#DFECFF] to-[#CEE2FF]',
+    chip: 'Videollamada o WhatsApp',
+    statLabel: 'Formato',
+    statValue: '1 a 1',
+    previewLine1: 'Revisamos cómo vendes hoy por WhatsApp',
+    previewLine2: 'Sin presión comercial ni letras chicas',
+  },
+  {
+    num: '03',
+    pill: 'PASO 3',
+    listTitle: 'Cargamos tu información',
+    cardTitle: 'Entrenamos con tus propios datos',
+    cardDesc: 'Subimos tus precios, Excel, PDF, tienda o forma de atender.',
+    badge: 'Bsale · Shopify · Excel · PDF',
+    icon: '/assets/3d/catalog-sync-3d.png',
+    accentBg: 'from-[#FFF6EB] via-[#FEEBD4] to-[#FDE0BC]',
+    chip: 'Tus precios exactos',
+    statLabel: 'Ajuste a tu negocio',
+    statValue: '100%',
+    previewLine1: 'Cero respuestas genéricas ni precios inventados',
+    previewLine2: 'Aprende el estilo de tus mejores vendedores',
+  },
+  {
+    num: '04',
+    pill: 'PASO 4',
+    listTitle: 'Conectamos tu WhatsApp oficial',
+    cardTitle: 'Instalación completa sin enredos',
+    cardDesc: 'Nosotros configuramos tu línea oficial en 48 a 72 horas.',
+    badge: 'Costo de instalación $0',
+    icon: '/assets/3d/whatsapp-3d.png',
+    accentBg: 'from-[#E8F8EE] via-[#D3F3E0] to-[#BCEBD0]',
+    chip: 'WhatsApp Business Oficial',
+    statLabel: 'Puesta en marcha',
+    statValue: '48–72h',
+    previewLine1: 'Pruebas guiadas de audios, fotos y cotizaciones',
+    previewLine2: 'Sin instalaciones técnicas de tu parte',
+  },
+  {
+    num: '05',
+    pill: 'PASO 5',
+    listTitle: 'Tu asistente empieza a trabajar',
+    cardTitle: 'Atiende y vende las 24 horas',
+    cardDesc: 'Responde textos, audios y fotos en segundos y retoma consultas.',
+    badge: 'Noches y fines de semana',
+    icon: '/assets/3d/phone-voice-3d.png',
+    accentBg: 'from-[#F3EEFF] via-[#E8DFFE] to-[#DDD0FE]',
+    chip: 'Respuesta en <10 seg',
+    statLabel: 'Disponibilidad',
+    statValue: '24/7',
+    previewLine1: 'Retoma clientes que te dejaron en visto',
+    previewLine2: 'Te avisa con resumen cuando alguien quiere cerrar',
+  },
+  {
+    num: '06',
+    pill: 'PASO 6',
+    listTitle: 'Crecemos contigo',
+    cardTitle: 'Orden y acompañamiento continuo',
+    cardDesc: 'Sigue cada venta desde tu panel móvil y afinamos mes a mes.',
+    badge: 'Panel de Ventas incluido',
+    icon: '/assets/3d/mascot-3d.png',
+    accentBg: 'from-[#F1FDE0] via-[#E3FAC4] to-[#D4F6A6]',
+    chip: 'Panel Móvil + Soporte',
+    statLabel: 'Mejora continua',
+    statValue: 'Mensual',
+    previewLine1: 'Ves cotizaciones, horarios peak y clientes ordenados',
+    previewLine2: 'Guía 3D interactiva con cada novedad',
+  },
+];
+---
+
+<section
+  id="camino-jmkt"
+  class="relative bg-[#07261B] text-white"
+  style="background: linear-gradient(160deg, #062117 0%, #0A3827 52%, #072219 100%);"
+>
+  <!-- Ambient Emerald & Lime Glow -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 overflow-hidden"
+  >
+    <div
+      class="absolute -top-32 right-1/4 w-[520px] h-[520px] rounded-full blur-3xl opacity-25"
+      style="background: radial-gradient(circle, rgba(196,255,0,0.4) 0%, rgba(16,185,129,0.22) 45%, transparent 72%);"
+    ></div>
+    <div
+      class="absolute bottom-0 left-10 w-[460px] h-[460px] rounded-full blur-3xl opacity-20"
+      style="background: radial-gradient(circle, rgba(52,211,153,0.35) 0%, transparent 70%);"
+    ></div>
+  </div>
+
+  <!-- Desktop Sticky Scroll Runway (6 pasos sincronizados al scroll) -->
+  <div id="journey-scroll-runway" class="relative lg:min-h-[340vh]">
+    <div class="lg:sticky lg:top-0 lg:min-h-screen flex items-center py-16 sm:py-22 lg:py-12 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <!-- Columna Izquierda: Título + 6 Pasos Interactivos -->
+        <div class="lg:col-span-5 space-y-6">
+          <div>
+            <p class="font-script text-3xl sm:text-4xl text-[#C4FF00] leading-none mb-2">
+              Qué esperar
+            </p>
+            <h2 class="font-heading text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-tight text-white leading-[1.08]">
+              Tu camino con JMKT, paso a paso
+            </h2>
+            <p class="mt-3 text-sm sm:text-base text-emerald-100/80 leading-relaxed">
+              Desde que pruebas el simulador hasta que vendes 24/7 por WhatsApp.
+            </p>
+          </div>
+
+          <!-- Lista vertical de pasos (desktop) / chips rápidos (móvil) -->
+          <div class="space-y-1.5" role="tablist" aria-label="Pasos de implementación JMKT">
+            {steps.map((s, idx) => (
+              <button
+                type="button"
+                role="tab"
+                data-journey-step={idx}
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                class:list={[
+                  'journey-step-btn w-full text-left flex items-center gap-3.5 px-4 py-3 rounded-xl border transition-all duration-300 cursor-pointer',
+                  idx === 0
+                    ? 'is-active bg-white/12 border-[#C4FF00]/45 text-white shadow-[0_12px_28px_-14px_rgba(0,0,0,0.5)]'
+                    : 'bg-transparent border-transparent text-emerald-100/55 hover:text-emerald-50 hover:bg-white/5',
+                ]}
+              >
+                <span
+                  class:list={[
+                    'journey-bar w-0.5 h-5 rounded-full transition-all duration-300 shrink-0',
+                    idx === 0 ? 'bg-[#C4FF00] shadow-[0_0_12px_#C4FF00]' : 'bg-white/20',
+                  ]}
+                ></span>
+                <span class="font-mono text-xs font-bold tracking-wider opacity-85 shrink-0">{s.num}</span>
+                <span class="text-sm sm:text-[15px] font-semibold tracking-tight truncate">{s.listTitle}</span>
+              </button>
+            ))}
+          </div>
+
+          <div class="hidden lg:flex items-center gap-2 text-xs text-emerald-200/65 pt-1">
+            <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#C4FF00] animate-pulse"></span>
+            <span>Desliza hacia abajo o haz clic en cualquier paso para verlo cambiar</span>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Tarjeta Showcase Animada con Crossfade al Scroll -->
+        <div class="lg:col-span-7">
+          <div class="relative rounded-[28px] sm:rounded-[34px] bg-white text-[#0E1F18] overflow-hidden shadow-[0_36px_90px_-20px_rgba(0,0,0,0.55)] border border-white/15 min-h-[430px] sm:min-h-[440px]">
+            {steps.map((s, idx) => (
+              <div
+                data-journey-slide={idx}
+                class:list={[
+                  'journey-slide absolute inset-0 grid grid-cols-1 sm:grid-cols-12 transition-all duration-500 ease-out',
+                  idx === 0
+                    ? 'opacity-100 translate-y-0 scale-100 pointer-events-auto z-10'
+                    : 'opacity-0 translate-y-6 scale-[0.97] pointer-events-none z-0',
+                ]}
+              >
+                <!-- Mitad izquierda blanca editorial (como Vambe) -->
+                <div class="sm:col-span-6 p-6 sm:p-8 flex flex-col justify-between bg-white">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="inline-flex items-center rounded-full bg-[#E9F5EE] text-[#0F5E3F] text-[11px] font-extrabold tracking-wider px-3 py-1">
+                      {s.pill}
+                    </span>
+                    <span class="font-mono text-xs font-bold text-[#0F5E3F]/55">{s.num} / 06</span>
+                  </div>
+
+                  <div class="my-5 sm:my-0">
+                    <h3 class="font-heading text-2xl sm:text-[30px] font-extrabold text-[#0E1F18] leading-[1.08] tracking-tight">
+                      {s.cardTitle}
+                    </h3>
+                    <p class="mt-3 text-sm text-[#4B6359] leading-relaxed">
+                      {s.cardDesc}
+                    </p>
+                  </div>
+
+                  <div class="space-y-2.5 pt-4 border-t border-emerald-100">
+                    <div class="flex items-center gap-2 text-xs font-semibold text-[#0F5E3F]">
+                      <span class="w-2 h-2 rounded-full bg-[#177B53]"></span>
+                      <span>{s.badge}</span>
+                    </div>
+                    <div class="h-1.5 w-full rounded-full bg-emerald-100 overflow-hidden">
+                      <div
+                        class="h-full rounded-full bg-gradient-to-r from-[#0F5E3F] to-[#9EE000] transition-all duration-500"
+                        style={`width: ${Math.round(((idx + 1) / steps.length) * 100)}%`}
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Mitad derecha visual inmersiva con ícono 3D flotante + tarjeta dinámica -->
+                <div class:list={['sm:col-span-6 relative p-6 sm:p-7 flex flex-col justify-between bg-gradient-to-br overflow-hidden', s.accentBg]}>
+                  <div class="flex items-center justify-between gap-2 relative z-10">
+                    <span class="rounded-full bg-white/85 backdrop-blur px-3 py-1 text-[11px] font-bold text-[#0E1F18] shadow-sm">
+                      {s.chip}
+                    </span>
+                    <div class="rounded-xl bg-[#0F5E3F] text-white px-3 py-1.5 text-right shadow-md">
+                      <p class="text-[9px] uppercase tracking-wider text-emerald-100/80 font-bold leading-none">{s.statLabel}</p>
+                      <p class="font-heading text-sm font-extrabold text-[#C4FF00] leading-tight mt-0.5">{s.statValue}</p>
+                    </div>
+                  </div>
+
+                  <div class="relative z-10 flex items-center justify-center py-4 sm:py-5">
+                    <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-white/60 backdrop-blur-md flex items-center justify-center shadow-[0_24px_50px_-14px_rgba(15,94,63,0.28)] border border-white/80">
+                      <img
+                        src={s.icon}
+                        alt={s.listTitle}
+                        class="float-3d-a w-28 h-28 sm:w-34 sm:h-34 object-contain drop-shadow-[0_18px_24px_rgba(11,74,49,0.3)]"
+                        loading="lazy"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="relative z-10 rounded-2xl bg-white/90 backdrop-blur-md border border-white p-3.5 shadow-sm space-y-1.5">
+                    <p class="text-xs font-bold text-[#0E1F18] flex items-center gap-2">
+                      <span class="w-4 h-4 rounded-full bg-[#C4FF00] text-[#08241A] inline-flex items-center justify-center text-[10px] font-black shrink-0">✓</span>
+                      <span>{s.previewLine1}</span>
+                    </p>
+                    <p class="text-[11px] text-[#4B6359] pl-6 leading-snug">
+                      {s.previewLine2}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <!-- CTA sutil debajo de la tarjeta -->
+          <div class="mt-5 flex flex-wrap items-center justify-between gap-3 px-1">
+            <p class="text-xs text-emerald-100/75">
+              ¿Listo para dar el Paso 1 ahora mismo?
+            </p>
+            <a
+              href="/demo"
+              class="inline-flex items-center gap-2 rounded-xl bg-[#C4FF00] hover:bg-[#D2FF3B] text-[#08241A] font-bold text-xs sm:text-sm px-4 py-2.5 transition hover:-translate-y-0.5 shadow-lg"
+            >
+              <span>Probar Simulador Gratis</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const runway = document.getElementById('journey-scroll-runway');
+  const stepBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-journey-step]'));
+  const slides = Array.from(document.querySelectorAll<HTMLElement>('[data-journey-slide]'));
+
+  if (runway && stepBtns.length && slides.length) {
+    let currentStep = 0;
+
+    const activateStep = (idx: number) => {
+      const clamped = Math.max(0, Math.min(slides.length - 1, idx));
+      if (clamped === currentStep) return;
+      currentStep = clamped;
+
+      stepBtns.forEach((btn, i) => {
+        const active = i === clamped;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.classList.toggle('is-active', active);
+        btn.classList.toggle('bg-white/12', active);
+        btn.classList.toggle('border-[#C4FF00]/45', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('shadow-[0_12px_28px_-14px_rgba(0,0,0,0.5)]', active);
+        btn.classList.toggle('bg-transparent', !active);
+        btn.classList.toggle('border-transparent', !active);
+        btn.classList.toggle('text-emerald-100/55', !active);
+
+        const bar = btn.querySelector<HTMLElement>('.journey-bar');
+        if (bar) {
+          bar.classList.toggle('bg-[#C4FF00]', active);
+          bar.classList.toggle('shadow-[0_0_12px_#C4FF00]', active);
+          bar.classList.toggle('bg-white/20', !active);
+        }
+      });
+
+      slides.forEach((slide, i) => {
+        const active = i === clamped;
+        slide.classList.toggle('opacity-100', active);
+        slide.classList.toggle('translate-y-0', active);
+        slide.classList.toggle('scale-100', active);
+        slide.classList.toggle('pointer-events-auto', active);
+        slide.classList.toggle('z-10', active);
+        slide.classList.toggle('opacity-0', !active);
+        slide.classList.toggle('translate-y-6', !active);
+        slide.classList.toggle('scale-[0.97]', !active);
+        slide.classList.toggle('pointer-events-none', !active);
+        slide.classList.toggle('z-0', !active);
+      });
+    };
+
+    // Sincronizar automáticamente con el scroll en desktop (lg+)
+    let rafId = 0;
+    const onScroll = () => {
+      if (window.innerWidth < 1024) return;
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        const rect = runway.getBoundingClientRect();
+        const scrollable = Math.max(1, runway.offsetHeight - window.innerHeight);
+        const passed = Math.max(0, Math.min(scrollable, -rect.top));
+        const progress = passed / scrollable;
+        const targetIdx = Math.min(slides.length - 1, Math.floor(progress * slides.length));
+        activateStep(targetIdx);
+      });
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Permitir clic directo en cualquier paso (en desktop hace scroll suave a ese tramo; en móvil cambia directo)
+    stepBtns.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        activateStep(idx);
+        if (window.innerWidth >= 1024) {
+          const runwayTop = runway.getBoundingClientRect().top + window.scrollY;
+          const scrollable = Math.max(1, runway.offsetHeight - window.innerHeight);
+          const targetScroll = runwayTop + ((idx + 0.15) / slides.length) * scrollable;
+          window.scrollTo({ top: targetScroll, behavior: 'smooth' });
+        }
+      });
+    });
+  }
+</script>
