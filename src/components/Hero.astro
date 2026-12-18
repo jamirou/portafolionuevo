@@ -1,297 +1,163 @@
 ---
-import JmktLogo from './JmktLogo.astro';
-
-const WHATSAPP_URL =
-  'https://wa.me/56947185397?text=Hola%20JMKT,%20quiero%20agendar%20un%20diagn%C3%B3stico%20gratuito%20para%20evaluar%20un%20Agente%20IA%20y%20automatizaci%C3%B3n%20comercial%20en%20mi%20empresa';
-
-const pillars = [
-  {
-    label: 'Agentes Comerciales IA 24/7',
-    icon: `<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-[#D4FF00]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v3m0 12v3M3 12h3m12 0h3m-3.6-6.4-2.1 2.1m-6.6 6.6-2.1 2.1m0-10.8 2.1 2.1m6.6 6.6 2.1 2.1"/><circle cx="12" cy="12" r="3.5"/></svg>`,
-  },
-  {
-    label: 'Catálogos, SKUs & Cotizaciones',
-    icon: `<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-[#D4FF00]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h10M4 17h7"/><circle cx="17.5" cy="15.5" r="2.5"/><path stroke-linecap="round" stroke-linejoin="round" d="m21 19-1.8-1.8"/></svg>`,
-  },
-  {
-    label: 'Web de Alta Conversión',
-    icon: `<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-[#D4FF00]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M8 20h8M12 18v2"/></svg>`,
-  },
-  {
-    label: 'Adquisición Google & Meta',
-    icon: `<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-[#D4FF00]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8"/><path stroke-linecap="round" stroke-linejoin="round" d="M17 7h4v4"/></svg>`,
-  },
-];
-
-const metrics = [
-  {
-    value: '24/7',
-    title: 'Atención Inmediata',
-    subtitle: 'Responde en segundos por WhatsApp',
-  },
-  {
-    value: '100%',
-    title: 'Entrenado a Medida',
-    subtitle: 'Con tus precios, SKUs y reglas',
-  },
-  {
-    value: '360°',
-    title: 'Multimodal Real',
-    subtitle: 'Entiende texto, audios y fotos',
-  },
-];
+const waScheduleUrl =
+  'https://wa.me/56947185397?text=Hola%20equipo%20JMKT%2C%20quiero%20agendar%20una%20demo%20online%20de%2015%20min%20con%20datos%20reales%20de%20mi%20empresa';
 ---
 
-<section id="hero-3d-stage" class="relative bg-[#070B14] text-white overflow-hidden" style="perspective: 1400px;">
-  <!-- 3D Scroll-Zoom Futuristic Ambient Background Stage -->
-  <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-    <!-- Layer 0: Dynamic Color-Shifting Atmospheric Aura (shifts darker/lighter & cyan/violet/lime on scroll) -->
-    <div
-      data-scroll-3d="hero-atmosphere"
-      class="absolute inset-0 will-change-transform"
-      style="background: radial-gradient(ellipse 85% 70% at 50% 42%, rgba(56,189,248,0.22) 0%, rgba(139,92,246,0.16) 42%, rgba(7,11,20,0) 78%); opacity: 0.45;"
-    ></div>
+<section class="bg-white pt-22 sm:pt-26 pb-12 sm:pb-16 px-3 sm:px-6">
+  <div class="max-w-6xl mx-auto">
+    <!-- Contained High-Contrast Obsidian Hero Card (JMKT Signature) -->
+    <div class="relative rounded-[28px] sm:rounded-[36px] bg-[#070a10] text-white overflow-hidden border border-slate-800/80 shadow-[0_30px_90px_rgb(7,10,16,0.22)]">
+      <!-- Subtle architectural grid & soft radial highlight -->
+      <div
+        class="pointer-events-none absolute inset-0 opacity-25"
+        style="background-image: radial-gradient(circle at 50% 0%, rgba(196,255,0,0.22), transparent 55%), linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 100% 100%, 44px 44px, 44px 44px;"
+      ></div>
 
-    <!-- Layer 1: High-Contrast 3D Cyber Perspective Grid (tilts, rotates & zooms dramatically on scroll) -->
-    <div
-      data-scroll-3d="hero-grid"
-      class="absolute -inset-32 origin-center will-change-transform"
-      style="opacity: 0.28; background-image: linear-gradient(to right, rgba(212,255,0,0.42) 1px, transparent 1px), linear-gradient(to bottom, rgba(56,189,248,0.38) 1px, transparent 1px); background-size: 58px 58px; mask-image: radial-gradient(ellipse 78% 72% at 50% 48%, #000 35%, transparent 88%); -webkit-mask-image: radial-gradient(ellipse 78% 72% at 50% 48%, #000 35%, transparent 88%);"
-    ></div>
-
-    <!-- Layer 2: Counter-Rotating 3D Holographic Outer Gyroscope Ring -->
-    <div
-      data-scroll-3d="hero-ring-outer"
-      class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[740px] sm:w-[1040px] h-[740px] sm:h-[1040px] will-change-transform flex items-center justify-center"
-    >
-      <svg viewBox="0 0 900 900" fill="none" class="w-full h-full">
-        <defs>
-          <linearGradient id="jmktGyroGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#D4FF00" stop-opacity="0.72" />
-            <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.48" />
-            <stop offset="100%" stop-color="#A855F7" stop-opacity="0.65" />
-          </linearGradient>
-        </defs>
-        <circle cx="450" cy="450" r="410" stroke="url(#jmktGyroGrad1)" stroke-width="2" stroke-dasharray="28 18 6 18" />
-        <circle cx="450" cy="450" r="365" stroke="#38BDF8" stroke-opacity="0.34" stroke-width="1.5" stroke-dasharray="4 14" />
-        <polygon points="450,70 779,260 779,640 450,830 121,640 121,260" stroke="#D4FF00" stroke-opacity="0.28" stroke-width="1.6" />
-      </svg>
-    </div>
-
-    <!-- Layer 3: Expanding & Rotating 3D Geometric JMKT Monolith + Inner Orbital Ring -->
-    <div
-      data-scroll-3d="hero-monolith"
-      class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[640px] sm:w-[880px] h-[640px] sm:h-[880px] will-change-transform flex items-center justify-center"
-    >
-      <svg viewBox="0 0 800 800" fill="none" class="w-full h-full">
-        <defs>
-          <radialGradient id="jmkt3dGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#D4FF00" stop-opacity="0.34" />
-            <stop offset="45%" stop-color="#38BDF8" stop-opacity="0.18" />
-            <stop offset="78%" stop-color="#8B5CF6" stop-opacity="0.10" />
-            <stop offset="100%" stop-color="#070B14" stop-opacity="0" />
-          </radialGradient>
-          <linearGradient id="jmktBarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#D4FF00" stop-opacity="0.58" />
-            <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.22" />
-          </linearGradient>
-        </defs>
-        <circle cx="400" cy="400" r="360" fill="url(#jmkt3dGlow)" />
-        <circle cx="400" cy="400" r="265" stroke="#D4FF00" stroke-opacity="0.42" stroke-width="2" stroke-dasharray="14 14" />
-        <circle cx="400" cy="400" r="195" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.6" />
-        <!-- Oversized Sculptural JMKT 3-Bar Emblem -->
-        <g transform="translate(215 240)">
-          <path d="M126 10H358L318 82H86L126 10Z" fill="url(#jmktBarGrad)" stroke="#D4FF00" stroke-opacity="0.68" stroke-width="2" />
-          <path d="M74 114H306L266 186H34L74 114Z" fill="url(#jmktBarGrad)" stroke="#D4FF00" stroke-opacity="0.55" stroke-width="2" />
-          <path d="M22 218H254L214 290H-18L22 218Z" fill="url(#jmktBarGrad)" stroke="#38BDF8" stroke-opacity="0.60" stroke-width="2" />
-        </g>
-      </svg>
-    </div>
-
-    <!-- Dynamic Moving Ambient Orbs -->
-    <div data-scroll-3d="hero-orb-1" class="absolute -top-24 -right-24 w-[560px] h-[560px] rounded-full bg-[#D4FF00]/16 blur-[130px] will-change-transform"></div>
-    <div data-scroll-3d="hero-orb-2" class="absolute -bottom-24 left-1/4 w-[520px] h-[520px] rounded-full bg-cyan-500/18 blur-[130px] will-change-transform"></div>
-  </div>
-
-  <!-- Main Hero Grid -->
-  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-16 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-      <!-- Left Column: Copy & CTAs -->
-      <div class="lg:col-span-6 space-y-7">
-        <div class="inline-flex items-center gap-3">
-          <span class="w-8 h-[2px] bg-[#D4FF00] rounded-full"></span>
-          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-[#D4FF00]">
-            IA Comercial & Sistemas de Crecimiento · Chile
-          </span>
+      <div class="relative z-10 px-5 sm:px-10 lg:px-14 pt-12 sm:pt-16 pb-0 text-center">
+        <div class="text-[11px] font-mono uppercase tracking-[0.22em] text-slate-400 mb-4">
+          Sistema comercial IA &middot; WhatsApp Cloud API Oficial
         </div>
 
-        <h1 class="font-heading font-extrabold text-4xl sm:text-5xl xl:text-[3.5rem] leading-[1.06] tracking-tight text-white text-balance">
-          Convierte tu WhatsApp en un{' '}
-          <span class="text-[#D4FF00]">equipo comercial con IA 24/7.</span>
+        <h1 class="text-3xl sm:text-5xl lg:text-[56px] font-extrabold tracking-tight text-white leading-[1.06] max-w-3xl mx-auto">
+          Atiende, cotiza y cierra ventas por WhatsApp las 24 horas<span class="text-[#c4ff00]">.</span>
         </h1>
 
-        <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl">
-          Diseñamos e implementamos <strong class="text-white">Agentes de Inteligencia Artificial entrenados con el catálogo, precios y criterio de venta de tu empresa</strong>, conectados a tu WhatsApp oficial y potenciados con infraestructura digital para captar y cerrar más clientes sin perder oportunidades.
+        <p class="mt-5 text-sm sm:text-base lg:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
+          Entrenamos un agente de IA con tus precios, protocolos y mejores vendedores. Entiende textos, notas de voz y fotos en segundos, retoma clientes en visto y te muestra cada resultado en tu celular.
         </p>
 
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+        <!-- Primary & Secondary CTAs -->
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
           <a
-            href="#demo-video"
-            class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-[#D4FF00] hover:bg-[#CCFF00] text-[#070B14] font-heading font-bold text-sm sm:text-base transition-all duration-200 shadow-[0_0_28px_rgba(212,255,0,0.28)] hover:shadow-[0_0_36px_rgba(212,255,0,0.45)] hover:-translate-y-0.5"
+            href="/demo"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#c4ff00] hover:bg-[#d2ff3b] text-[#070a10] font-bold text-sm px-6 py-3.5 transition shadow-lg shadow-[#c4ff00]/15"
           >
-            <span>Ver demo en acción</span>
-            <span aria-hidden="true">↓</span>
+            <span>Probar Simulador con mi Empresa</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
-
           <a
-            href={WHATSAPP_URL}
+            href={waScheduleUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full border border-slate-600 hover:border-white bg-white/[0.03] hover:bg-white/[0.08] text-white font-heading font-semibold text-sm sm:text-base transition-all duration-200"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm px-6 py-3.5 transition"
           >
-            <svg class="w-4 h-4 fill-current text-[#D4FF00]" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
-            </svg>
-            <span>Hablar directo</span>
+            <span>Agendar Demo 15 min</span>
+          </a>
+          <a
+            href="#video"
+            class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 hover:text-white px-3 py-2 transition"
+          >
+            <svg class="w-4 h-4 text-[#c4ff00]" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            <span>Ver video (27 s)</span>
           </a>
         </div>
-      </div>
 
-      <!-- Right Column: B2B AI System Performance Card -->
-      <div class="lg:col-span-6 relative">
-        <!-- Giant Geometric Electric-Lime Accent Bars Behind Card (expands on scroll) -->
-        <svg
-          data-scroll-3d="hero-bars"
-          viewBox="0 0 260 200"
-          fill="none"
-          aria-hidden="true"
-          class="hidden sm:block absolute -top-10 -left-8 w-64 h-auto opacity-90 pointer-events-none select-none will-change-transform"
-        >
-          <path d="M90 10H235L210 56H65L90 10Z" fill="#D4FF00" />
-          <path d="M58 72H203L178 118H33L58 72Z" fill="#D4FF00" opacity="0.88" />
-          <path d="M26 134H171L146 180H1L26 134Z" fill="#D4FF00" opacity="0.72" />
-        </svg>
-
-        <!-- Dashboard Card (3D depth lift on scroll) -->
-        <div
-          data-scroll-3d="hero-card"
-          class="relative z-10 rounded-3xl bg-[#131B2E]/95 backdrop-blur-xl border border-slate-800 p-6 sm:p-7 shadow-[0_25px_70px_rgba(0,0,0,0.65)] will-change-transform"
-        >
-          <!-- Top Bar -->
-          <div class="flex items-center justify-between pb-5 border-b border-slate-800/90">
-            <div class="flex items-center gap-3">
-              <JmktLogo iconOnly size="sm" />
-              <div>
-                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                  Arquitectura Comercial IA · 2026
-                </p>
-                <p class="text-sm font-heading font-bold text-white">
-                  Velocidad de respuesta + criterio técnico + cierre humano
-                </p>
+        <!-- Framed Platform Preview Rising from Bottom Edge -->
+        <div class="mt-10 sm:mt-12 max-w-5xl mx-auto">
+          <div class="rounded-t-2xl border border-b-0 border-slate-700/80 bg-[#0d1424] shadow-2xl overflow-hidden text-left">
+            <!-- Window Topbar -->
+            <div class="px-4 py-2.5 border-b border-slate-800 bg-[#0b101d] flex items-center justify-between gap-4">
+              <div class="flex items-center gap-1.5">
+                <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-slate-700"></span>
               </div>
-            </div>
-          </div>
-
-          <!-- Ascending Chart Visual -->
-          <div class="mt-5 mb-6 rounded-2xl bg-[#0D1321] border border-slate-800/80 p-4 sm:p-5">
-            <div class="flex items-center justify-between mb-3">
-              <span class="text-xs font-medium text-slate-400">
-                Capacidad de atención y cotización mensual
-              </span>
-              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#D4FF00]">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#D4FF00] animate-pulse"></span>
-                Operación 24/7
+              <div class="text-[11px] font-mono text-slate-400 truncate">
+                Plataforma JMKT &mdash; Embudo Comercial y Portal en Tiempo Real
+              </div>
+              <span class="hidden sm:inline-flex items-center gap-1.5 text-[10px] font-mono text-[#c4ff00]">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#c4ff00]"></span>
+                IA Operativa 24/7
               </span>
             </div>
 
-            <svg
-              viewBox="0 0 420 130"
-              class="w-full h-32 sm:h-36 overflow-visible"
-              role="img"
-              aria-label="Gráfica ascendente de capacidad de atención y oportunidades capturadas con agentes de IA"
-            >
-              <defs>
-                <linearGradient id="jmktChartFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#D4FF00" stop-opacity="0.28" />
-                  <stop offset="100%" stop-color="#D4FF00" stop-opacity="0.0" />
-                </linearGradient>
-                <filter id="limeGlow" x="-20%" y="-20%" width="140%" height="140%">
-                  <feGaussianBlur stdDeviation="3.5" result="blur" />
-                  <feMerge>
-                    <feMergeNode in="blur" />
-                    <feMergeNode in="SourceGraphic" />
-                  </feMerge>
-                </filter>
-              </defs>
-
-              <!-- Subtle Background Bars -->
-              <g fill="#1E293B" opacity="0.7">
-                <rect x="14" y="88" width="22" height="34" rx="4" />
-                <rect x="64" y="76" width="22" height="46" rx="4" />
-                <rect x="114" y="64" width="22" height="58" rx="4" />
-                <rect x="164" y="54" width="22" height="68" rx="4" />
-                <rect x="214" y="60" width="22" height="62" rx="4" />
-                <rect x="264" y="42" width="22" height="80" rx="4" />
-                <rect x="314" y="30" width="22" height="92" rx="4" />
-                <rect x="364" y="16" width="22" height="106" rx="4" fill="#D4FF00" opacity="0.22" />
-              </g>
-
-              <!-- Area Under Curve -->
-              <path
-                d="M12 106 L75 88 L125 80 L175 62 L225 70 L275 48 L325 38 L392 16 L392 122 L12 122 Z"
-                fill="url(#jmktChartFill)"
-              />
-
-              <!-- Electric Lime Growth Line -->
-              <path
-                d="M12 106 L75 88 L125 80 L175 62 L225 70 L275 48 L325 38 L392 16"
-                fill="none"
-                stroke="#D4FF00"
-                stroke-width="3.2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                filter="url(#limeGlow)"
-              />
-
-              <!-- Glowing End Point -->
-              <circle cx="392" cy="16" r="10" fill="#D4FF00" opacity="0.22" />
-              <circle cx="392" cy="16" r="5" fill="#D4FF00" />
-            </svg>
-          </div>
-
-          <!-- 3 Core AI Metrics -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-            {metrics.map((metric) => (
-              <div class="rounded-2xl bg-[#0D1321] border border-slate-800/90 p-4 flex flex-col justify-between hover:border-[#D4FF00]/40 transition-colors">
-                <span class="font-heading font-extrabold text-2xl sm:text-[1.6rem] text-[#D4FF00] leading-none">
-                  {metric.value}
-                </span>
-                <div class="mt-2.5">
-                  <p class="font-heading font-bold text-xs uppercase tracking-wide text-white">
-                    {metric.title}
+            <!-- 3-Column Live Pipeline Mockup -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 p-4 sm:p-5 bg-[#0b1120]">
+              <!-- Stage 1 -->
+              <div class="rounded-xl border border-slate-800 bg-[#0f172a] p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between text-[11px] font-semibold">
+                  <span class="text-slate-300">01 &middot; Atención IA Instantánea</span>
+                  <span class="font-mono text-[10px] text-[#c4ff00]">&lt; 3 seg</span>
+                </div>
+                <div class="rounded-lg border border-slate-800 bg-[#0b1120] p-3 space-y-1.5">
+                  <div class="flex items-center justify-between text-xs font-semibold text-white">
+                    <span>Distribuidora Eléctrica</span>
+                    <span class="text-[10px] font-mono text-slate-400">21:42</span>
+                  </div>
+                  <p class="text-[11px] text-slate-400 leading-snug">
+                    Nota de voz procesada: 4 rollos EVA 2.5 mm + 6 automáticos 16A curva C.
                   </p>
-                  <p class="text-xs text-slate-400 mt-1 leading-snug">
-                    {metric.subtitle}
-                  </p>
+                  <div class="flex items-center justify-between pt-1">
+                    <span class="text-[10px] font-mono text-[#c4ff00]">Stock Bsale OK</span>
+                    <span class="text-[11px] font-bold text-white">$186.900</span>
+                  </div>
                 </div>
               </div>
-            ))}
+
+              <!-- Stage 2 -->
+              <div class="rounded-xl border border-slate-800 bg-[#0f172a] p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between text-[11px] font-semibold">
+                  <span class="text-slate-300">02 &middot; Calificación y Seguimiento</span>
+                  <span class="font-mono text-[10px] text-sky-400">Anti-visto</span>
+                </div>
+                <div class="rounded-lg border border-slate-800 bg-[#0b1120] p-3 space-y-1.5">
+                  <div class="flex items-center justify-between text-xs font-semibold text-white">
+                    <span>Clínica Dental Sur</span>
+                    <span class="text-[10px] font-mono text-slate-400">Domingo</span>
+                  </div>
+                  <p class="text-[11px] text-slate-400 leading-snug">
+                    Paciente nuevo orientado por evaluación de implantes y convenio Isapre.
+                  </p>
+                  <div class="flex items-center justify-between pt-1">
+                    <span class="text-[10px] font-mono text-sky-400">Protocolo clínico</span>
+                    <span class="text-[11px] font-semibold text-slate-200">Hora solicitada</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Stage 3 -->
+              <div class="rounded-xl border border-slate-800 bg-[#0f172a] p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between text-[11px] font-semibold">
+                  <span class="text-slate-300">03 &middot; Aviso al Dueño y Portal</span>
+                  <span class="font-mono text-[10px] text-emerald-400">Sin pausar IA</span>
+                </div>
+                <div class="rounded-lg border border-emerald-500/30 bg-emerald-950/20 p-3 space-y-1.5">
+                  <div class="flex items-center justify-between text-xs font-semibold text-white">
+                    <span>Automotora Seminuevos</span>
+                    <span class="text-[10px] font-mono text-emerald-400">Lead listo</span>
+                  </div>
+                  <p class="text-[11px] text-slate-300 leading-snug">
+                    SUV 2024 ($12.890.000) · Pie 20% + foto de auto en parte de pago recibida.
+                  </p>
+                  <div class="flex items-center justify-between pt-1">
+                    <span class="text-[10px] font-mono text-emerald-400">Resumen enviado al dueño</span>
+                    <span class="text-[11px] font-bold text-[#c4ff00]">Visita mañana</span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </div>
-  </div>
 
-  <!-- Hero Bottom 4 Pillars Bar -->
-  <div class="relative z-10 border-t border-slate-800/90 bg-[#0D1321]/85 backdrop-blur-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-slate-800/80">
-        {pillars.map((pillar) => (
-          <div class="flex items-center justify-start lg:justify-center gap-3 py-5 px-2 sm:px-4">
-            <span class="shrink-0" set:html={pillar.icon} />
-            <span class="text-sm font-medium text-slate-200">{pillar.label}</span>
-          </div>
-        ))}
+    <!-- Clean Compatibility & Trust Strip (100% Honest) -->
+    <div class="mt-10 sm:mt-12 text-center space-y-5">
+      <p class="text-xs font-mono uppercase tracking-[0.18em] text-slate-500">
+        Conectado con las herramientas que ya usan las PyMEs en Chile
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-xs sm:text-sm font-semibold text-slate-500">
+        <span class="text-slate-800">WhatsApp Cloud API (Meta)</span>
+        <span class="text-slate-300">&middot;</span>
+        <span class="text-slate-800">Bsale Chile</span>
+        <span class="text-slate-300">&middot;</span>
+        <span class="text-slate-800">Shopify</span>
+        <span class="text-slate-300">&middot;</span>
+        <span class="text-slate-800">WooCommerce</span>
+        <span class="text-slate-300">&middot;</span>
+        <span class="text-slate-800">Excel &amp; PDF</span>
+        <span class="text-slate-300">&middot;</span>
+        <span class="text-slate-800">Google Sheets</span>
       </div>
     </div>
   </div>

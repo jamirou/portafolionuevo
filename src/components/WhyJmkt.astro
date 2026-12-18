@@ -1,0 +1,114 @@
+---
+const reasons = [
+  {
+    number: '01',
+    title: 'Cero alucinaciones ni precios inventados',
+    body: 'El agente solo responde con información verificada en tu catálogo Excel, PDF, Bsale, Shopify o WooCommerce. Si algo no existe o requiere evaluación técnica, escala de inmediato a tu equipo.',
+    tone: 'light',
+  },
+  {
+    number: '02',
+    title: 'Habla como tu mejor vendedor en Chile',
+    body: 'Entrenamos el tono y criterio comercial con conversaciones reales de tu empresa. Sin respuestas robóticas ni frases genéricas: natural, preciso y alineado a cómo atienden tus clientes hoy.',
+    tone: 'tint',
+  },
+  {
+    number: '03',
+    title: 'Seguimiento automático anti-"visto" a costo $0',
+    body: 'Cuando un cliente cotiza y queda en silencio, JMKT realiza un seguimiento cálido dentro de la ventana gratuita de 24 horas de Meta para rescatar la venta sin gastar en plantillas.',
+    tone: 'dark',
+  },
+  {
+    number: '04',
+    title: 'WhatsApp Business Oficial, seguro y estable',
+    body: 'Operamos sobre la API oficial de Meta Cloud (sin escaneos de QR inestables ni riesgo de bloqueo de tu línea personal). Tu operación queda respaldada y auditable 24/7.',
+    tone: 'light',
+  },
+  {
+    number: '05',
+    title: 'Implementación llave en mano en 48 a 72 horas',
+    body: 'Nosotros configuramos tu número dedicado, cargamos tu base de productos o servicios, entrenamos al agente y corremos pruebas de estrés reales antes de abrirlo a tus clientes.',
+    tone: 'lime',
+  },
+  {
+    number: '06',
+    title: 'Diseñado para la realidad de las PyMEs chilenas',
+    body: 'Mientras plataformas corporativas cobran sobre $500.000 mensuales más instalación en dólares, en JMKT operas con planes claros en pesos chilenos, $0 setup y soporte directo en Chile.',
+    tone: 'light',
+  },
+];
+---
+
+<section class="py-20 sm:py-28 bg-[#f8fafc] border-y border-slate-200/70">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="max-w-3xl">
+      <div class="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
+        Por qué elegir JMKT Chile
+      </div>
+      <h2 class="mt-3 text-3xl sm:text-5xl font-extrabold tracking-tight text-[#070a10] leading-[1.08]">
+        Tecnología seria para empresas que venden todos los días por WhatsApp
+      </h2>
+      <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
+        Cada detalle técnico fue resuelto pensando en el ritmo comercial real de ferreterías,
+        distribuidoras, clínicas, automotoras y empresas de servicios en Chile.
+      </p>
+    </div>
+
+    <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+      {
+        reasons.map((item) => (
+          <div
+            class:list={[
+              'relative overflow-hidden rounded-3xl p-7 sm:p-8 border transition-transform duration-200 hover:-translate-y-0.5',
+              item.tone === 'dark'
+                ? 'bg-[#070a10] text-white border-slate-800'
+                : item.tone === 'lime'
+                  ? 'bg-[#f4ffd4] text-[#070a10] border-[#d8f38b]'
+                  : item.tone === 'tint'
+                    ? 'bg-slate-100/90 text-[#070a10] border-slate-200'
+                    : 'bg-white text-[#070a10] border-slate-200/90',
+            ]}
+          >
+            <span
+              aria-hidden="true"
+              class:list={[
+                'pointer-events-none select-none absolute -right-3 -bottom-6 font-heading font-extrabold text-[112px] leading-none tracking-tighter',
+                item.tone === 'dark'
+                  ? 'text-white/[0.06]'
+                  : item.tone === 'lime'
+                    ? 'text-[#070a10]/[0.06]'
+                    : 'text-slate-900/[0.045]',
+              ]}
+            >
+              {item.number}
+            </span>
+
+            <div class="relative z-10 max-w-md">
+              <div
+                class:list={[
+                  'inline-flex items-center text-xs font-mono font-bold px-2.5 py-1 rounded-lg',
+                  item.tone === 'dark'
+                    ? 'bg-[#c4ff00]/15 text-[#c4ff00]'
+                    : 'bg-[#070a10]/5 text-[#070a10]',
+                ]}
+              >
+                {item.number}
+              </div>
+              <h3 class="mt-4 text-xl sm:text-2xl font-extrabold tracking-tight leading-snug">
+                {item.title}
+              </h3>
+              <p
+                class:list={[
+                  'mt-3 text-sm leading-relaxed',
+                  item.tone === 'dark' ? 'text-slate-300' : 'text-slate-600',
+                ]}
+              >
+                {item.body}
+              </p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

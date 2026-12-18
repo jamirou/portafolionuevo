@@ -1,0 +1,287 @@
+---
+---
+
+<section id="flujos" class="bg-[#f8fafc] border-y border-slate-200/80 py-16 sm:py-24 px-4 sm:px-6">
+  <div class="max-w-6xl mx-auto space-y-10">
+    <div class="max-w-2xl mx-auto text-center space-y-3 reveal">
+      <p class="text-xs font-mono uppercase tracking-[0.2em] text-slate-500">
+        Flujos adaptados por industria
+      </p>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#070a10] leading-[1.1]">
+        Para cada tipo de negocio, su propio lenguaje y flujo<span class="text-[#65a30d]">.</span>
+      </h2>
+      <p class="text-sm sm:text-base text-slate-600">
+        No usamos plantillas genéricas. Adaptamos vocabulario, reglas y métricas a cómo realmente compra tu cliente.
+      </p>
+    </div>
+
+    <!-- Interactive Industry Pill Tabs -->
+    <div class="flex flex-wrap items-center justify-center gap-2" role="tablist" aria-label="Flujos por rubro">
+      <button type="button" data-wf-tab="ferreteria" class="wf-tab-btn rounded-xl bg-[#070a10] text-white px-4 py-2.5 text-xs sm:text-sm font-semibold transition cursor-pointer">
+        Ferreterías y Eléctricas
+      </button>
+      <button type="button" data-wf-tab="salud" class="wf-tab-btn rounded-xl bg-white border border-slate-200 text-slate-700 hover:border-slate-400 px-4 py-2.5 text-xs sm:text-sm font-semibold transition cursor-pointer">
+        Clínicas y Salud
+      </button>
+      <button type="button" data-wf-tab="automotora" class="wf-tab-btn rounded-xl bg-white border border-slate-200 text-slate-700 hover:border-slate-400 px-4 py-2.5 text-xs sm:text-sm font-semibold transition cursor-pointer">
+        Automotoras y Talleres
+      </button>
+      <button type="button" data-wf-tab="proyectos" class="wf-tab-btn rounded-xl bg-white border border-slate-200 text-slate-700 hover:border-slate-400 px-4 py-2.5 text-xs sm:text-sm font-semibold transition cursor-pointer">
+        Proyectos a Medida
+      </button>
+    </div>
+
+    <!-- 2-Column Dynamic Showcase -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <!-- Left: 4 Operational Stages -->
+      <div class="lg:col-span-6 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 flex flex-col justify-between gap-6">
+        <div class="space-y-5">
+          <div>
+            <div id="wf-kicker" class="text-[11px] font-mono uppercase tracking-[0.18em] text-[#4d7c0f] font-bold">
+              Ferreterías, eléctricas y repuestos
+            </div>
+            <h3 id="wf-title" class="text-xl sm:text-2xl font-bold text-[#070a10] mt-1">
+              Cotiza listas por audio o foto en segundos sin colapsar el mesón
+            </h3>
+          </div>
+
+          <div id="wf-steps" class="space-y-4">
+            <!-- Populated cleanly via inline script + SSR default -->
+            <div class="flex gap-3.5">
+              <span class="font-mono text-xs font-bold text-[#4d7c0f] pt-0.5">01</span>
+              <div>
+                <div class="text-sm font-bold text-[#070a10]">Captura multimodal</div>
+                <p class="text-xs text-slate-600 mt-0.5">Recibe textos, notas de voz largas de maestros y fotos de listas escritas a mano.</p>
+              </div>
+            </div>
+            <div class="flex gap-3.5">
+              <span class="font-mono text-xs font-bold text-[#4d7c0f] pt-0.5">02</span>
+              <div>
+                <div class="text-sm font-bold text-[#070a10]">Consulta SKUs y stock real</div>
+                <p class="text-xs text-slate-600 mt-0.5">Busca códigos exactos y equivalentes en Bsale, Excel, PDF o WooCommerce con precios netos reales.</p>
+              </div>
+            </div>
+            <div class="flex gap-3.5">
+              <span class="font-mono text-xs font-bold text-[#4d7c0f] pt-0.5">03</span>
+              <div>
+                <div class="text-sm font-bold text-[#070a10]">Seguimiento automático</div>
+                <p class="text-xs text-slate-600 mt-0.5">Si el maestro cotizó y no confirmó, retoma dentro de 24 h sin costo extra en Meta.</p>
+              </div>
+            </div>
+            <div class="flex gap-3.5">
+              <span class="font-mono text-xs font-bold text-[#4d7c0f] pt-0.5">04</span>
+              <div>
+                <div class="text-sm font-bold text-[#070a10]">Derivación lista para facturar</div>
+                <p class="text-xs text-slate-600 mt-0.5">Avisa al vendedor de la sucursal exacta con cantidades, SKUs, RUT y despacho.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <span id="wf-offer" class="text-xs text-slate-500">
+            Demo online 15 min cargando <strong class="text-slate-800">hasta 50 SKUs reales</strong>.
+          </span>
+          <a
+            id="wf-cta"
+            href="https://wa.me/56976985274?text=Hola%2C%20vengo%20desde%20jmkt.cl%20y%20quiero%20probar%20la%20demo%20el%C3%A9ctrica"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-xl bg-[#070a10] hover:bg-slate-800 text-white font-bold text-xs px-4 py-2.5 transition"
+          >
+            <span id="wf-cta-label">Probar bot eléctrico en WhatsApp</span>
+            <svg class="w-3.5 h-3.5 text-[#c4ff00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Live Visual Conversation & KPI Card -->
+      <div class="lg:col-span-6 rounded-2xl border border-slate-800 bg-[#070a10] text-white p-6 sm:p-7 flex flex-col justify-between gap-5">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+          <div>
+            <div id="wf-mock-agent" class="text-sm font-bold text-white">Agente Eléctrico JMKT</div>
+            <div class="text-[11px] font-mono text-emerald-400">En línea &middot; Respuesta en tiempo real</div>
+          </div>
+          <span id="wf-mock-badge" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-[10px] font-mono text-[#c4ff00]">
+            226 SKUs conectados
+          </span>
+        </div>
+
+        <div id="wf-mock-chat" class="space-y-3 text-xs leading-relaxed">
+          <div class="flex justify-end">
+            <div class="max-w-[85%] rounded-2xl rounded-tr-sm bg-[#005c4b] text-slate-50 px-3.5 py-2.5">
+              Hola, necesito 3 rollos de cable EVA 2.5mm y 4 automáticos 16A curva C con factura para retiro hoy.
+            </div>
+          </div>
+          <div class="flex justify-start">
+            <div class="max-w-[88%] rounded-2xl rounded-tl-sm bg-[#182229] border border-slate-700/60 text-slate-100 px-3.5 py-2.5">
+              Hola! Tenemos stock para entrega hoy:
+              <br />&bull; 3x Cable EVA 2.5mm Cocesa 100m &mdash; $128.970 neto
+              <br />&bull; 4x Automático 1P 16A Curva C CHINT &mdash; $9.960 neto
+              <br /><strong class="text-white">Total neto: $138.930 (+ IVA).</strong> ¿Qué colores de cable necesitas?
+            </div>
+          </div>
+        </div>
+
+        <div id="wf-mock-metrics" class="grid grid-cols-3 gap-2.5 pt-3 border-t border-slate-800 text-center">
+          <div class="rounded-xl bg-[#0d1424] border border-slate-800 p-2.5">
+            <div class="text-sm font-extrabold text-[#c4ff00]">1,8 s</div>
+            <div class="text-[10px] text-slate-400">Velocidad</div>
+          </div>
+          <div class="rounded-xl bg-[#0d1424] border border-slate-800 p-2.5">
+            <div class="text-sm font-extrabold text-white">0%</div>
+            <div class="text-[10px] text-slate-400">Alucinación</div>
+          </div>
+          <div class="rounded-xl bg-[#0d1424] border border-slate-800 p-2.5">
+            <div class="text-sm font-extrabold text-emerald-400">24/7</div>
+            <div class="text-[10px] text-slate-400">Cobertura</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const WORKFLOW_DATA = {
+    ferreteria: {
+      kicker: 'Ferreterías, eléctricas y repuestos',
+      title: 'Cotiza listas por audio o foto en segundos sin colapsar el mesón',
+      offer: 'Demo online 15 min cargando <strong class="text-slate-800">hasta 50 SKUs reales</strong>.',
+      ctaHref: 'https://wa.me/56976985274?text=Hola%2C%20vengo%20desde%20jmkt.cl%20y%20quiero%20probar%20la%20demo%20el%C3%A9ctrica',
+      ctaLabel: 'Probar bot eléctrico en WhatsApp',
+      ctaExternal: true,
+      agent: 'Agente Eléctrico JMKT',
+      badge: '226 SKUs conectados',
+      userMsg: 'Hola, necesito 3 rollos de cable EVA 2.5mm y 4 automáticos 16A curva C con factura para retiro hoy.',
+      botMsg: 'Hola! Tenemos stock para entrega hoy:<br />&bull; 3x Cable EVA 2.5mm Cocesa 100m &mdash; $128.970 neto<br />&bull; 4x Automático 1P 16A Curva C CHINT &mdash; $9.960 neto<br /><strong class="text-white">Total neto: $138.930 (+ IVA).</strong> ¿Qué colores de cable necesitas?',
+      steps: [
+        ['01', 'Captura multimodal', 'Recibe textos, notas de voz largas de maestros y fotos de listas escritas a mano.'],
+        ['02', 'Consulta SKUs y stock real', 'Busca códigos exactos y equivalentes en Bsale, Excel, PDF o WooCommerce con precios netos reales.'],
+        ['03', 'Seguimiento automático', 'Si el maestro cotizó y no confirmó, retoma dentro de 24 h sin costo extra en Meta.'],
+        ['04', 'Derivación lista para facturar', 'Avisa al vendedor de la sucursal exacta con cantidades, SKUs, RUT y despacho.'],
+      ],
+    },
+    salud: {
+      kicker: 'Clínicas dentales, médicas, estética, kinesiología y veterinarias',
+      title: 'Orienta pacientes con tus protocolos reales sin sonar a robot',
+      offer: 'Demo online 15 min cargando <strong class="text-slate-800">10 a 15 servicios y protocolos</strong>.',
+      ctaHref: '/demo',
+      ctaLabel: 'Simular mi clínica ahora',
+      ctaExternal: false,
+      agent: 'Recepción IA · Clínica Salud',
+      badge: 'Protocolos clínicos',
+      userMsg: 'Hola, quiero consultar por evaluación de implantes y saber si atienden con Isapre.',
+      botMsg: 'Hola! Qué gusto saludarte. Para implantes partimos con una evaluación con nuestro implantólogo para revisar tu caso.<br /><br />Emitimos boleta desglosada para reembolso directo en tu Isapre. ¿Es tu primera atención con nosotros o vienes a control?',
+      steps: [
+        ['01', 'Trato cercano y humano', 'Cero lenguaje de "catálogo/SKU": responde dudas sobre tratamientos, convenios y aranceles referenciales.'],
+        ['02', 'Diferencia nuevos vs controles', 'Separa pacientes nuevos de controles antiguos para no mezclar agendas ni saturar recepción.'],
+        ['03', 'Recupera consultas nocturnas', 'Atiende noches y domingos cuando más escriben los pacientes y deja todo listo para confirmar hora.'],
+        ['04', 'Aviso limpio a recepción', 'Envía resumen del paciente a recepción sin pausar la atención ni inventar diagnósticos médicos.'],
+      ],
+    },
+    automotora: {
+      kicker: 'Automotoras de seminuevos y talleres mecánicos',
+      title: 'Captura leads nocturnos, simula pie y evalúa autos en parte de pago',
+      offer: 'Demo online 15 min cargando <strong class="text-slate-800">hasta 15 vehículos o servicios</strong>.',
+      ctaHref: 'https://wa.me/56943801749?text=Hola%2C%20vengo%20desde%20jmkt.cl%20y%20quiero%20probar%20la%20demo%20automotora',
+      ctaLabel: 'Probar bot automotora en WhatsApp',
+      ctaExternal: true,
+      agent: 'Automotora JMKT',
+      badge: '18 vehículos en stock',
+      userMsg: 'Hola, busco un SUV automático bajo 15 millones y quiero dejar mi Kia Morning 2017 en parte de pago.',
+      botMsg: 'Tenemos entrega inmediata en tu presupuesto:<br />&bull; <strong class="text-white">Chery Tiggo 2 Pro 2024 CVT</strong> &mdash; $11.690.000 (Pie 20% ~$2.338.000)<br />&bull; <strong class="text-white">MG ZS Comfort 2024 AT</strong> &mdash; $12.890.000<br />Tomamos tu Kia Morning en parte de pago. ¿Es mecánico o automático?',
+      steps: [
+        ['01', 'Respuesta en segundos 24/7', 'En seminuevos el primero que responde bien en la noche o fin de semana se queda con la visita.'],
+        ['02', 'Filtro real de financiamiento', 'Informa stock disponible, kilometraje, pie mínimo referencial y requisitos de crédito.'],
+        ['03', 'Recepción de parte de pago', 'Pide año, versión, kilometraje y fotos del auto del cliente antes de pasarlo al tasador.'],
+        ['04', 'Coordinación de test drive', 'Entrega el lead calificado al vendedor con resumen listo para cerrar la visita.'],
+      ],
+    },
+    proyectos: {
+      kicker: 'Climatización, cortinas roller, muebles, vidrierías e imprentas',
+      title: 'Recopila medidas, comuna y fotos antes de pasar el requerimiento',
+      offer: 'Demo online 15 min cargando <strong class="text-slate-800">tus preguntas filtro o 20 ítems base</strong>.',
+      ctaHref: '/demo',
+      ctaLabel: 'Simular mi negocio a medida',
+      ctaExternal: false,
+      agent: 'Asesor Técnico · Proyectos',
+      badge: 'Filtro automático',
+      userMsg: 'Hola, quiero cotizar instalación de aire acondicionado para un living de 32 m² en Puente Alto.',
+      botMsg: 'Hola! Para un living de 32 m² en Puente Alto recomendamos un equipo de 18.000 BTU.<br /><br />Para prepararte el presupuesto exacto, ¿el muro da directo hacia afuera y nos puedes mandar una foto del espacio?',
+      steps: [
+        ['01', 'Elimina el ida y vuelta lento', 'Pide automáticamente medidas, comuna, tipo de instalación y fotos del espacio desde el primer minuto.'],
+        ['02', 'Valores referenciales autorizados', 'Orienta rangos reales sin comprometer precios cerrados cuando se requiere visita técnica.'],
+        ['03', 'Seguimiento a presupuestos', 'Si el cliente dejó pendiente enviar medidas o fotos, le recuerda amablemente dentro de 24 h.'],
+        ['04', 'Ficha completa para el técnico', 'Tu equipo recibe el proyecto ordenado con todos los datos técnicos listos para cotizar.'],
+      ],
+    },
+  };
+
+  document.querySelectorAll('.wf-tab-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.getAttribute('data-wf-tab') || 'ferreteria';
+      const d = WORKFLOW_DATA[key];
+      if (!d) return;
+
+      document.querySelectorAll('.wf-tab-btn').forEach((other) => {
+        const active = other === btn;
+        other.className = active
+          ? 'wf-tab-btn rounded-xl bg-[#070a10] text-white px-4 py-2.5 text-xs sm:text-sm font-semibold transition cursor-pointer'
+          : 'wf-tab-btn rounded-xl bg-white border border-slate-200 text-slate-700 hover:border-slate-400 px-4 py-2.5 text-xs sm:text-sm font-semibold transition cursor-pointer';
+      });
+
+      const kicker = document.getElementById('wf-kicker');
+      const title = document.getElementById('wf-title');
+      const offer = document.getElementById('wf-offer');
+      const cta = document.getElementById('wf-cta');
+      const ctaLabel = document.getElementById('wf-cta-label');
+      const stepsWrap = document.getElementById('wf-steps');
+      const mockAgent = document.getElementById('wf-mock-agent');
+      const mockBadge = document.getElementById('wf-mock-badge');
+      const mockChat = document.getElementById('wf-mock-chat');
+
+      if (kicker) kicker.textContent = d.kicker;
+      if (title) title.textContent = d.title;
+      if (offer) offer.innerHTML = d.offer;
+      if (cta) {
+        cta.setAttribute('href', d.ctaHref);
+        if (d.ctaExternal) {
+          cta.setAttribute('target', '_blank');
+          cta.setAttribute('rel', 'noopener noreferrer');
+        } else {
+          cta.removeAttribute('target');
+          cta.removeAttribute('rel');
+        }
+      }
+      if (ctaLabel) ctaLabel.textContent = d.ctaLabel;
+      if (mockAgent) mockAgent.textContent = d.agent;
+      if (mockBadge) mockBadge.textContent = d.badge;
+
+      if (stepsWrap) {
+        stepsWrap.innerHTML = d.steps
+          .map(
+            ([num, stTitle, stDesc]) => `
+            <div class="flex gap-3.5">
+              <span class="font-mono text-xs font-bold text-[#4d7c0f] pt-0.5">${num}</span>
+              <div>
+                <div class="text-sm font-bold text-[#070a10]">${stTitle}</div>
+                <p class="text-xs text-slate-600 mt-0.5">${stDesc}</p>
+              </div>
+            </div>`,
+          )
+          .join('');
+      }
+
+      if (mockChat) {
+        mockChat.innerHTML = `
+          <div class="flex justify-end">
+            <div class="max-w-[85%] rounded-2xl rounded-tr-sm bg-[#005c4b] text-slate-50 px-3.5 py-2.5">${d.userMsg}</div>
+          </div>
+          <div class="flex justify-start">
+            <div class="max-w-[88%] rounded-2xl rounded-tl-sm bg-[#182229] border border-slate-700/60 text-slate-100 px-3.5 py-2.5">${d.botMsg}</div>
+          </div>`;
+      }
+    });
+  });
+</script>

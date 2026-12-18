@@ -1,83 +1,109 @@
 ---
-import JmktLogo from './JmktLogo.astro';
-
-const quickLinks = [
-  { href: '/#soluciones', label: 'Soluciones' },
-  { href: '/#ia', label: 'Agentes IA WhatsApp' },
-  { href: '/#industrias', label: 'Industrias' },
-  { href: '/#marcas-ia', label: 'Tendencia IA' },
-];
+interface Props {
+  theme?: 'light' | 'dark';
+}
+const { theme = 'light' } = Astro.props;
+const isDark = theme === 'dark';
+const year = new Date().getFullYear();
 ---
 
-<footer class="bg-[#070B14] text-slate-300 border-t border-slate-800/90">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-24 sm:pt-16 sm:pb-20">
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-slate-800/80">
+<footer
+  class:list={[
+    'border-t py-14 sm:py-16 px-4 sm:px-6',
+    isDark ? 'bg-[#070a10] border-slate-900 text-slate-400' : 'bg-[#f8fafc] border-slate-200 text-slate-600',
+  ]}
+>
+  <div class="max-w-6xl mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-slate-200/70">
       <!-- Brand Column -->
       <div class="md:col-span-5 space-y-4">
-        <a href="/" aria-label="JMKT — IA Comercial & Sistemas Digitales">
-          <JmktLogo size="md" />
+        <a href="/" class="inline-flex items-center gap-2.5">
+          <svg viewBox="0 0 80 64" class="w-7 h-5.5" fill="none" aria-hidden="true">
+            <g fill={isDark ? '#c4ff00' : '#070a10'}>
+              <path d="M33.5 8H74L67.6 19.6C67 20.7 65.8 21.4 64.5 21.4H26L32.4 9.8C32.7 9.2 33.1 8 33.5 8Z" />
+              <path d="M23.5 25.3H64L57.6 36.9C57 38 55.8 38.7 54.5 38.7H16L22.4 27.1C22.7 26.5 23.1 25.3 23.5 25.3Z" />
+              <path d="M13.5 42.6H54L47.6 54.2C47 55.3 45.8 56 44.5 56H6L12.4 44.4C12.7 43.8 13.1 42.6 13.5 42.6Z" />
+            </g>
+          </svg>
+          <span class:list={['font-extrabold tracking-[0.06em] text-base', isDark ? 'text-white' : 'text-[#070a10]']}>
+            JMKT CHILE
+          </span>
         </a>
-        <p class="text-sm text-slate-400 leading-relaxed max-w-sm">
-          Agencia de Inteligencia Artificial comercial y crecimiento digital en Chile. Agentes IA en WhatsApp entrenados a medida, web de alta conversión y adquisición de clientes.
+        <p class="text-sm leading-relaxed max-w-sm">
+          Agentes comerciales con Inteligencia Artificial en WhatsApp 24/7, integraciones ERP, sitios web y marketing de crecimiento para PyMEs y empresas medianas en Chile.
         </p>
-        <p class="text-xs font-medium text-slate-500">
-          Región Metropolitana · Atención a empresas en todo Chile
-        </p>
+        <div class="text-xs space-y-1 opacity-80">
+          <p class="font-semibold">Servicios Integrales de Marketing y Desarrollo SpA</p>
+          <p>RUT 78.519.929-4 &middot; Santiago, Chile</p>
+        </div>
       </div>
 
-      <!-- Quick Links -->
-      <div class="md:col-span-3 space-y-4">
-        <h3 class="font-heading font-bold text-xs uppercase tracking-[0.18em] text-white">
-          Navegación
+      <!-- Product Column -->
+      <div class="md:col-span-2 space-y-3">
+        <h3 class:list={['text-xs font-bold uppercase tracking-wider', isDark ? 'text-white' : 'text-[#070a10]']}>
+          Plataforma
         </h3>
-        <ul class="space-y-2.5">
-          {quickLinks.map((link) => (
-            <li>
-              <a
-                href={link.href}
-                class="text-sm text-slate-400 hover:text-[#D4FF00] transition-colors"
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
+        <ul class="space-y-2 text-sm">
+          <li><a href="/#automatizacion" class="hover:underline">Cómo funciona</a></li>
+          <li><a href="/#flujos" class="hover:underline">Flujos por rubro</a></li>
+          <li><a href="/#pilares" class="hover:underline">Portal del Dueño</a></li>
+          <li><a href="/#planes" class="hover:underline">Planes y precios</a></li>
+          <li><a href="/demo" class="hover:underline font-medium">Simulador en vivo</a></li>
         </ul>
       </div>
 
-      <!-- Direct Contact -->
-      <div class="md:col-span-4 space-y-4">
-        <h3 class="font-heading font-bold text-xs uppercase tracking-[0.18em] text-white">
-          Contacto Directo
+      <!-- Demos en Vivo Column -->
+      <div class="md:col-span-3 space-y-3">
+        <h3 class:list={['text-xs font-bold uppercase tracking-wider', isDark ? 'text-white' : 'text-[#070a10]']}>
+          Demos en WhatsApp
         </h3>
-        <ul class="space-y-3 text-sm">
+        <ul class="space-y-2 text-sm">
           <li>
-            <a
-              href="https://wa.me/56947185397?text=Hola%20JMKT,%20quiero%20impulsar%20la%20presencia%20digital%20de%20mi%20negocio"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-2.5 text-slate-300 hover:text-[#D4FF00] transition-colors"
-            >
-              <span class="w-2 h-2 rounded-full bg-[#D4FF00]"></span>
-              <span>+56 9 4718 5397 (WhatsApp y llamadas)</span>
+            <a href="https://wa.me/56943801754" target="_blank" rel="noopener noreferrer" class="hover:underline">
+              Agente Comercial JMKT (+56 9 4380 1754)
             </a>
           </li>
           <li>
-            <a
-              href="mailto:devjamiro@gmail.com"
-              class="inline-flex items-center gap-2.5 text-slate-300 hover:text-[#D4FF00] transition-colors"
-            >
-              <span class="w-2 h-2 rounded-full bg-slate-600"></span>
-              <span>devjamiro@gmail.com</span>
+            <a href="https://wa.me/56976985274" target="_blank" rel="noopener noreferrer" class="hover:underline">
+              Demo Ferretería Eléctrica (+56 9 7698 5274)
+            </a>
+          </li>
+          <li>
+            <a href="https://wa.me/56943801749" target="_blank" rel="noopener noreferrer" class="hover:underline">
+              Demo Automotora (+56 9 4380 1749)
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Contact Column -->
+      <div class="md:col-span-2 space-y-3">
+        <h3 class:list={['text-xs font-bold uppercase tracking-wider', isDark ? 'text-white' : 'text-[#070a10]']}>
+          Contacto
+        </h3>
+        <ul class="space-y-2 text-sm">
+          <li>
+            <a href="https://wa.me/56947185397" target="_blank" rel="noopener noreferrer" class="hover:underline">
+              Gerencia Comercial
+            </a>
+          </li>
+          <li>
+            <a href="https://www.instagram.com/jmkt.cl/" target="_blank" rel="noopener noreferrer" class="hover:underline">
+              Instagram @jmkt.cl
+            </a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/company/jmkt-chile/" target="_blank" rel="noopener noreferrer" class="hover:underline">
+              LinkedIn JMKT
             </a>
           </li>
         </ul>
       </div>
     </div>
 
-    <!-- Bottom Legal Row -->
-    <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-      <p>© 2026 JMKT · Servicios Integrales de Marketing y Desarrollo SpA · RUT 78.519.929-4</p>
-      <p>Peñaflor, Región Metropolitana, Chile · jmkt.cl</p>
+    <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs opacity-75">
+      <p>&copy; {year} JMKT Chile &middot; Todos los derechos reservados.</p>
+      <p>Hecho en Chile &middot; API Oficial de WhatsApp Cloud (Meta)</p>
     </div>
   </div>
 </footer>

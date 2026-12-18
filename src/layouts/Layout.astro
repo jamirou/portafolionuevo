@@ -10,16 +10,20 @@ interface Props {
   image?: string;
   robots?: string;
   canonical?: string;
+  theme?: 'light' | 'dark';
 }
 
 const {
-  title = 'JMKT | Agencia Digital para PyMEs — Google Maps, Web, Ads e IA en Chile',
-  description = 'Agencia digital en Chile especializada en PyMEs. Posicionamos tu negocio en Google Maps, diseñamos páginas web de alta conversión, gestionamos Meta Ads e implementamos Agentes de IA en WhatsApp.',
-  keywords = 'agencia digital chile, marketing digital pymes, perfil de negocio google maps, diseño web pymes chile, agente ia whatsapp, publicidad instagram facebook chile, peñaflor, santiago',
+  title = 'JMKT | Agentes Comerciales IA en WhatsApp 24/7 para Empresas en Chile',
+  description = 'Implementamos Agentes de Inteligencia Artificial entrenados con los precios, protocolos y vendedores de tu empresa para atender, cotizar, hacer seguimiento y agendar 24/7 por WhatsApp en Chile.',
+  keywords = 'agentes ia whatsapp chile, automatizacion comercial ia, asesor tecnico ia whatsapp, agencia inteligencia artificial empresas chile, chatbot ventas b2b chile, diseño web conversion, google ads santiago',
   image = 'https://jmkt.cl/og-image.png',
   robots = 'index, follow',
   canonical,
+  theme = 'light',
 } = Astro.props;
+
+const isDark = theme === 'dark';
 
 const canonicalURL = canonical ?? new URL(Astro.url.pathname, Astro.site ?? 'https://jmkt.cl').toString();
 const ogImageURL = image.startsWith('http')
@@ -28,100 +32,60 @@ const ogImageURL = image.startsWith('http')
 
 const schemaMarkup = JSON.stringify({
   '@context': 'https://schema.org',
-  '@type': ['MarketingAgency', 'ProfessionalService'],
-  name: 'JMKT',
-  alternateName: 'JMKT Agencia Digital Chile',
+  '@type': ['Organization', 'ProfessionalService'],
+  name: 'JMKT Chile',
+  legalName: 'Servicios Integrales de Marketing y Desarrollo SpA',
   url: 'https://jmkt.cl',
   logo: 'https://jmkt.cl/jmkt-logo.svg',
   image: 'https://jmkt.cl/og-image.png',
   description,
   telephone: '+56947185397',
-  email: 'devjamiro@gmail.com',
   priceRange: '$$',
-  founder: {
-    '@type': 'Person',
-    name: 'Jamiro Manríquez',
-    jobTitle: 'Fundador & Estratega Digital',
-  },
   address: {
     '@type': 'PostalAddress',
-    addressLocality: 'Peñaflor',
+    addressLocality: 'Santiago',
     addressRegion: 'Región Metropolitana',
     addressCountry: 'CL',
   },
   areaServed: [
     { '@type': 'Country', name: 'Chile' },
     { '@type': 'AdministrativeArea', name: 'Región Metropolitana' },
-    { '@type': 'City', name: 'Peñaflor' },
   ],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'Servicios Digitales para PyMEs JMKT',
+    name: 'Plataforma de Agentes Comerciales IA y Soluciones Digitales JMKT Chile',
     itemListElement: [
       {
         '@type': 'Offer',
         priceCurrency: 'CLP',
-        price: '29990',
+        price: '95000',
         itemOffered: {
           '@type': 'Service',
-          name: 'Presencia en Google (Google Business Profile & SEO Local)',
+          name: 'Plan Piloto Fundador — Agente IA WhatsApp + Portal del Dueño',
           description:
-            'Creación o verificación en Google Maps, SEO local, catálogo de servicios, fotos optimizadas y código QR para reseñas.',
+            'Agente comercial en WhatsApp Business Oficial, lectura de texto, notas de voz y fotos, seguimiento automático anti-visto y Portal Privado del Dueño.',
         },
       },
       {
         '@type': 'Offer',
         priceCurrency: 'CLP',
-        price: '19990',
+        price: '149000',
         itemOffered: {
           '@type': 'Service',
-          name: 'Mantención Mensual Google',
+          name: 'Plan PyME Pro — Agente IA Entrenado con Ventas Reales',
           description:
-            'Actualizaciones semanales de fotos y ofertas, respuesta profesional a reseñas y reporte mensual de resultados.',
+            'Cobertura 1 a 2 sucursales, entrenamiento con conversaciones reales, envío automático de fichas y fotos, y resúmenes ejecutivos IA.',
         },
       },
       {
         '@type': 'Offer',
         priceCurrency: 'CLP',
-        price: '89990',
+        price: '229000',
         itemOffered: {
           '@type': 'Service',
-          name: 'Página Web Express',
+          name: 'Plan Empresas ERP Sync — Bsale, Shopify y WooCommerce',
           description:
-            'Landing page profesional ultrarrápida optimizada para celulares, SEO técnico local y cotización directa por WhatsApp.',
-        },
-      },
-      {
-        '@type': 'Offer',
-        priceCurrency: 'CLP',
-        price: '109990',
-        itemOffered: {
-          '@type': 'Service',
-          name: 'Combo Despegue Total (Google Maps + Página Web Express)',
-          description:
-            'Presencia completa en Google Maps + Página Web Express con integración de reseñas y mapa.',
-        },
-      },
-      {
-        '@type': 'Offer',
-        priceCurrency: 'CLP',
-        price: '59990',
-        itemOffered: {
-          '@type': 'Service',
-          name: 'Campañas Meta Ads (Instagram & Facebook)',
-          description:
-            'Publicidad segmentada por radio geográfico de 3 a 5 km enfocada en generar mensajes diarios de clientes en WhatsApp.',
-        },
-      },
-      {
-        '@type': 'Offer',
-        priceCurrency: 'CLP',
-        price: '119990',
-        itemOffered: {
-          '@type': 'Service',
-          name: 'Agente IA para WhatsApp',
-          description:
-            'Asistente con Inteligencia Artificial entrenado con precios y servicios del negocio para responder, filtrar y agendar clientes 24/7.',
+            'Sincronización automática de precios y stock en vivo con Bsale, Shopify o WooCommerce, múltiples vendedores y acompañamiento comercial.',
         },
       },
     ],
@@ -139,7 +103,7 @@ const schemaMarkup = JSON.stringify({
     <meta name="description" content={description} />
     <meta name="keywords" content={keywords} />
     <meta name="robots" content={robots} />
-    <meta name="theme-color" content="#070B14" />
+    <meta name="theme-color" content={isDark ? '#070a10' : '#ffffff'} />
     <meta name="generator" content={Astro.generator} />
     <link rel="canonical" href={canonicalURL} />
 
@@ -178,21 +142,33 @@ const schemaMarkup = JSON.stringify({
 
     <slot name="head" />
   </head>
-  <body class="bg-[#070B14] text-[#0F172A] antialiased">
-    <Navbar />
+  <body class:list={['antialiased', isDark ? 'bg-[#070a10] text-slate-100' : 'bg-white text-[#0F172A]']}>
+    <Navbar theme={theme} />
 
     <main>
       <slot />
     </main>
 
-    <Footer />
+    <Footer theme={theme} />
+
+    <!-- Botón flotante persistente WhatsApp Comercial JMKT -->
+    <a
+      href="https://wa.me/56943801754?text=Hola%20equipo%20JMKT%2C%20vengo%20desde%20jmkt.cl%20y%20quiero%20probar%20c%C3%B3mo%20funciona%20el%20Agente%20IA%20para%20mi%20empresa"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Hablar con el Agente IA de JMKT por WhatsApp"
+      class="fixed bottom-6 right-6 z-40 inline-flex items-center gap-2 rounded-full bg-[#070a10] hover:bg-[#111827] text-white border border-slate-700/80 pl-3.5 pr-4 py-2.5 shadow-2xl transition-all duration-200 hover:-translate-y-0.5"
+    >
+      <span class="h-2.5 w-2.5 rounded-full bg-[#c4ff00] animate-pulse"></span>
+      <span class="text-xs font-semibold tracking-tight">Probar en WhatsApp</span>
+    </a>
 
     <!-- Scroll to Top Button -->
     <button
       id="scroll-to-top"
       type="button"
       aria-label="Volver arriba"
-      class="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-[#070B14] hover:bg-[#D4FF00] text-[#D4FF00] hover:text-[#070B14] border border-slate-700 hover:border-[#D4FF00] shadow-xl translate-y-20 opacity-0 pointer-events-none transition-all duration-300 flex items-center justify-center cursor-pointer"
+      class="fixed bottom-20 right-6 z-40 w-10 h-10 rounded-full bg-white hover:bg-[#070a10] text-[#070a10] hover:text-[#c4ff00] border border-slate-200 hover:border-[#070a10] shadow-lg translate-y-20 opacity-0 pointer-events-none transition-all duration-300 flex items-center justify-center cursor-pointer"
     >
       <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
         <path stroke-linecap="round" stroke-linejoin="round" d="m18 15-6-6-6 6" />

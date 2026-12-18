@@ -1,0 +1,107 @@
+---
+const faqs = [
+  {
+    q: '¿Qué necesito para comenzar a usar JMKT en mi empresa?',
+    a: 'Solo necesitas definir el número dedicado para WhatsApp Business API (puede ser un chip prepago nuevo de $2.000 o un número comercial existente que ya no uses en la app móvil normal) y enviarnos tu lista de precios, PDF, catálogo o acceso a Bsale/Shopify. Nosotros configuramos todo en 48 a 72 horas.',
+  },
+  {
+    q: '¿Si conecto un número a JMKT puedo seguir usándolo en mi celular?',
+    a: 'Al operar sobre la API oficial de Meta Cloud, ese número queda dedicado exclusivamente al agente y se gestiona desde nuestro panel web y móvil, no desde la app tradicional de WhatsApp en el teléfono. Por eso recomendamos un chip prepago dedicado para ventas o migrar la línea de atención comercial.',
+  },
+  {
+    q: '¿Qué pasa si un cliente pregunta algo complejo o pide hablar con un humano?',
+    a: 'El agente detecta automáticamente la intención, envía una alerta inmediata por WhatsApp a tu encargado con el resumen exacto de la conversación y el teléfono del cliente, y permite que un vendedor tome el control desde el panel en un clic cuando lo estime necesario.',
+  },
+  {
+    q: '¿Cómo funciona el seguimiento automático anti-"visto"?',
+    a: 'Si un cliente inicia una conversación, recibe su cotización o información y luego queda en silencio entre 4 y 20 horas, el sistema envía automáticamente un único seguimiento natural en horario diurno chileno (09:00 a 20:00). Al ocurrir dentro de la ventana de 24 horas de Meta, tiene costo $0.',
+  },
+  {
+    q: '¿Se conecta con Bsale, Shopify, WooCommerce o solo con Excel?',
+    a: 'Funciona con ambos. Puedes partir el primer día subiendo tu archivo Excel, CSV, PDF o Google Sheets, o conectar sincronización automática con Bsale, Shopify y WooCommerce para que precios y stock se mantengan actualizados solos.',
+  },
+  {
+    q: '¿El agente sirve para clínicas, automotoras o servicios que no usan SKU?',
+    a: 'Sí. Cada agente se diseña según la lógica real de tu rubro: en clínicas y centros de salud orienta sobre tratamientos, previsión y agenda horas; en automotoras consulta vehículo, financiamiento y visitas; en ferreterías y eléctricas cotiza materiales por texto, audio o foto.',
+  },
+  {
+    q: '¿Meta cobra aparte por los mensajes entrantes de mis clientes?',
+    a: 'Las conversaciones iniciadas por tus clientes y todas las respuestas o seguimientos dentro de las 24 horas siguientes son 100% gratuitas en Meta WhatsApp Cloud API. Solo si deseas enviar campañas salientes fuera de 24 horas aplican las tarifas oficiales de Meta.',
+  },
+  {
+    q: '¿También pueden ayudarnos si no tenemos página web o queremos más clientes?',
+    a: 'Sí. Además de los Agentes IA para WhatsApp, JMKT ofrece desarrollo de páginas web enfocadas en conversión, posicionamiento en Google Maps y campañas de marketing digital (Meta Ads y Google Ads) para llevar clientes listos a tu WhatsApp.',
+  },
+];
+---
+
+<section id="preguntas" class="py-20 sm:py-28 bg-white">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="max-w-3xl">
+      <div class="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
+        Preguntas frecuentes
+      </div>
+      <h2 class="mt-3 text-3xl sm:text-5xl font-extrabold tracking-tight text-[#070a10] leading-[1.08]">
+        Respuestas claras antes de implementar
+      </h2>
+      <p class="mt-4 text-base text-slate-600 leading-relaxed">
+        Si tienes una duda específica sobre tu rubro o integraciones, puedes preguntarle directo a
+        nuestro equipo o probar nuestro agente comercial ahora mismo.
+      </p>
+    </div>
+
+    <div class="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+      {
+        faqs.map((item) => (
+          <details class="group rounded-2xl border border-slate-200/90 bg-[#f8fafc] open:bg-white open:border-slate-300 transition-colors">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none p-5 sm:p-6 text-left">
+              <span class="text-sm sm:text-base font-bold text-[#070a10] leading-snug">
+                {item.q}
+              </span>
+              <span class="shrink-0 w-7 h-7 rounded-full border border-slate-300 bg-white text-[#070a10] flex items-center justify-center transition-transform duration-200 group-open:rotate-45">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" d="M10 4v12M4 10h12" />
+                </svg>
+              </span>
+            </summary>
+            <div class="px-5 sm:px-6 pb-6 pt-0 text-sm text-slate-600 leading-relaxed border-t border-slate-100/80">
+              <p class="pt-4">{item.a}</p>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+
+    <!-- Cierre Final CTA -->
+    <div class="mt-16 rounded-[2rem] bg-[#070a10] text-white p-8 sm:p-12 text-center relative overflow-hidden">
+      <div class="max-w-2xl mx-auto relative z-10">
+        <div class="text-xs font-semibold uppercase tracking-[0.14em] text-[#c4ff00]">
+          Comienza esta semana
+        </div>
+        <h2 class="mt-3 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.08]">
+          Deja de perder ventas por demoras en WhatsApp
+        </h2>
+        <p class="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed">
+          Prueba el simulador interactivo con el nombre de tu empresa o conversa ahora mismo con el
+          Agente Comercial de JMKT por WhatsApp.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <a
+            href="/demo"
+            class="inline-flex items-center justify-center rounded-full bg-[#c4ff00] hover:bg-[#d6ff4d] text-[#070a10] font-bold text-sm px-7 py-3.5 transition-colors"
+          >
+            Probar Simulador Gratis
+          </a>
+          <a
+            href="https://wa.me/56943801754?text=Hola%20equipo%20JMKT%2C%20quiero%20probar%20c%C3%B3mo%20responde%20el%20Agente%20IA%20y%20evaluarlo%20para%20mi%20empresa"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center rounded-full bg-white/10 hover:bg-white/15 text-white border border-white/15 font-semibold text-sm px-7 py-3.5 transition-colors"
+          >
+            Hablar con Agente JMKT
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
