@@ -24,6 +24,7 @@ const {
 } = Astro.props;
 
 const isDark = theme === 'dark';
+const metaPixelId = (import.meta.env.PUBLIC_META_PIXEL_ID ?? '').trim();
 
 const canonicalURL = canonical ?? new URL(Astro.url.pathname, Astro.site ?? 'https://jmkt.cl').toString();
 const ogImageURL = image.startsWith('http')
@@ -99,6 +100,20 @@ const schemaMarkup = JSON.stringify({
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="facebook-domain-verification" content="c5fwa5xujbdar54coe8i277io97b5b" />
+    {metaPixelId && (
+      <script is:inline define:vars={{ metaPixelId }}>
+        !(function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+        n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)})(window,
+        document,'script','https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', metaPixelId);
+        fbq('track', 'PageView');
+        if (window.location.pathname.startsWith('/demo')) {
+          fbq('track', 'ViewContent', { content_name: 'Simulador QR JMKT', content_category: 'WhatsApp IA' });
+        }
+      </script>
+    )}
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="keywords" content={keywords} />
@@ -467,6 +482,46 @@ const schemaMarkup = JSON.stringify({
         window.addEventListener('resize', requestRender, { passive: true });
         render3d();
       }
+
+      // First-party QR/Web Visit & WhatsApp Click Tracker (para retargeting y registro de tarjetas QR)
+      (() => {
+        const TRACK_URL = 'https://jmkt-whatsapp-ai-production.up.railway.app/api/public/demo/track';
+        const params = new URLSearchParams(window.location.search);
+        const source =
+          params.get('src') ||
+          params.get('utm_source') ||
+          (window.location.pathname.startsWith('/demo') && !document.referrer ? 'qr_directo' : 'organico');
+        const path = window.location.pathname || '/';
+        const dedupKey = `jmkt_pv_${path}`;
+        if (!sessionStorage.getItem(dedupKey)) {
+          sessionStorage.setItem(dedupKey, '1');
+          fetch(TRACK_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            keepalive: true,
+            body: JSON.stringify({
+              event: 'page_view',
+              path,
+              source,
+              referrer: document.referrer || '',
+            }),
+          }).catch(() => {});
+        }
+
+        document.addEventListener('click', (e) => {
+          const link = e.target?.closest?.('a[href*="wa.me"]');
+          if (!link) return;
+          if (typeof window.fbq === 'function') {
+            window.fbq('track', 'Contact', { content_name: path, source });
+          }
+          fetch(TRACK_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            keepalive: true,
+            body: JSON.stringify({ event: 'whatsapp_click', path, source }),
+          }).catch(() => {});
+        });
+      })();
     </script>
   </body>
 </html>

@@ -734,6 +734,12 @@ import Layout from '../layouts/Layout.astro';
       showStep('loading');
 
       try {
+        const urlParams = new URLSearchParams(window.location.search);
+        const qrSource =
+          urlParams.get('src') ||
+          urlParams.get('utm_source') ||
+          (!document.referrer ? 'qr_tarjeta' : 'web_jmkt');
+
         const res = await fetch(`${API_BASE}/lookup`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -745,10 +751,19 @@ import Layout from '../layouts/Layout.astro';
             contact_name: skipContact ? '' : (contactNameInput?.value || '').trim(),
             whatsapp: skipContact ? '' : (whatsappInput?.value || '').trim(),
             pain_points: Array.from(selectedPains),
+            source: qrSource,
           }),
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || 'No se pudo iniciar la simulación.');
+
+        if (typeof window.fbq === 'function') {
+          window.fbq('track', 'Lead', {
+            content_name: data.company_name || companyName,
+            content_category: data.rubro_display || 'PyME',
+            source: qrSource,
+          });
+        }
 
         activeSession = data;
         chatHistory = [];
