@@ -27,4 +27,17 @@ import FaqSection from '../components/FaqSection.astro';
   <VideoShowcase />
   <PricingSection />
   <FaqSection />
+
+  <!-- GSAP Scroll Progress Bar (top hairline) -->
+  <div
+    id="gsap-scroll-bar"
+    aria-hidden="true"
+    class="fixed top-0 left-0 right-0 h-[3px] z-[60] pointer-events-none origin-left"
+    style="background: linear-gradient(90deg, #0F5E3F 0%, #22C55E 50%, #C4FF00 100%); transform: scaleX(0);"
+  ></div>
+
+  <script>
+    import { initJmktGsapAnimations } from '../scripts/gsapHome';
+    initJmktGsapAnimations();
+  </script>
 </Layout>

@@ -259,31 +259,7 @@ const schemaMarkup = JSON.stringify({
         countEls.forEach((el) => countObserver.observe(el));
       }
 
-      // Smooth 3D perspective lift on Hero Kanban preview while scrolling
-      const heroKanban = document.querySelector<HTMLElement>('[data-hero-kanban]');
-      if (heroKanban && !prefersReducedMotion) {
-        let ticking = false;
-        const updateHeroLift = () => {
-          ticking = false;
-          const y = Math.min(window.scrollY, 480);
-          const ratio = y / 480;
-          const rotX = Math.max(0, 6 - ratio * 6);
-          const translateY = -ratio * 14;
-          const scale = 0.985 + ratio * 0.015;
-          heroKanban.style.transform = `perspective(1200px) rotateX(${rotX.toFixed(2)}deg) translate3d(0, ${translateY.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
-        };
-        window.addEventListener(
-          'scroll',
-          () => {
-            if (!ticking) {
-              ticking = true;
-              requestAnimationFrame(updateHeroLift);
-            }
-          },
-          { passive: true }
-        );
-        updateHeroLift();
-      }
+      // Smooth 3D perspective lift on Hero Kanban preview is handled by GSAP ScrollTrigger on index.astro
 
       // Interactive 3D Mouse Parallax on Floating Hero 3D Icons
       const parallaxEls = document.querySelectorAll<HTMLElement>('[data-parallax-3d]');
