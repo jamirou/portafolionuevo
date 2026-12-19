@@ -151,10 +151,10 @@ export function initJmktGsapAnimations(): void {
     });
   }
 
-  // 3. Scrubbed 3D depth float on section 3D studio icons while scrolling (excluding sticky #journey)
+  // 3. Scrubbed 3D depth float on section 3D studio icons while scrolling (excluding sticky #camino-jmkt)
   const sectionIcons = Array.from(
     document.querySelectorAll<HTMLElement>(
-      'main > section:not(:first-of-type):not(#journey) img[src*="/assets/3d/"]'
+      'main > section:not(:first-of-type):not(#camino-jmkt) img[src*="/assets/3d/"]'
     )
   );
   sectionIcons.forEach((img, idx) => {
@@ -166,16 +166,16 @@ export function initJmktGsapAnimations(): void {
     const dir = idx % 2 === 0 ? 1 : -1;
     gsap.fromTo(
       img,
-      { y: 18 * dir, rotation: -6 * dir },
+      { y: 14 * dir, rotation: -5 * dir },
       {
-        y: -18 * dir,
-        rotation: 7 * dir,
+        y: -14 * dir,
+        rotation: 6 * dir,
         ease: 'none',
         scrollTrigger: {
           trigger: img.closest('section') || img,
           start: 'top bottom',
           end: 'bottom top',
-          scrub: 0.95,
+          scrub: 0.85,
         },
       }
     );
@@ -193,7 +193,7 @@ export function initJmktGsapAnimations(): void {
       videoCard.classList.add('revealed');
       gsap.fromTo(
         videoCard,
-        { transformPerspective: 1400, rotateX: 6, scale: 0.94, y: 34, opacity: 0.85 },
+        { transformPerspective: 1400, rotateX: 4, scale: 0.96, y: 18, opacity: 1 },
         {
           transformPerspective: 1400,
           rotateX: 0,
@@ -203,9 +203,9 @@ export function initJmktGsapAnimations(): void {
           ease: 'none',
           scrollTrigger: {
             trigger: videoSection,
-            start: 'top 92%',
-            end: 'top 28%',
-            scrub: 0.75,
+            start: 'top bottom',
+            end: 'top 42%',
+            scrub: 0.6,
           },
         }
       );
@@ -214,16 +214,16 @@ export function initJmktGsapAnimations(): void {
     if (phoneFrame) {
       gsap.fromTo(
         phoneFrame,
-        { y: 24, rotation: -1.6 },
+        { y: 18, rotation: -1.2 },
         {
-          y: -16,
-          rotation: 1.2,
+          y: -12,
+          rotation: 1,
           ease: 'none',
           scrollTrigger: {
             trigger: videoSection,
             start: 'top bottom',
             end: 'bottom top',
-            scrub: 0.9,
+            scrub: 0.8,
           },
         }
       );
@@ -233,17 +233,17 @@ export function initJmktGsapAnimations(): void {
       stepCards.forEach((el) => el.classList.add('revealed'));
       gsap.fromTo(
         stepCards,
-        { x: 34, opacity: 0 },
+        { x: 24, opacity: 0 },
         {
           x: 0,
           opacity: 1,
-          duration: 0.65,
-          stagger: 0.12,
+          duration: 0.5,
+          stagger: 0.08,
           ease: 'power3.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: videoSection,
-            start: 'top 72%',
+            start: 'top 96%',
             once: true,
           },
         }
@@ -251,9 +251,9 @@ export function initJmktGsapAnimations(): void {
     }
   }
 
-  // 5. Crisp 3D Staggered Wave Reveal on Bento, Metric & Pricing Cards
+  // 5. Crisp 3D Staggered Wave Reveal on Bento, Metric & Pricing Cards (triggers immediately on viewport entry)
   const cardGroups = document.querySelectorAll<HTMLElement>(
-    'section:not(#journey):not(#video) .grid'
+    'section:not(#camino-jmkt):not(#video) .grid'
   );
   cardGroups.forEach((grid) => {
     const cards = Array.from(grid.children).filter(
@@ -272,24 +272,24 @@ export function initJmktGsapAnimations(): void {
     gsap.fromTo(
       cards,
       {
-        y: 38,
+        y: 22,
         opacity: 0,
-        scale: 0.96,
+        scale: 0.975,
         transformPerspective: 1100,
-        rotateX: 5,
+        rotateX: 3.5,
       },
       {
         y: 0,
         opacity: 1,
         scale: 1,
         rotateX: 0,
-        duration: 0.72,
-        stagger: 0.09,
+        duration: 0.52,
+        stagger: 0.06,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
         scrollTrigger: {
           trigger: grid,
-          start: 'top 86%',
+          start: 'top 98%',
           once: true,
         },
       }
@@ -316,6 +316,10 @@ export function initJmktGsapAnimations(): void {
   }
 
   // Recalculate trigger positions once fonts & images finish loading
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => ScrollTrigger.refresh());
+  }
+  window.setTimeout(() => ScrollTrigger.refresh(), 450);
   window.addEventListener('load', () => {
     ScrollTrigger.refresh();
   });
