@@ -1,7 +1,8 @@
 ---
 const TOTAL_FRAMES = 72;
-const initialPoster = '/assets/frames/wa-glow/frame_001.webp';
-const reducedMotionPoster = '/assets/frames/wa-glow/frame_072.webp';
+const FRAME_VERSION = 'v2';
+const initialPoster = `/assets/frames/wa-glow/frame_001.webp?${FRAME_VERSION}`;
+const reducedMotionPoster = `/assets/frames/wa-glow/frame_072.webp?${FRAME_VERSION}`;
 
 const stages = [
   {
@@ -133,7 +134,7 @@ const stages = [
     const bars = Array.from(stage.querySelectorAll<HTMLElement>('[data-seq-bar]'));
 
     const frameUrl = (index: number) =>
-      `/assets/frames/wa-glow/frame_${String(index + 1).padStart(3, '0')}.webp`;
+      `/assets/frames/wa-glow/frame_${String(index + 1).padStart(3, '0')}.webp?v2`;
 
     const images: (HTMLImageElement | null)[] = new Array(totalFrames).fill(null);
     const loaded: boolean[] = new Array(totalFrames).fill(false);
