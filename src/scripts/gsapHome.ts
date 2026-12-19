@@ -151,10 +151,10 @@ export function initJmktGsapAnimations(): void {
     });
   }
 
-  // 3. Scrubbed 3D depth float on section 3D studio icons while scrolling (excluding sticky #camino-jmkt)
+  // 3. Scrubbed 3D depth float on section 3D studio icons while scrolling (excluding sticky #camino-jmkt & #apple-scroll-showcase)
   const sectionIcons = Array.from(
     document.querySelectorAll<HTMLElement>(
-      'main > section:not(:first-of-type):not(#camino-jmkt) img[src*="/assets/3d/"]'
+      'main > section:not(:first-of-type):not(#camino-jmkt):not(#apple-scroll-showcase) img[src*="/assets/3d/"]'
     )
   );
   sectionIcons.forEach((img, idx) => {
@@ -253,7 +253,7 @@ export function initJmktGsapAnimations(): void {
 
   // 5. Crisp 3D Staggered Wave Reveal on Bento, Metric & Pricing Cards (triggers immediately on viewport entry)
   const cardGroups = document.querySelectorAll<HTMLElement>(
-    'section:not(#camino-jmkt):not(#video) .grid'
+    'section:not(#camino-jmkt):not(#video):not(#apple-scroll-showcase) .grid'
   );
   cardGroups.forEach((grid) => {
     const cards = Array.from(grid.children).filter(
@@ -315,12 +315,23 @@ export function initJmktGsapAnimations(): void {
     });
   }
 
-  // Recalculate trigger positions once fonts & images finish loading
+  // Recalculate trigger positions after pinned sections, fonts & images finish loading
+  requestAnimationFrame(() => {
+    ScrollTrigger.sort();
+    ScrollTrigger.refresh();
+  });
   if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(() => ScrollTrigger.refresh());
+    document.fonts.ready.then(() => {
+      ScrollTrigger.sort();
+      ScrollTrigger.refresh();
+    });
   }
-  window.setTimeout(() => ScrollTrigger.refresh(), 450);
+  window.setTimeout(() => {
+    ScrollTrigger.sort();
+    ScrollTrigger.refresh();
+  }, 450);
   window.addEventListener('load', () => {
+    ScrollTrigger.sort();
     ScrollTrigger.refresh();
   });
 }

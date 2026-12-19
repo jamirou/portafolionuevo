@@ -1,0 +1,317 @@
+---
+const TOTAL_FRAMES = 72;
+const initialPoster = '/assets/frames/phone-3d/frame_001.webp';
+const reducedMotionPoster = '/assets/frames/phone-3d/frame_039.webp';
+
+const stages = [
+  {
+    step: '01',
+    chip: 'Mensaje recibido',
+    title: 'Tu cliente manda un audio a cualquier hora',
+    desc: 'Aunque sean las 10 de la noche o fin de semana, tu asistente atiende en menos de 5 segundos.',
+  },
+  {
+    step: '02',
+    chip: 'Núcleo IA en capas',
+    title: 'Entiende, revisa tu stock y cotiza al instante',
+    desc: 'Lee la nota de voz, consulta tus precios exactos en Excel, PDF o Bsale y arma la cotización.',
+  },
+  {
+    step: '03',
+    chip: 'Venta ordenada',
+    title: 'Pedido confirmado directo a tu Panel de Ventas',
+    desc: 'El cliente confirma, queda registrado en su etapa y tu equipo recibe el resumen listo para facturar.',
+  },
+];
+---
+
+<section
+  id="apple-scroll-showcase"
+  class="relative bg-[#062117] text-white select-none"
+  style="background: linear-gradient(180deg, #041811 0%, #072419 50%, #041710 100%);"
+>
+  <!-- Pinned Viewport Stage (driven by GSAP ScrollTrigger) -->
+  <div
+    id="phone-seq-stage"
+    class="relative min-h-[100svh] w-full flex flex-col justify-between py-8 sm:py-10 px-4 sm:px-6 overflow-hidden"
+  >
+    <!-- Soft ambient background aura -->
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[680px] h-[420px] rounded-full blur-3xl opacity-30"
+      style="background: radial-gradient(circle, rgba(196,255,0,0.28) 0%, rgba(23,123,83,0.22) 52%, transparent 74%);"
+    ></div>
+
+    <!-- Top Header + Stage Switch Pills -->
+    <div class="relative z-10 max-w-5xl mx-auto w-full text-center space-y-3 pt-10 sm:pt-12">
+      <div class="inline-flex items-center gap-2 rounded-full bg-white/8 border border-emerald-300/20 px-3.5 py-1 text-[11px] sm:text-xs font-semibold text-emerald-100">
+        <span class="h-2 w-2 rounded-full bg-[#C4FF00] animate-pulse"></span>
+        <span>Desliza para ver cómo trabaja por dentro</span>
+      </div>
+
+      <!-- Synchronized Editorial Stage Copy -->
+      <div class="relative min-h-[96px] sm:min-h-[104px] max-w-2xl mx-auto">
+        {
+          stages.map((s, idx) => (
+            <div
+              data-seq-caption={String(idx)}
+              class:list={[
+                'transition-all duration-300',
+                idx === 0
+                  ? 'opacity-100 translate-y-0 relative'
+                  : 'opacity-0 translate-y-3 pointer-events-none absolute inset-0',
+              ]}
+            >
+              <h2 class="font-heading text-2xl sm:text-4xl lg:text-[42px] font-bold tracking-tight leading-[1.08] text-white">
+                {s.title}
+              </h2>
+              <p class="mt-2 text-xs sm:text-sm lg:text-base text-emerald-100/85 leading-relaxed max-w-xl mx-auto">
+                {s.desc}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Center Apple-Style High-DPI Canvas Frame Sequence -->
+    <div class="relative z-10 max-w-5xl mx-auto w-full my-auto py-3 sm:py-4 flex items-center justify-center">
+      <div class="relative w-full max-w-[980px] aspect-[1280/760] rounded-[22px] sm:rounded-[30px] overflow-hidden border border-emerald-400/15 shadow-[0_32px_90px_-24px_rgba(0,0,0,0.72)] bg-[#062117]">
+        <!-- Immediate poster fallback until first frame paints -->
+        <img
+          id="phone-seq-poster"
+          src={initialPoster}
+          data-reduced-src={reducedMotionPoster}
+          alt="Teléfono 3D JMKT abriéndose en capas de inteligencia artificial y WhatsApp"
+          width="1280"
+          height="760"
+          loading="eager"
+          decoding="async"
+          class="absolute inset-0 w-full h-full object-cover"
+        />
+        <canvas
+          id="jmkt-phone-canvas"
+          width="1280"
+          height="760"
+          data-total-frames={String(TOTAL_FRAMES)}
+          class="relative z-10 w-full h-full block"
+          aria-label="Animación 3D interactiva del asistente WhatsApp JMKT"
+        ></canvas>
+      </div>
+    </div>
+
+    <!-- Bottom Interactive Stage Progress Rail -->
+    <div class="relative z-10 max-w-3xl mx-auto w-full pb-2 sm:pb-3">
+      <div class="grid grid-cols-3 gap-2 sm:gap-3">
+        {
+          stages.map((s, idx) => (
+            <div
+              data-seq-pill={String(idx)}
+              class:list={[
+                'rounded-2xl border px-3 py-2 sm:px-4 sm:py-2.5 transition-all duration-300',
+                idx === 0
+                  ? 'bg-white/12 border-[#C4FF00]/55 text-white'
+                  : 'bg-white/[0.04] border-white/10 text-emerald-100/60',
+              ]}
+            >
+              <div class="flex items-center justify-between gap-2 text-[10px] sm:text-xs font-bold">
+                <span class="truncate">{s.chip}</span>
+                <span class="text-[#C4FF00] font-mono">{s.step}</span>
+              </div>
+              <div class="mt-2 h-1 w-full rounded-full bg-white/12 overflow-hidden">
+                <div
+                  data-seq-bar={String(idx)}
+                  class="h-full rounded-full bg-[#C4FF00] origin-left"
+                  style="transform: scaleX(0);"
+                ></div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  function initPhoneExplodeSequence() {
+    const section = document.getElementById('apple-scroll-showcase');
+    const stage = document.getElementById('phone-seq-stage');
+    const canvas = document.getElementById('jmkt-phone-canvas') as HTMLCanvasElement | null;
+    const poster = document.getElementById('phone-seq-poster') as HTMLImageElement | null;
+    if (!section || !stage || !canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const totalFrames = Number(canvas.dataset.totalFrames || 72);
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReduced) {
+      if (poster && poster.dataset.reducedSrc) {
+        poster.src = poster.dataset.reducedSrc;
+      }
+      canvas.style.display = 'none';
+      return;
+    }
+
+    const captions = Array.from(stage.querySelectorAll<HTMLElement>('[data-seq-caption]'));
+    const pills = Array.from(stage.querySelectorAll<HTMLElement>('[data-seq-pill]'));
+    const bars = Array.from(stage.querySelectorAll<HTMLElement>('[data-seq-bar]'));
+
+    const frameUrl = (index: number) =>
+      `/assets/frames/phone-3d/frame_${String(index + 1).padStart(3, '0')}.webp`;
+
+    const images: (HTMLImageElement | null)[] = new Array(totalFrames).fill(null);
+    const loaded: boolean[] = new Array(totalFrames).fill(false);
+    let currentFrame = 0;
+    let activeStageIdx = -1;
+    let preloadStarted = false;
+
+    const drawNearestFrame = (targetIdx: number) => {
+      const clamped = Math.max(0, Math.min(totalFrames - 1, Math.round(targetIdx)));
+      currentFrame = clamped;
+
+      let chosen = -1;
+      if (loaded[clamped]) {
+        chosen = clamped;
+      } else {
+        // Fallback smoothly to closest loaded neighbor so there's never a black flash
+        for (let d = 1; d < totalFrames; d++) {
+          if (clamped - d >= 0 && loaded[clamped - d]) { chosen = clamped - d; break; }
+          if (clamped + d < totalFrames && loaded[clamped + d]) { chosen = clamped + d; break; }
+        }
+      }
+
+      if (chosen >= 0 && images[chosen]) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(images[chosen]!, 0, 0, canvas.width, canvas.height);
+        if (poster && poster.style.opacity !== '0') {
+          poster.style.opacity = '0';
+          poster.style.transition = 'opacity 220ms ease';
+        }
+      }
+    };
+
+    const loadFrame = (idx: number) => {
+      if (images[idx]) return;
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = frameUrl(idx);
+      images[idx] = img;
+      img.onload = () => {
+        loaded[idx] = true;
+        if (idx === currentFrame || (currentFrame === 0 && idx === 0)) {
+          drawNearestFrame(currentFrame);
+        }
+      };
+    };
+
+    // Progressive preload: first frame + every 4th keyframe immediately, then fill in all 72 frames
+    const startPreload = () => {
+      if (preloadStarted) return;
+      preloadStarted = true;
+
+      for (let i = 0; i < totalFrames; i += 4) {
+        loadFrame(i);
+      }
+      loadFrame(totalFrames - 1);
+
+      window.setTimeout(() => {
+        for (let i = 0; i < totalFrames; i++) {
+          if (i % 4 !== 0) loadFrame(i);
+        }
+      }, 120);
+    };
+
+    // Start loading when user nears the section (or immediately if near top)
+    if ('IntersectionObserver' in window) {
+      const preObserver = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            startPreload();
+            preObserver.disconnect();
+          }
+        },
+        { rootMargin: '900px 0px 900px 0px' }
+      );
+      preObserver.observe(section);
+    } else {
+      startPreload();
+    }
+
+    const updateStageUI = (progress: number) => {
+      const stageIdx = progress < 0.34 ? 0 : progress < 0.72 ? 1 : 2;
+
+      if (stageIdx !== activeStageIdx) {
+        activeStageIdx = stageIdx;
+        captions.forEach((cap, idx) => {
+          const isCurrent = idx === stageIdx;
+          cap.classList.toggle('opacity-100', isCurrent);
+          cap.classList.toggle('translate-y-0', isCurrent);
+          cap.classList.toggle('relative', isCurrent);
+          cap.classList.toggle('opacity-0', !isCurrent);
+          cap.classList.toggle('translate-y-3', !isCurrent);
+          cap.classList.toggle('pointer-events-none', !isCurrent);
+          cap.classList.toggle('absolute', !isCurrent);
+          cap.classList.toggle('inset-0', !isCurrent);
+        });
+
+        pills.forEach((pill, idx) => {
+          const isCurrent = idx === stageIdx;
+          pill.classList.toggle('bg-white/12', isCurrent);
+          pill.classList.toggle('border-[#C4FF00]/55', isCurrent);
+          pill.classList.toggle('text-white', isCurrent);
+          pill.classList.toggle('bg-white/[0.04]', !isCurrent);
+          pill.classList.toggle('border-white/10', !isCurrent);
+          pill.classList.toggle('text-emerald-100/60', !isCurrent);
+        });
+      }
+
+      // Per-stage progress bars
+      const ranges: [number, number][] = [
+        [0, 0.34],
+        [0.34, 0.72],
+        [0.72, 1.0],
+      ];
+      bars.forEach((bar, idx) => {
+        const [s, e] = ranges[idx];
+        const local = Math.max(0, Math.min(1, (progress - s) / (e - s)));
+        bar.style.transform = `scaleX(${local.toFixed(4)})`;
+      });
+    };
+
+    const playhead = { frame: 0 };
+    const scrollDistance = window.innerWidth < 768 ? '+=180%' : '+=240%';
+
+    gsap.to(playhead, {
+      frame: totalFrames - 1,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: section,
+        start: 'top top',
+        end: scrollDistance,
+        pin: stage,
+        scrub: 0.45,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+        onEnter: () => startPreload(),
+        onUpdate: (self) => {
+          drawNearestFrame(playhead.frame);
+          updateStageUI(self.progress);
+        },
+      },
+    });
+
+    // Draw frame 0 right away
+    loadFrame(0);
+    updateStageUI(0);
+  }
+
+  initPhoneExplodeSequence();
+</script>
