@@ -575,9 +575,32 @@ import Layout from '../layouts/Layout.astro';
     }
 
     const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get('e') && companyInput) {
-      companyInput.value = urlParams.get('e');
-      updateCompanySlots(companyInput.value);
+    const presetCompany = (urlParams.get('e') || urlParams.get('empresa') || '').trim();
+    const presetRubro = (urlParams.get('rubro') || urlParams.get('rubro_key') || '').trim().toLowerCase();
+    const presetRubroText = (urlParams.get('rubro_text') || '').trim();
+    const presetTeam = (urlParams.get('equipo') || urlParams.get('team') || '').trim().toLowerCase();
+    const autoParam = (urlParams.get('auto') || urlParams.get('direct') || '').trim().toLowerCase();
+    const autoLaunch = autoParam === '1' || autoParam === 'true';
+
+    if (presetCompany && companyInput) {
+      companyInput.value = presetCompany;
+      updateCompanySlots(presetCompany);
+    }
+    const knownRubros = ['optica', 'salud_clinicas', 'ferreteria_electrica', 'automotora_taller', 'proyectos_medida', 'otro_rubro'];
+    if (presetRubro) {
+      if (knownRubros.includes(presetRubro)) {
+        if (rubroKeyInput) rubroKeyInput.value = presetRubro;
+        if (presetRubroText && rubroTextInput) rubroTextInput.value = presetRubroText;
+      } else {
+        if (rubroKeyInput) rubroKeyInput.value = 'otro_rubro';
+        if (rubroTextInput) rubroTextInput.value = presetRubroText || presetRubro;
+      }
+    } else if (presetRubroText && rubroTextInput) {
+      rubroTextInput.value = presetRubroText;
+    }
+    const knownTeams = ['1_3', '4_10', '11_30', '30_plus'];
+    if (presetTeam && knownTeams.includes(presetTeam) && teamSizeInput) {
+      teamSizeInput.value = presetTeam;
     }
 
     function advanceFromStep1() {
@@ -907,6 +930,10 @@ import Layout from '../layouts/Layout.astro';
       showStep(1);
     });
 
-    companyInput?.focus();
+    if (autoLaunch && (companyInput?.value || '').trim().length >= 2) {
+      launchSimulation(true);
+    } else {
+      companyInput?.focus();
+    }
   </script>
 </Layout>
