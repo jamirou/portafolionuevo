@@ -459,15 +459,68 @@ const schemaMarkup = JSON.stringify({
         render3d();
       }
 
-      // First-party QR/Web Visit & WhatsApp Click Tracker (para retargeting y registro de tarjetas QR)
+      // First-party QR/Web Visit & WhatsApp Click Tracker (para retargeting y registro enriquecido de tarjetas QR)
       (() => {
         const TRACK_URL = 'https://jmkt-whatsapp-ai-production.up.railway.app/api/public/demo/track';
         const params = new URLSearchParams(window.location.search);
-        const source =
+        const path = window.location.pathname || '/';
+        const explicitSrc = (
           params.get('src') ||
           params.get('utm_source') ||
-          (window.location.pathname.startsWith('/demo') && !document.referrer ? 'qr_directo' : 'organico');
-        const path = window.location.pathname || '/';
+          params.get('ref') ||
+          ''
+        ).trim();
+        const isMobileOrTablet = /android|iphone|ipad|ipod|mobile/i.test(navigator.userAgent || '');
+        const explicitQr = /(^|[_\-\s])(qr|tarjeta|qr_tarjeta|qr_directo|qr_demo|card)([_\-\s]|$)/i.test(
+          explicitSrc,
+        );
+        const isDemoPath = path.startsWith('/demo');
+        const hasReferrer = Boolean((document.referrer || '').trim());
+        const isQrScan = explicitQr || (isDemoPath && !hasReferrer && isMobileOrTablet);
+        const source =
+          explicitSrc ||
+          (isQrScan
+            ? 'qr_tarjeta'
+            : isDemoPath && !hasReferrer
+              ? 'directo_desktop'
+              : isDemoPath && /jmkt\.cl/i.test(document.referrer || '')
+                ? 'web_jmkt'
+                : 'organico');
+
+        let visitorId = '';
+        let visitNumber = 1;
+        try {
+          visitorId = localStorage.getItem('jmkt_vid') || '';
+          if (!visitorId) {
+            visitorId = `v_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 9)}`;
+            localStorage.setItem('jmkt_vid', visitorId);
+          }
+          const rawCount = Number(localStorage.getItem('jmkt_vcount') || '0');
+          if (!sessionStorage.getItem('jmkt_session_counted')) {
+            visitNumber = Number.isFinite(rawCount) && rawCount >= 0 ? rawCount + 1 : 1;
+            localStorage.setItem('jmkt_vcount', String(visitNumber));
+            sessionStorage.setItem('jmkt_session_counted', '1');
+            sessionStorage.setItem('jmkt_entry_source', source);
+            sessionStorage.setItem('jmkt_entry_referrer', document.referrer || '');
+          } else {
+            visitNumber = Number.isFinite(rawCount) && rawCount > 0 ? rawCount : 1;
+          }
+        } catch {
+          visitorId = '';
+          visitNumber = 1;
+        }
+
+        const screenSize =
+          window.screen && window.screen.width ? `${window.screen.width}x${window.screen.height}` : '';
+        const viewportSize = `${window.innerWidth || 0}x${window.innerHeight || 0}`;
+        const language = navigator.language || '';
+        let timezone = '';
+        try {
+          timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+        } catch {
+          timezone = '';
+        }
+
         const dedupKey = `jmkt_pv_${path}`;
         if (!sessionStorage.getItem(dedupKey)) {
           sessionStorage.setItem(dedupKey, '1');
@@ -476,10 +529,17 @@ const schemaMarkup = JSON.stringify({
             headers: { 'Content-Type': 'application/json' },
             keepalive: true,
             body: JSON.stringify({
-              event: 'page_view',
+              event: isQrScan ? 'qr_scan' : 'page_view',
               path,
+              full_url: window.location.href.slice(0, 260),
               source,
               referrer: document.referrer || '',
+              screen: screenSize,
+              viewport: viewportSize,
+              language,
+              timezone,
+              visitor_id: visitorId,
+              visit_number: visitNumber,
             }),
           }).catch(() => {});
         }
@@ -494,7 +554,19 @@ const schemaMarkup = JSON.stringify({
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             keepalive: true,
-            body: JSON.stringify({ event: 'whatsapp_click', path, source }),
+            body: JSON.stringify({
+              event: 'whatsapp_click',
+              path,
+              full_url: window.location.href.slice(0, 260),
+              source,
+              referrer: document.referrer || '',
+              screen: screenSize,
+              viewport: viewportSize,
+              language,
+              timezone,
+              visitor_id: visitorId,
+              visit_number: visitNumber,
+            }),
           }).catch(() => {});
         });
       })();

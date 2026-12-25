@@ -550,6 +550,8 @@ import Layout from '../layouts/Layout.astro';
     const selectedPains = new Set();
     let currentStep = 1;
     let activeSession = null;
+    let activeLeadPhone = '';
+    let activeLeadContactName = '';
     let chatHistory = [];
     let isSending = false;
 
@@ -758,10 +760,48 @@ import Layout from '../layouts/Layout.astro';
 
       try {
         const urlParams = new URLSearchParams(window.location.search);
+        const isMobileOrTablet = /android|iphone|ipad|ipod|mobile/i.test(navigator.userAgent || '');
+        let storedSource = '';
+        let storedReferrer = '';
+        let visitorId = '';
+        let visitNumber = 1;
+        try {
+          storedSource = sessionStorage.getItem('jmkt_entry_source') || '';
+          storedReferrer = sessionStorage.getItem('jmkt_entry_referrer') || '';
+          visitorId = localStorage.getItem('jmkt_vid') || '';
+          const rawCount = Number(localStorage.getItem('jmkt_vcount') || '1');
+          visitNumber = Number.isFinite(rawCount) && rawCount > 0 ? rawCount : 1;
+        } catch {
+          // ignore storage errors
+        }
+        const effectiveReferrer = storedReferrer || document.referrer || '';
         const qrSource =
           urlParams.get('src') ||
           urlParams.get('utm_source') ||
-          (!document.referrer ? 'qr_tarjeta' : 'web_jmkt');
+          storedSource ||
+          (!effectiveReferrer && isMobileOrTablet
+            ? 'qr_tarjeta'
+            : /jmkt\.cl/i.test(effectiveReferrer)
+              ? 'web_jmkt'
+              : !effectiveReferrer
+                ? 'directo_desktop'
+                : 'organico');
+
+        const screenSize =
+          window.screen && window.screen.width ? `${window.screen.width}x${window.screen.height}` : '';
+        const viewportSize = `${window.innerWidth || 0}x${window.innerHeight || 0}`;
+        const language = navigator.language || '';
+        let timezone = '';
+        try {
+          timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+        } catch {
+          timezone = '';
+        }
+
+        const leadContactName = skipContact ? '' : (contactNameInput?.value || '').trim();
+        const leadWhatsapp = skipContact ? '' : (whatsappInput?.value || '').trim();
+        activeLeadPhone = leadWhatsapp;
+        activeLeadContactName = leadContactName;
 
         const res = await fetch(`${API_BASE}/lookup`, {
           method: 'POST',
@@ -771,10 +811,18 @@ import Layout from '../layouts/Layout.astro';
             rubro_key: rubroKeyInput?.value || 'otro_rubro',
             rubro_text: (rubroTextInput?.value || '').trim(),
             team_size: teamSizeInput?.value || '1_3',
-            contact_name: skipContact ? '' : (contactNameInput?.value || '').trim(),
-            whatsapp: skipContact ? '' : (whatsappInput?.value || '').trim(),
+            contact_name: leadContactName,
+            whatsapp: leadWhatsapp,
             pain_points: Array.from(selectedPains),
             source: qrSource,
+            referrer: effectiveReferrer,
+            full_url: window.location.href.slice(0, 260),
+            screen: screenSize,
+            viewport: viewportSize,
+            language,
+            timezone,
+            visitor_id: visitorId,
+            visit_number: visitNumber,
           }),
         });
         const data = await res.json();
@@ -884,6 +932,8 @@ import Layout from '../layouts/Layout.astro';
             pain_points: Array.from(selectedPains),
             message: clean,
             history: chatHistory,
+            whatsapp: activeLeadPhone || undefined,
+            contact_name: activeLeadContactName || undefined,
           }),
         });
         const data = await res.json();
