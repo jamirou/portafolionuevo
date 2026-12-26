@@ -271,6 +271,28 @@ const schemaMarkup = JSON.stringify({
           </div>
         </div>
       </div>
+
+      <button
+        id="jmkt-trial-minimized"
+        type="button"
+        aria-label="Abrir aviso de prueba gratuita de 7 días"
+        title="Volver a ver la prueba gratuita de 7 días"
+        class="fixed bottom-5 left-4 sm:left-5 z-40 hidden opacity-0 translate-y-2 items-center gap-2 rounded-full bg-[#0F5E3F] hover:bg-[#0B4A31] border border-[#C4FF00]/40 pl-2 pr-3.5 py-1.5 shadow-[0_12px_28px_-8px_rgba(8,36,26,0.55)] transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.02] cursor-pointer"
+      >
+        <img
+          src="/assets/3d/mascot-3d.png?v=20261225b"
+          alt="Guía Jamir"
+          class="w-8 h-8 sm:w-9 sm:h-9 object-contain shrink-0 drop-shadow"
+        />
+        <span class="flex flex-col items-start text-left">
+          <span class="text-[10px] font-extrabold uppercase tracking-wide text-[#C4FF00] leading-none">
+            7 días gratis
+          </span>
+          <span class="text-xs font-bold text-white leading-tight mt-0.5">
+            Prueba JMKT
+          </span>
+        </span>
+      </button>
     )}
 
     <!-- Botón Scroll to Top con flecha visible en desktop y móvil al bajar -->
@@ -666,20 +688,22 @@ const schemaMarkup = JSON.stringify({
         });
       })();
 
-      // Popup promocional 7 días gratis con Guía Jamir
+      // Popup promocional 7 días gratis con Guía Jamir (minimizable)
       (function () {
         const popup = document.getElementById('jmkt-trial-popup');
         if (!popup) return;
         const card = document.getElementById('jmkt-trial-popup-card');
+        const minimizedBtn = document.getElementById('jmkt-trial-minimized');
         const closeBtn = document.getElementById('jmkt-trial-popup-close');
         const laterBtn = document.getElementById('jmkt-trial-popup-later');
         const ctaLink = document.getElementById('jmkt-trial-popup-cta');
         const STORAGE_KEY = 'jmkt_trial_popup_dismissed';
 
+        let alreadyDismissed = false;
         try {
-          if (sessionStorage.getItem(STORAGE_KEY) === '1') return;
+          alreadyDismissed = sessionStorage.getItem(STORAGE_KEY) === '1';
         } catch {
-          // Si sessionStorage está bloqueado, permitir mostrar igual
+          alreadyDismissed = false;
         }
 
         const markDismissed = () => {
@@ -688,7 +712,26 @@ const schemaMarkup = JSON.stringify({
           } catch {}
         };
 
+        const showMinimized = () => {
+          if (!minimizedBtn) return;
+          minimizedBtn.classList.remove('hidden');
+          minimizedBtn.classList.add('inline-flex');
+          requestAnimationFrame(() => {
+            minimizedBtn.classList.remove('opacity-0', 'translate-y-2');
+          });
+        };
+
+        const hideMinimized = () => {
+          if (!minimizedBtn) return;
+          minimizedBtn.classList.add('opacity-0', 'translate-y-2');
+          window.setTimeout(() => {
+            minimizedBtn.classList.add('hidden');
+            minimizedBtn.classList.remove('inline-flex');
+          }, 220);
+        };
+
         const openPopup = () => {
+          hideMinimized();
           popup.classList.remove('hidden');
           popup.classList.add('flex');
           requestAnimationFrame(() => {
@@ -708,11 +751,18 @@ const schemaMarkup = JSON.stringify({
           window.setTimeout(() => {
             popup.classList.add('hidden');
             popup.classList.remove('flex');
+            showMinimized();
           }, 260);
         };
 
-        const timer = window.setTimeout(openPopup, 4000);
+        let timer: number | undefined;
+        if (alreadyDismissed) {
+          showMinimized();
+        } else {
+          timer = window.setTimeout(openPopup, 4000);
+        }
 
+        minimizedBtn?.addEventListener('click', openPopup);
         closeBtn?.addEventListener('click', closePopup);
         laterBtn?.addEventListener('click', closePopup);
         ctaLink?.addEventListener('click', () => {
@@ -726,7 +776,9 @@ const schemaMarkup = JSON.stringify({
             closePopup();
           }
         });
-        window.addEventListener('pagehide', () => window.clearTimeout(timer));
+        window.addEventListener('pagehide', () => {
+          if (timer !== undefined) window.clearTimeout(timer);
+        });
       })();
     </script>
   </body>
