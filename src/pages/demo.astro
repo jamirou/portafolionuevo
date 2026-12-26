@@ -4,13 +4,13 @@ import Layout from '../layouts/Layout.astro';
 
 <Layout
   title="JMKT | Simulador de Asistente WhatsApp"
-  description="Configura en cinco pasos una simulación de cómo un Asistente IA de JMKT atendería el WhatsApp de tu empresa las 24 horas."
+  description="Prueba en 30 segundos cómo un Asistente IA de JMKT atendería el WhatsApp de tu negocio las 24 horas y solicita 7 días gratis sin compromiso."
   canonical="https://jmkt.cl/demo"
   theme="light"
 >
   <section class="relative min-h-[calc(100vh-4rem)] w-full max-w-full overflow-x-hidden bg-[#F4F7F5] text-[#0E1F18] flex flex-col">
     <!-- Barra superior de progreso -->
-    <div id="demo-progress-track" class="sticky top-[56px] sm:top-[76px] z-20 w-full h-[3px] bg-emerald-100">
+    <div id="demo-progress-track" class="sticky top-[56px] sm:top-[76px] z-20 w-full h-[4px] bg-emerald-100">
       <div
         id="demo-progress-bar"
         class="h-full bg-[#0F5E3F] transition-all duration-500 ease-out"
@@ -19,21 +19,34 @@ import Layout from '../layouts/Layout.astro';
     </div>
 
     <!-- ================================================================
-         FLUJO PREGUNTA POR PREGUNTA (01 -> 05) EN ESTILO CLARO VERDE JMKT
+         FLUJO PREGUNTA POR PREGUNTA (01 -> 05) OPTIMIZADO PARA MÓVIL QR
          ================================================================ -->
-    <div id="demo-wizard" class="flex-1 w-full max-w-full flex items-center justify-center px-4 sm:px-8 pt-24 pb-16">
-      <div class="w-full min-w-0 max-w-2xl rounded-[30px] bg-white border border-emerald-100/90 shadow-[0_24px_64px_-24px_rgba(14,31,24,0.12)] p-6 sm:p-10">
+    <div id="demo-wizard" class="flex-1 w-full max-w-full flex items-start sm:items-center justify-center px-3.5 sm:px-8 pt-20 sm:pt-24 pb-10">
+      <div class="w-full min-w-0 max-w-2xl rounded-[26px] sm:rounded-[30px] bg-white border border-emerald-100/90 shadow-[0_20px_56px_-22px_rgba(14,31,24,0.14)] p-5 sm:p-10">
         <!-- PASO 01: NOMBRE DE EMPRESA -->
-        <div id="step-1" class="demo-step space-y-7">
-          <div class="space-y-2.5">
-            <div class="inline-flex items-center gap-2 rounded-full bg-[#EAF7F0] text-[#0F5E3F] px-3 py-1 text-xs font-bold">
-              Paso 1 de 5 &middot; Tu empresa
+        <div id="step-1" class="demo-step space-y-5 sm:space-y-6">
+          <div class="flex items-center gap-3.5">
+            <img
+              src="/assets/3d/mascot-3d.png?v=20261225b"
+              alt="Guía Jamir"
+              class="w-14 h-14 sm:w-16 sm:h-16 object-contain shrink-0 drop-shadow-[0_10px_18px_rgba(15,94,63,0.22)]"
+            />
+            <div class="min-w-0">
+              <div class="inline-flex items-center gap-1.5 rounded-full bg-[#EAF7F0] text-[#0F5E3F] px-2.5 py-0.5 text-[11px] font-bold">
+                Paso 1 de 5 &middot; 30 segundos
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-snug">
+                Prueba cómo atendería el WhatsApp de tu negocio las 24 horas.
+              </p>
             </div>
+          </div>
+
+          <div class="space-y-1.5">
             <h1 class="font-heading text-2xl sm:text-4xl font-bold tracking-tight text-[#0E1F18] leading-[1.12] break-words">
-              ¿Cómo se llama tu empresa?
+              ¿Cómo se llama tu negocio?
             </h1>
-            <p class="text-sm text-slate-600 leading-relaxed">
-              Revisaremos si ya tenemos tu negocio registrado para armar una simulación a tu medida.
+            <p class="text-xs sm:text-sm text-slate-500">
+              Lo configuramos al instante con tu nombre y rubro.
             </p>
           </div>
 
@@ -42,11 +55,12 @@ import Layout from '../layouts/Layout.astro';
               id="demo-company"
               type="text"
               autocomplete="organization"
-              placeholder="Ej. Ferretería San Pedro..."
-              class="w-full min-w-0 bg-[#F4F7F5] rounded-2xl border border-emerald-200 focus:border-[#0F5E3F] focus:bg-white px-4 py-3.5 text-lg sm:text-xl font-semibold text-[#0E1F18] placeholder-slate-400 focus:outline-none transition-colors"
+              enterkeyhint="next"
+              placeholder="Ej. Lubricentro Hans, Óptica Puravisión..."
+              class="w-full min-w-0 bg-[#F4F7F5] rounded-2xl border border-emerald-200 focus:border-[#0F5E3F] focus:bg-white px-4 py-3.5 text-base sm:text-xl font-semibold text-[#0E1F18] placeholder-slate-400 focus:outline-none transition-colors"
             />
-            <p id="step-1-error" class="hidden text-xs font-medium text-rose-600 pt-1">
-              Ingresa el nombre de tu empresa para continuar.
+            <p id="step-1-error" class="hidden text-xs font-medium text-rose-600 pt-0.5">
+              Ingresa el nombre de tu negocio para continuar.
             </p>
           </div>
 
@@ -54,10 +68,10 @@ import Layout from '../layouts/Layout.astro';
             <button
               id="step-1-next"
               type="button"
-              class="btn-shimmer inline-flex items-center gap-2.5 rounded-xl bg-[#0F5E3F] hover:bg-[#0B4A31] active:scale-[0.99] text-white font-bold text-sm px-6 py-3.5 transition cursor-pointer shadow-sm"
+              class="btn-shimmer w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-2xl bg-[#0F5E3F] hover:bg-[#0B4A31] active:scale-[0.98] text-white font-bold text-base sm:text-sm px-7 py-3.5 transition cursor-pointer shadow-md"
             >
               <span>Continuar</span>
-              <svg class="w-4 h-4 text-[#C4FF00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              <svg class="w-4 h-4 text-[#C4FF00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </button>
             <span class="hidden sm:inline text-xs text-slate-500">
               o presiona <strong class="text-slate-700">Enter &crarr;</strong>
@@ -65,75 +79,68 @@ import Layout from '../layouts/Layout.astro';
           </div>
         </div>
 
-        <!-- PASO 02: INDUSTRIA / RUBRO -->
-        <div id="step-2" class="demo-step hidden space-y-6">
-          <div class="space-y-2">
-            <div class="inline-flex items-center gap-2 rounded-full bg-[#EAF7F0] text-[#0F5E3F] px-3 py-1 text-xs font-bold">
+        <!-- PASO 02: GRILLA TÁCTIL DE 8 RUBROS -->
+        <div id="step-2" class="demo-step hidden space-y-5">
+          <div class="space-y-1.5">
+            <div class="inline-flex items-center gap-2 rounded-full bg-[#EAF7F0] text-[#0F5E3F] px-2.5 py-0.5 text-[11px] font-bold">
               Paso 2 de 5 &middot; Rubro
             </div>
-            <h2 class="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-[#0E1F18] leading-[1.15]">
-              ¿A qué se dedica <span data-company-slot class="text-[#0F5E3F]">tu empresa</span>?
+            <h2 class="font-heading text-xl sm:text-3xl font-bold tracking-tight text-[#0E1F18] leading-[1.15]">
+              ¿A qué se dedica <span data-company-slot class="text-[#0F5E3F]">tu negocio</span>?
             </h2>
-            <p class="text-sm text-slate-600">
-              Adaptamos el lenguaje y la forma de responder según tu industria.
+            <p class="text-xs sm:text-sm text-slate-600">
+              Elige el que más se acerque y calibramos el lenguaje exacto.
             </p>
           </div>
 
           <input id="demo-rubro-key" type="hidden" value="" />
-          <div id="demo-rubro-list" class="space-y-2.5">
-            <button type="button" data-rubro="ferreteria_electrica" class="demo-rubro-row group w-full text-left flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-[#F8FBF9] hover:border-[#0F5E3F] hover:bg-[#EAF7F0]/50 px-4 py-3.5 transition cursor-pointer">
-              <div class="flex items-start gap-3.5">
-                <span class="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white border border-emerald-200 text-xs font-bold text-[#0F5E3F] group-hover:bg-[#0F5E3F] group-hover:text-white transition">A</span>
-                <div>
-                  <div class="text-sm font-bold text-[#0E1F18]">Ferreterías, eléctricas y repuestos</div>
-                  <div class="text-xs text-slate-500 mt-0.5">Cotizaciones por texto, audio y fotos de listas</div>
-                </div>
-              </div>
-              <svg class="w-4 h-4 text-slate-400 group-hover:text-[#0F5E3F] shrink-0 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
+          <div id="demo-rubro-list" class="grid grid-cols-2 gap-2.5">
+            <button type="button" data-rubro="ferreteria_electrica" class="demo-rubro-row text-left rounded-2xl border border-slate-200 bg-[#F8FBF9] hover:border-[#0F5E3F] hover:bg-[#EAF7F0]/60 active:scale-[0.98] p-3.5 transition cursor-pointer flex flex-col gap-1">
+              <span class="text-xl leading-none">⚡</span>
+              <span class="text-xs sm:text-sm font-bold text-[#0E1F18] leading-snug">Ferretería / Eléctrica / Repuestos</span>
+              <span class="text-[11px] text-slate-500 leading-tight">Listas, códigos y stock</span>
             </button>
 
-            <button type="button" data-rubro="salud_clinicas" class="demo-rubro-row group w-full text-left flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-[#F8FBF9] hover:border-[#0F5E3F] hover:bg-[#EAF7F0]/50 px-4 py-3.5 transition cursor-pointer">
-              <div class="flex items-start gap-3.5">
-                <span class="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white border border-emerald-200 text-xs font-bold text-[#0F5E3F] group-hover:bg-[#0F5E3F] group-hover:text-white transition">B</span>
-                <div>
-                  <div class="text-sm font-bold text-[#0E1F18]">Clínicas, salud y bienestar</div>
-                  <div class="text-xs text-slate-500 mt-0.5">Tratamientos, convenios, dudas y coordinación de horas</div>
-                </div>
-              </div>
-              <svg class="w-4 h-4 text-slate-400 group-hover:text-[#0F5E3F] shrink-0 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
+            <button type="button" data-rubro="taller_lubricentro" class="demo-rubro-row text-left rounded-2xl border border-slate-200 bg-[#F8FBF9] hover:border-[#0F5E3F] hover:bg-[#EAF7F0]/60 active:scale-[0.98] p-3.5 transition cursor-pointer flex flex-col gap-1">
+              <span class="text-xl leading-none">🔧</span>
+              <span class="text-xs sm:text-sm font-bold text-[#0E1F18] leading-snug">Taller / Lubricentro</span>
+              <span class="text-[11px] text-slate-500 leading-tight">Aceite, frenos y horas</span>
             </button>
 
-            <button type="button" data-rubro="automotora_taller" class="demo-rubro-row group w-full text-left flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-[#F8FBF9] hover:border-[#0F5E3F] hover:bg-[#EAF7F0]/50 px-4 py-3.5 transition cursor-pointer">
-              <div class="flex items-start gap-3.5">
-                <span class="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white border border-emerald-200 text-xs font-bold text-[#0F5E3F] group-hover:bg-[#0F5E3F] group-hover:text-white transition">C</span>
-                <div>
-                  <div class="text-sm font-bold text-[#0E1F18]">Automotoras y talleres</div>
-                  <div class="text-xs text-slate-500 mt-0.5">Vehículos disponibles, pie, financiamiento y parte de pago</div>
-                </div>
-              </div>
-              <svg class="w-4 h-4 text-slate-400 group-hover:text-[#0F5E3F] shrink-0 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
+            <button type="button" data-rubro="automotora" class="demo-rubro-row text-left rounded-2xl border border-slate-200 bg-[#F8FBF9] hover:border-[#0F5E3F] hover:bg-[#EAF7F0]/60 active:scale-[0.98] p-3.5 transition cursor-pointer flex flex-col gap-1">
+              <span class="text-xl leading-none">🚗</span>
+              <span class="text-xs sm:text-sm font-bold text-[#0E1F18] leading-snug">Automotora</span>
+              <span class="text-[11px] text-slate-500 leading-tight">Vehículos, pie y visitas</span>
             </button>
 
-            <button type="button" data-rubro="proyectos_medida" class="demo-rubro-row group w-full text-left flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-[#F8FBF9] hover:border-[#0F5E3F] hover:bg-[#EAF7F0]/50 px-4 py-3.5 transition cursor-pointer">
-              <div class="flex items-start gap-3.5">
-                <span class="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white border border-emerald-200 text-xs font-bold text-[#0F5E3F] group-hover:bg-[#0F5E3F] group-hover:text-white transition">D</span>
-                <div>
-                  <div class="text-sm font-bold text-[#0E1F18]">Proyectos e instalaciones a medida</div>
-                  <div class="text-xs text-slate-500 mt-0.5">Climatización, cortinas, muebles, vidriería y presupuestos</div>
-                </div>
-              </div>
-              <svg class="w-4 h-4 text-slate-400 group-hover:text-[#0F5E3F] shrink-0 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
+            <button type="button" data-rubro="salud_clinicas" class="demo-rubro-row text-left rounded-2xl border border-slate-200 bg-[#F8FBF9] hover:border-[#0F5E3F] hover:bg-[#EAF7F0]/60 active:scale-[0.98] p-3.5 transition cursor-pointer flex flex-col gap-1">
+              <span class="text-xl leading-none">🦷</span>
+              <span class="text-xs sm:text-sm font-bold text-[#0E1F18] leading-snug">Clínica / Dental / Salud</span>
+              <span class="text-[11px] text-slate-500 leading-tight">Convenios, horas y dudas</span>
             </button>
 
-            <button type="button" data-rubro="otro_rubro" class="demo-rubro-row group w-full text-left flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-[#F8FBF9] hover:border-[#0F5E3F] hover:bg-[#EAF7F0]/50 px-4 py-3.5 transition cursor-pointer">
-              <div class="flex items-start gap-3.5">
-                <span class="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white border border-emerald-200 text-xs font-bold text-[#0F5E3F] group-hover:bg-[#0F5E3F] group-hover:text-white transition">E</span>
-                <div>
-                  <div class="text-sm font-bold text-[#0E1F18]">Otro rubro comercial o de servicios</div>
-                  <div class="text-xs text-slate-500 mt-0.5">Cuéntanos qué vendes y ajustamos el asistente al instante</div>
-                </div>
-              </div>
-              <svg class="w-4 h-4 text-slate-400 group-hover:text-[#0F5E3F] shrink-0 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
+            <button type="button" data-rubro="veterinaria" class="demo-rubro-row text-left rounded-2xl border border-slate-200 bg-[#F8FBF9] hover:border-[#0F5E3F] hover:bg-[#EAF7F0]/60 active:scale-[0.98] p-3.5 transition cursor-pointer flex flex-col gap-1">
+              <span class="text-xl leading-none">🐾</span>
+              <span class="text-xs sm:text-sm font-bold text-[#0E1F18] leading-snug">Veterinaria / Mascotas</span>
+              <span class="text-[11px] text-slate-500 leading-tight">Vacunas, controles y baños</span>
+            </button>
+
+            <button type="button" data-rubro="optica" class="demo-rubro-row text-left rounded-2xl border border-slate-200 bg-[#F8FBF9] hover:border-[#0F5E3F] hover:bg-[#EAF7F0]/60 active:scale-[0.98] p-3.5 transition cursor-pointer flex flex-col gap-1">
+              <span class="text-xl leading-none">👓</span>
+              <span class="text-xs sm:text-sm font-bold text-[#0E1F18] leading-snug">Óptica</span>
+              <span class="text-[11px] text-slate-500 leading-tight">Recetas, marcos y cristales</span>
+            </button>
+
+            <button type="button" data-rubro="proyectos_medida" class="demo-rubro-row text-left rounded-2xl border border-slate-200 bg-[#F8FBF9] hover:border-[#0F5E3F] hover:bg-[#EAF7F0]/60 active:scale-[0.98] p-3.5 transition cursor-pointer flex flex-col gap-1">
+              <span class="text-xl leading-none">📐</span>
+              <span class="text-xs sm:text-sm font-bold text-[#0E1F18] leading-snug">Proyectos a medida</span>
+              <span class="text-[11px] text-slate-500 leading-tight">Cortinas, muebles, clima</span>
+            </button>
+
+            <button type="button" data-rubro="otro_rubro" class="demo-rubro-row text-left rounded-2xl border border-slate-200 bg-[#F8FBF9] hover:border-[#0F5E3F] hover:bg-[#EAF7F0]/60 active:scale-[0.98] p-3.5 transition cursor-pointer flex flex-col gap-1">
+              <span class="text-xl leading-none">🏪</span>
+              <span class="text-xs sm:text-sm font-bold text-[#0E1F18] leading-snug">Otro negocio</span>
+              <span class="text-[11px] text-slate-500 leading-tight">Escríbelo y lo adaptamos</span>
             </button>
           </div>
 
@@ -141,20 +148,21 @@ import Layout from '../layouts/Layout.astro';
             <input
               id="demo-rubro-text"
               type="text"
-              placeholder="Ej. clínica veterinaria, distribuidora de insumos..."
-              class="w-full bg-[#F4F7F5] rounded-xl border border-emerald-200 focus:border-[#0F5E3F] focus:bg-white px-4 py-3 text-sm text-[#0E1F18] placeholder-slate-400 focus:outline-none transition-colors"
+              enterkeyhint="next"
+              placeholder="Ej. panadería, agua purificada, peluquería..."
+              class="w-full bg-[#F4F7F5] rounded-xl border border-emerald-200 focus:border-[#0F5E3F] focus:bg-white px-4 py-3 text-base sm:text-sm text-[#0E1F18] placeholder-slate-400 focus:outline-none transition-colors"
             />
             <button
               id="step-2-next"
               type="button"
-              class="inline-flex items-center gap-2 rounded-xl bg-[#0F5E3F] hover:bg-[#0B4A31] text-white font-bold text-sm px-5 py-2.5 transition cursor-pointer"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#0F5E3F] hover:bg-[#0B4A31] text-white font-bold text-sm px-6 py-3 transition cursor-pointer"
             >
               <span>Continuar</span>
               <svg class="w-4 h-4 text-[#C4FF00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </button>
           </div>
 
-          <div class="pt-1">
+          <div class="pt-0.5">
             <button type="button" data-back="1" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-[#0F5E3F] transition cursor-pointer">
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
               <span>Volver</span>
@@ -163,67 +171,67 @@ import Layout from '../layouts/Layout.astro';
         </div>
 
         <!-- PASO 03: TAMAÑO DE LA EMPRESA -->
-        <div id="step-3" class="demo-step hidden space-y-6">
-          <div class="space-y-2">
-            <div class="inline-flex items-center gap-2 rounded-full bg-[#EAF7F0] text-[#0F5E3F] px-3 py-1 text-xs font-bold">
-              Paso 3 de 5 &middot; Tamaño del equipo
+        <div id="step-3" class="demo-step hidden space-y-5">
+          <div class="space-y-1.5">
+            <div class="inline-flex items-center gap-2 rounded-full bg-[#EAF7F0] text-[#0F5E3F] px-2.5 py-0.5 text-[11px] font-bold">
+              Paso 3 de 5 &middot; Equipo
             </div>
-            <h2 class="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-[#0E1F18] leading-[1.15]">
-              ¿Cuántas personas trabajan en <span data-company-slot class="text-[#0F5E3F]">tu empresa</span>?
+            <h2 class="font-heading text-xl sm:text-3xl font-bold tracking-tight text-[#0E1F18] leading-[1.15]">
+              ¿Cuántas personas trabajan en <span data-company-slot class="text-[#0F5E3F]">tu negocio</span>?
             </h2>
-            <p class="text-sm text-slate-600">
-              Usamos este dato para estimar tu ahorro semanal y recomendarte la configuración exacta.
+            <p class="text-xs sm:text-sm text-slate-600">
+              Estimamos tu ahorro semanal y ajustamos cómo atiende el asistente.
             </p>
           </div>
 
           <input id="demo-team-size" type="hidden" value="1_3" />
           <div id="demo-team-list" class="space-y-2.5">
-            <button type="button" data-team="1_3" class="demo-team-row group w-full text-left flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-[#F8FBF9] hover:border-[#0F5E3F] hover:bg-[#EAF7F0]/50 px-4 py-3.5 transition cursor-pointer">
-              <div class="flex items-start gap-3.5">
-                <span class="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white border border-emerald-200 text-xs font-bold text-[#0F5E3F] group-hover:bg-[#0F5E3F] group-hover:text-white transition">A</span>
+            <button type="button" data-team="1_3" class="demo-team-row group w-full text-left flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-[#F8FBF9] hover:border-[#0F5E3F] hover:bg-[#EAF7F0]/50 active:scale-[0.99] px-4 py-3.5 transition cursor-pointer">
+              <div class="flex items-center gap-3">
+                <span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white border border-emerald-200 text-xs font-bold text-[#0F5E3F]">1</span>
                 <div>
                   <div class="text-sm font-bold text-[#0E1F18]">1 a 3 personas</div>
-                  <div class="text-xs text-slate-500 mt-0.5">El dueño o un equipo pequeño atiende directo</div>
+                  <div class="text-xs text-slate-500">El dueño o un equipo pequeño atiende directo</div>
                 </div>
               </div>
-              <svg class="w-4 h-4 text-slate-400 group-hover:text-[#0F5E3F] shrink-0 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
+              <svg class="w-4 h-4 text-slate-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
             </button>
 
-            <button type="button" data-team="4_10" class="demo-team-row group w-full text-left flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-[#F8FBF9] hover:border-[#0F5E3F] hover:bg-[#EAF7F0]/50 px-4 py-3.5 transition cursor-pointer">
-              <div class="flex items-start gap-3.5">
-                <span class="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white border border-emerald-200 text-xs font-bold text-[#0F5E3F] group-hover:bg-[#0F5E3F] group-hover:text-white transition">B</span>
+            <button type="button" data-team="4_10" class="demo-team-row group w-full text-left flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-[#F8FBF9] hover:border-[#0F5E3F] hover:bg-[#EAF7F0]/50 active:scale-[0.99] px-4 py-3.5 transition cursor-pointer">
+              <div class="flex items-center gap-3">
+                <span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white border border-emerald-200 text-xs font-bold text-[#0F5E3F]">2</span>
                 <div>
                   <div class="text-sm font-bold text-[#0E1F18]">4 a 10 personas</div>
-                  <div class="text-xs text-slate-500 mt-0.5">Vendedores o recepción con flujo diario constante</div>
+                  <div class="text-xs text-slate-500">Vendedores o recepción con flujo diario</div>
                 </div>
               </div>
-              <svg class="w-4 h-4 text-slate-400 group-hover:text-[#0F5E3F] shrink-0 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
+              <svg class="w-4 h-4 text-slate-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
             </button>
 
-            <button type="button" data-team="11_30" class="demo-team-row group w-full text-left flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-[#F8FBF9] hover:border-[#0F5E3F] hover:bg-[#EAF7F0]/50 px-4 py-3.5 transition cursor-pointer">
-              <div class="flex items-start gap-3.5">
-                <span class="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white border border-emerald-200 text-xs font-bold text-[#0F5E3F] group-hover:bg-[#0F5E3F] group-hover:text-white transition">C</span>
+            <button type="button" data-team="11_30" class="demo-team-row group w-full text-left flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-[#F8FBF9] hover:border-[#0F5E3F] hover:bg-[#EAF7F0]/50 active:scale-[0.99] px-4 py-3.5 transition cursor-pointer">
+              <div class="flex items-center gap-3">
+                <span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white border border-emerald-200 text-xs font-bold text-[#0F5E3F]">3</span>
                 <div>
                   <div class="text-sm font-bold text-[#0E1F18]">11 a 30 personas</div>
-                  <div class="text-xs text-slate-500 mt-0.5">PyME consolidada con stock y varios vendedores</div>
+                  <div class="text-xs text-slate-500">PyME consolidada con stock y equipo comercial</div>
                 </div>
               </div>
-              <svg class="w-4 h-4 text-slate-400 group-hover:text-[#0F5E3F] shrink-0 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
+              <svg class="w-4 h-4 text-slate-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
             </button>
 
-            <button type="button" data-team="30_plus" class="demo-team-row group w-full text-left flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-[#F8FBF9] hover:border-[#0F5E3F] hover:bg-[#EAF7F0]/50 px-4 py-3.5 transition cursor-pointer">
-              <div class="flex items-start gap-3.5">
-                <span class="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white border border-emerald-200 text-xs font-bold text-[#0F5E3F] group-hover:bg-[#0F5E3F] group-hover:text-white transition">D</span>
+            <button type="button" data-team="30_plus" class="demo-team-row group w-full text-left flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-[#F8FBF9] hover:border-[#0F5E3F] hover:bg-[#EAF7F0]/50 active:scale-[0.99] px-4 py-3.5 transition cursor-pointer">
+              <div class="flex items-center gap-3">
+                <span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white border border-emerald-200 text-xs font-bold text-[#0F5E3F]">4</span>
                 <div>
-                  <div class="text-sm font-bold text-[#0E1F18]">Más de 30 personas / Varias sucursales</div>
-                  <div class="text-xs text-slate-500 mt-0.5">Alto volumen y derivación por sucursal o especialidad</div>
+                  <div class="text-sm font-bold text-[#0E1F18]">Más de 30 personas / Sucursales</div>
+                  <div class="text-xs text-slate-500">Alto volumen y derivación por sucursal</div>
                 </div>
               </div>
-              <svg class="w-4 h-4 text-slate-400 group-hover:text-[#0F5E3F] shrink-0 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
+              <svg class="w-4 h-4 text-slate-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
             </button>
           </div>
 
-          <div class="pt-1">
+          <div class="pt-0.5">
             <button type="button" data-back="2" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-[#0F5E3F] transition cursor-pointer">
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
               <span>Volver</span>
@@ -231,52 +239,45 @@ import Layout from '../layouts/Layout.astro';
           </div>
         </div>
 
-        <!-- PASO 04: PRIORIDADES -->
-        <div id="step-4" class="demo-step hidden space-y-6">
-          <div class="space-y-2">
-            <div class="inline-flex items-center gap-2 rounded-full bg-[#EAF7F0] text-[#0F5E3F] px-3 py-1 text-xs font-bold">
-              Paso 4 de 5 &middot; Prioridad
+        <!-- PASO 04: QUÉ TE COTIZAN MÁS + PRIORIDADES (DINÁMICO POR RUBRO) -->
+        <div id="step-4" class="demo-step hidden space-y-5">
+          <div class="space-y-1.5">
+            <div class="inline-flex items-center gap-2 rounded-full bg-[#EAF7F0] text-[#0F5E3F] px-2.5 py-0.5 text-[11px] font-bold">
+              Paso 4 de 5 &middot; Calibrar tu asistente
             </div>
-            <h2 class="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-[#0E1F18] leading-[1.15]">
-              ¿Qué te quita más tiempo hoy en el WhatsApp de <span data-company-slot class="text-[#0F5E3F]">tu empresa</span>?
+            <h2 class="font-heading text-xl sm:text-3xl font-bold tracking-tight text-[#0E1F18] leading-[1.15]">
+              ¿Qué te preguntan o cotizan más en <span data-company-slot class="text-[#0F5E3F]">tu negocio</span>?
             </h2>
-            <p class="text-sm text-slate-600">
-              Marca una o varias opciones (o continúa directo).
-            </p>
           </div>
 
-          <div id="demo-pains-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <button type="button" data-pain="Responder cotizaciones con rapidez" class="demo-pain-row text-left flex items-center gap-3 rounded-2xl border border-slate-200 bg-[#F8FBF9] hover:border-[#0F5E3F] px-4 py-3.5 text-sm font-medium text-[#0E1F18] transition cursor-pointer">
-              <span class="demo-pain-box h-4 w-4 shrink-0 rounded border border-slate-300 bg-white flex items-center justify-center"></span>
-              <span>Responder cotizaciones rápido</span>
-            </button>
-            <button type="button" data-pain="Procesar notas de voz y fotografias" class="demo-pain-row text-left flex items-center gap-3 rounded-2xl border border-slate-200 bg-[#F8FBF9] hover:border-[#0F5E3F] px-4 py-3.5 text-sm font-medium text-[#0E1F18] transition cursor-pointer">
-              <span class="demo-pain-box h-4 w-4 shrink-0 rounded border border-slate-300 bg-white flex items-center justify-center"></span>
-              <span>Atender audios y fotos</span>
-            </button>
-            <button type="button" data-pain="Consultas fuera de horario y fines de semana" class="demo-pain-row text-left flex items-center gap-3 rounded-2xl border border-slate-200 bg-[#F8FBF9] hover:border-[#0F5E3F] px-4 py-3.5 text-sm font-medium text-[#0E1F18] transition cursor-pointer">
-              <span class="demo-pain-box h-4 w-4 shrink-0 rounded border border-slate-300 bg-white flex items-center justify-center"></span>
-              <span>Consultas de noche y finde</span>
-            </button>
-            <button type="button" data-pain="Coordinar horas o visitas ordenadas" class="demo-pain-row text-left flex items-center gap-3 rounded-2xl border border-slate-200 bg-[#F8FBF9] hover:border-[#0F5E3F] px-4 py-3.5 text-sm font-medium text-[#0E1F18] transition cursor-pointer">
-              <span class="demo-pain-box h-4 w-4 shrink-0 rounded border border-slate-300 bg-white flex items-center justify-center"></span>
-              <span>Coordinar horas o visitas</span>
-            </button>
-            <button type="button" data-pain="Recopilar datos previos antes de cotizar" class="demo-pain-row sm:col-span-2 text-left flex items-center gap-3 rounded-2xl border border-slate-200 bg-[#F8FBF9] hover:border-[#0F5E3F] px-4 py-3.5 text-sm font-medium text-[#0E1F18] transition cursor-pointer">
-              <span class="demo-pain-box h-4 w-4 shrink-0 rounded border border-slate-300 bg-white flex items-center justify-center"></span>
-              <span>Pedir datos previos antes de pasar al equipo</span>
-            </button>
+          <div class="space-y-1.5">
+            <label for="demo-main-offerings" class="block text-xs font-bold text-slate-600">
+              Productos, servicios o tratamientos principales <span class="font-normal text-slate-400">(opcional)</span>
+            </label>
+            <input
+              id="demo-main-offerings"
+              type="text"
+              maxlength="180"
+              enterkeyhint="done"
+              placeholder="Ej. cambio de aceite, frenos, repuestos..."
+              class="w-full bg-[#F4F7F5] rounded-xl border border-emerald-200 focus:border-[#0F5E3F] focus:bg-white px-4 py-3 text-base sm:text-sm text-[#0E1F18] placeholder-slate-400 focus:outline-none transition-colors"
+            />
           </div>
 
-          <div class="flex items-center justify-between pt-2">
-            <button type="button" data-back="3" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-[#0F5E3F] transition cursor-pointer">
+          <div class="space-y-2">
+            <div class="text-xs font-bold text-slate-600">¿Qué te quita más tiempo en WhatsApp hoy?</div>
+            <div id="demo-pains-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 pt-1">
+            <button type="button" data-back="3" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-[#0F5E3F] transition cursor-pointer shrink-0">
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
               <span>Volver</span>
             </button>
             <button
               id="step-4-next"
               type="button"
-              class="btn-shimmer inline-flex items-center gap-2.5 rounded-xl bg-[#0F5E3F] hover:bg-[#0B4A31] text-white font-bold text-sm px-6 py-3 transition cursor-pointer"
+              class="btn-shimmer inline-flex items-center justify-center gap-2 rounded-2xl bg-[#0F5E3F] hover:bg-[#0B4A31] text-white font-bold text-sm px-6 py-3 transition cursor-pointer shadow-sm"
             >
               <span>Continuar</span>
               <svg class="w-4 h-4 text-[#C4FF00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -284,63 +285,65 @@ import Layout from '../layouts/Layout.astro';
           </div>
         </div>
 
-        <!-- PASO 05: CONTACTO OPCIONAL & ACTIVACIÓN -->
-        <div id="step-5" class="demo-step hidden space-y-6">
+        <!-- PASO 05: CIERRE DINÁMICO PRUEBA GRATUITA 7 DÍAS SIN COMPROMISO -->
+        <div id="step-5" class="demo-step hidden space-y-5">
           <div class="space-y-2">
-            <div class="inline-flex items-center gap-2 rounded-full bg-[#EAF7F0] text-[#0F5E3F] px-3 py-1 text-xs font-bold">
-              Paso 5 de 5 &middot; Listo para probar
+            <div class="inline-flex items-center gap-1.5 rounded-full bg-[#EAF7F0] text-[#0F5E3F] px-3 py-1 text-[11px] font-bold">
+              🎁 Paso 5 de 5 &middot; 7 días gratis sin compromiso
             </div>
-            <h2 class="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-[#0E1F18] leading-[1.15]">
-              Activemos el simulador para <span data-company-slot class="text-[#0F5E3F]">tu empresa</span>
+            <h2 id="step-5-trial-question" class="font-heading text-xl sm:text-3xl font-bold tracking-tight text-[#0E1F18] leading-[1.15]">
+              ¿Quieres probarlo 7 días gratis sin compromiso en <span data-company-slot class="text-[#0F5E3F]">tu negocio</span>?
             </h2>
-            <p class="text-sm text-slate-600 leading-relaxed">
-              Si además quieres recibir una prueba guiada de 15 minutos con tus datos, déjanos tu WhatsApp (opcional).
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Déjanos tu WhatsApp para enviarte la muestra lista o entra directo al simulador.
             </p>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div class="space-y-1.5">
-              <label for="demo-contact-name" class="block text-xs font-bold text-slate-600">Tu nombre (opcional)</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="space-y-1">
+              <label for="demo-contact-name" class="block text-xs font-bold text-slate-600">Tu nombre</label>
               <input
                 id="demo-contact-name"
                 type="text"
+                autocomplete="name"
                 placeholder="Ej. Carlos Muñoz"
-                class="w-full bg-[#F4F7F5] rounded-xl border border-emerald-200 focus:border-[#0F5E3F] focus:bg-white px-4 py-3 text-sm text-[#0E1F18] placeholder-slate-400 focus:outline-none transition-colors"
+                class="w-full bg-[#F4F7F5] rounded-xl border border-emerald-200 focus:border-[#0F5E3F] focus:bg-white px-4 py-3 text-base sm:text-sm text-[#0E1F18] placeholder-slate-400 focus:outline-none transition-colors"
               />
             </div>
-            <div class="space-y-1.5">
-              <label for="demo-whatsapp" class="block text-xs font-bold text-slate-600">WhatsApp (opcional)</label>
+            <div class="space-y-1">
+              <label for="demo-whatsapp" class="block text-xs font-bold text-slate-600">Tu WhatsApp</label>
               <input
                 id="demo-whatsapp"
                 type="tel"
+                inputmode="tel"
+                autocomplete="tel"
                 placeholder="+56 9 1234 5678"
-                class="w-full bg-[#F4F7F5] rounded-xl border border-emerald-200 focus:border-[#0F5E3F] focus:bg-white px-4 py-3 text-sm text-[#0E1F18] placeholder-slate-400 focus:outline-none transition-colors"
+                class="w-full bg-[#F4F7F5] rounded-xl border border-emerald-200 focus:border-[#0F5E3F] focus:bg-white px-4 py-3 text-base sm:text-sm text-[#0E1F18] placeholder-slate-400 focus:outline-none transition-colors"
               />
             </div>
           </div>
 
           <p id="demo-setup-error" class="hidden text-xs font-medium text-rose-600"></p>
 
-          <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
-            <button type="button" data-back="4" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-[#0F5E3F] transition cursor-pointer">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
-              <span>Volver</span>
+          <div class="space-y-2.5 pt-1">
+            <button
+              id="demo-launch-btn"
+              type="button"
+              class="btn-shimmer w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-[#0F5E3F] hover:bg-[#0B4A31] text-white font-bold text-sm sm:text-base px-5 py-3.5 transition cursor-pointer disabled:opacity-60 shadow-md"
+            >
+              <span>🎁 Sí, quiero 7 días gratis + abrir simulador</span>
             </button>
-            <div class="flex flex-wrap items-center gap-3">
+            <div class="flex items-center justify-between gap-3 pt-1">
+              <button type="button" data-back="4" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-[#0F5E3F] transition cursor-pointer">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+                <span>Volver</span>
+              </button>
               <button
                 id="demo-skip-launch-btn"
                 type="button"
-                class="text-xs font-semibold text-slate-500 hover:text-[#0F5E3F] underline underline-offset-4 transition cursor-pointer"
+                class="text-xs font-semibold text-slate-600 hover:text-[#0F5E3F] underline underline-offset-4 transition cursor-pointer"
               >
-                Probar sin dejar número
-              </button>
-              <button
-                id="demo-launch-btn"
-                type="button"
-                class="btn-shimmer inline-flex items-center gap-2.5 rounded-xl bg-[#0F5E3F] hover:bg-[#0B4A31] text-white font-bold text-sm px-6 py-3.5 transition cursor-pointer disabled:opacity-60 shadow-md"
-              >
-                <span>Abrir simulador</span>
-                <svg class="w-4 h-4 text-[#C4FF00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                Solo probar el simulador primero →
               </button>
             </div>
           </div>
@@ -348,105 +351,144 @@ import Layout from '../layouts/Layout.astro';
 
         <!-- CARGANDO -->
         <div id="step-loading" class="hidden py-12 flex flex-col items-center text-center space-y-4">
-          <div class="h-8 w-8 rounded-full border-3 border-emerald-100 border-t-[#0F5E3F] animate-spin"></div>
+          <div class="h-9 w-9 rounded-full border-3 border-emerald-100 border-t-[#0F5E3F] animate-spin"></div>
           <div class="space-y-1">
             <div id="loading-title" class="font-heading text-xl font-bold text-[#0E1F18]">Preparando tu simulador…</div>
-            <p id="loading-sub" class="text-sm text-slate-500">Ajustando el asistente a tu rubro y tamaño de equipo.</p>
+            <p id="loading-sub" class="text-xs sm:text-sm text-slate-500">Ajustando el asistente a tu rubro y tamaño de equipo.</p>
           </div>
         </div>
       </div>
     </div>
 
     <!-- ================================================================
-         SIMULADOR CONVERSACIONAL EN ESTILO CLARO VERDE JMKT
+         SIMULADOR CONVERSACIONAL OPTIMIZADO PARA TELÉFONOS
          ================================================================ -->
-    <div id="demo-live-wrap" class="hidden flex-1 px-4 sm:px-6 pt-24 pb-16">
-      <div class="max-w-3xl mx-auto space-y-5">
-        <div id="demo-recognition-banner" class="rounded-[24px] bg-white border border-emerald-200 p-5 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 shadow-xs">
-          <div class="space-y-1">
-            <div id="demo-recognition-kicker" class="text-xs font-bold text-[#0F5E3F]"></div>
-            <h2 id="demo-welcome-headline" class="font-heading text-lg sm:text-xl font-bold text-[#0E1F18] leading-snug"></h2>
-            <p id="demo-welcome-message" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+    <div id="demo-live-wrap" class="hidden flex-1 px-3 sm:px-6 pt-[72px] sm:pt-24 pb-10">
+      <div class="max-w-3xl mx-auto space-y-3.5 sm:space-y-4">
+        <div id="demo-recognition-banner" class="rounded-[22px] bg-white border border-emerald-200 p-4 flex items-start justify-between gap-3 shadow-xs">
+          <div class="space-y-0.5 min-w-0">
+            <div id="demo-recognition-kicker" class="text-[11px] font-bold text-[#0F5E3F]"></div>
+            <h2 id="demo-welcome-headline" class="font-heading text-base sm:text-lg font-bold text-[#0E1F18] leading-snug"></h2>
+            <p id="demo-welcome-message" class="text-xs text-slate-600 leading-relaxed"></p>
           </div>
           <button
             id="demo-reset-btn"
             type="button"
-            class="shrink-0 self-start text-xs font-semibold text-slate-600 hover:text-[#0F5E3F] border border-slate-200 hover:border-emerald-300 bg-[#F4F7F5] rounded-xl px-3 py-1.5 transition cursor-pointer"
+            class="shrink-0 text-[11px] font-semibold text-slate-600 hover:text-[#0F5E3F] border border-slate-200 bg-[#F4F7F5] rounded-xl px-2.5 py-1.5 transition cursor-pointer"
           >
-            Cambiar empresa
+            Cambiar
           </button>
         </div>
 
-        <!-- Diagnóstico Calibrado por Tamaño de Empresa -->
-        <div
-          id="demo-team-diagnosis-card"
-          class="hidden rounded-[24px] border border-emerald-200/80 p-5 space-y-2.5 shadow-xs"
-          style="background: linear-gradient(135deg, #E8F7EE 0%, #F1FDE0 100%);"
-        >
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="rounded-full bg-[#0F5E3F] text-white px-3 py-0.5 text-[11px] font-bold" id="diag-team-badge">Equipo</span>
-              <span class="text-xs sm:text-sm font-bold text-[#0E1F18]" id="diag-plan-label">Plan sugerido</span>
-            </div>
-            <span class="rounded-full bg-white border border-emerald-200 px-3 py-0.5 text-xs font-bold text-[#0F5E3F]" id="diag-hours-badge">Ahorro estimado</span>
-          </div>
-          <p id="diag-summary-text" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
-        </div>
-
-        <!-- Ventana de Chat Estilo WhatsApp Limpio -->
-        <div class="rounded-[26px] border border-emerald-200/80 bg-white overflow-hidden shadow-[0_24px_60px_-24px_rgba(14,31,24,0.16)]">
-          <div class="px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 text-white" style="background: linear-gradient(135deg, #177B53 0%, #0D5037 100%);">
-            <div class="flex items-center gap-3 min-w-0">
-              <div id="demo-chat-initials" class="h-10 w-10 shrink-0 rounded-full bg-[#C4FF00] text-[#08241A] font-extrabold text-xs flex items-center justify-center tracking-wider">
+        <!-- Ventana de Chat Estilo WhatsApp Limpio (Prioridad arriba en móvil) -->
+        <div class="rounded-[24px] border border-emerald-200/80 bg-white overflow-hidden shadow-[0_20px_50px_-22px_rgba(14,31,24,0.18)]">
+          <div class="px-4 py-3 flex items-center justify-between gap-3 text-white" style="background: linear-gradient(135deg, #177B53 0%, #0D5037 100%);">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div id="demo-chat-initials" class="h-9 w-9 shrink-0 rounded-full bg-[#C4FF00] text-[#08241A] font-extrabold text-xs flex items-center justify-center tracking-wider">
                 JM
               </div>
               <div class="min-w-0">
-                <div id="demo-chat-agent-name" class="font-heading text-sm sm:text-base font-bold text-white truncate">Asistente Comercial</div>
+                <div id="demo-chat-agent-name" class="font-heading text-sm font-bold text-white truncate">Asistente Comercial</div>
                 <div class="flex items-center gap-1.5 text-[11px] text-emerald-100">
                   <span class="h-1.5 w-1.5 rounded-full bg-[#C4FF00] animate-pulse"></span>
                   <span id="demo-chat-status">En línea &middot; 24/7</span>
                 </div>
               </div>
             </div>
-            <span id="demo-latency-badge" class="hidden rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-semibold text-[#C4FF00]"></span>
+            <span id="demo-latency-badge" class="hidden rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-semibold text-[#C4FF00] shrink-0"></span>
           </div>
 
-          <div id="demo-chat-messages" class="p-4 sm:p-5 space-y-2.5 min-h-[290px] max-h-[430px] overflow-y-auto bg-[#EFEAE2]"></div>
+          <div id="demo-chat-messages" class="p-3.5 sm:p-5 space-y-2.5 h-[44vh] min-h-[250px] max-h-[410px] overflow-y-auto bg-[#EFEAE2]"></div>
 
-          <div class="px-4 py-3 bg-[#F4F7F5] border-t border-emerald-100 space-y-2">
+          <div class="px-3.5 py-2.5 bg-[#F4F7F5] border-t border-emerald-100 space-y-1.5">
             <div class="text-[11px] font-bold text-slate-500">
-              Prueba con un clic como si fueras un cliente:
+              Prueba con un toque como si fueras un cliente:
             </div>
-            <div id="demo-quick-prompts" class="flex flex-wrap gap-2"></div>
+            <div id="demo-quick-prompts" class="flex gap-2 overflow-x-auto pb-1 sm:flex-wrap no-scrollbar"></div>
           </div>
 
-          <form id="demo-chat-form" class="p-3 sm:p-3.5 bg-white flex items-center gap-2.5 border-t border-slate-200/80">
+          <form id="demo-chat-form" class="p-2.5 sm:p-3.5 bg-white flex items-center gap-2 border-t border-slate-200/80">
             <input
               id="demo-chat-input"
               type="text"
               autocomplete="off"
-              placeholder="Escribe una consulta como cliente..."
-              class="flex-1 rounded-xl bg-[#F4F7F5] border border-slate-200 px-4 py-2.5 text-xs sm:text-sm text-[#0E1F18] placeholder-slate-400 focus:outline-none focus:border-[#0F5E3F] focus:bg-white transition"
+              enterkeyhint="send"
+              placeholder="Escribe como si fueras un cliente..."
+              class="flex-1 min-w-0 rounded-xl bg-[#F4F7F5] border border-slate-200 px-3.5 py-2.5 text-base sm:text-sm text-[#0E1F18] placeholder-slate-400 focus:outline-none focus:border-[#0F5E3F] focus:bg-white transition"
             />
             <button
               id="demo-chat-send-btn"
               type="submit"
-              class="shrink-0 inline-flex items-center justify-center rounded-xl bg-[#0F5E3F] hover:bg-[#0B4A31] text-white font-bold text-xs sm:text-sm px-5 py-2.5 transition cursor-pointer disabled:opacity-50"
+              class="shrink-0 inline-flex items-center justify-center rounded-xl bg-[#0F5E3F] hover:bg-[#0B4A31] text-white font-bold text-sm px-4 sm:px-5 py-2.5 transition cursor-pointer disabled:opacity-50"
             >
               Enviar
             </button>
           </form>
         </div>
 
-        <!-- Barra de siguiente paso -->
-        <div class="rounded-[24px] text-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 shadow-lg" style="background: linear-gradient(145deg, #177B53 0%, #0A3E2B 100%);">
+        <!-- Solicitud rápida de prueba gratuita 7 días tras probar el chat (solo si no dejó WhatsApp antes) -->
+        <div
+          id="demo-inline-trial-card"
+          class="hidden rounded-[22px] border-2 border-[#0F5E3F] bg-[#EAF7F0] p-4 space-y-2.5 shadow-sm"
+        >
+          <div class="space-y-0.5">
+            <div class="text-xs font-extrabold text-[#0F5E3F]">🎁 ¿Te gustó cómo respondió para <span id="inline-trial-company">tu negocio</span>?</div>
+            <p class="text-xs text-slate-700 leading-snug">Déjanos tu WhatsApp y te activamos <strong>7 días gratis sin compromiso</strong> con <span id="inline-trial-offer">tus datos</span>.</p>
+          </div>
+          <form id="demo-inline-trial-form" class="flex flex-col sm:flex-row gap-2">
+            <input
+              id="inline-trial-phone"
+              type="tel"
+              inputmode="tel"
+              placeholder="+56 9 1234 5678"
+              class="flex-1 rounded-xl border border-emerald-300 bg-white px-3.5 py-2.5 text-base sm:text-sm text-[#0E1F18] placeholder-slate-400 focus:outline-none focus:border-[#0F5E3F]"
+              required
+            />
+            <button
+              id="inline-trial-submit"
+              type="submit"
+              class="rounded-xl bg-[#0F5E3F] hover:bg-[#0B4A31] text-[#C4FF00] font-extrabold text-xs sm:text-sm px-5 py-2.5 cursor-pointer shrink-0"
+            >
+              Pedir 7 días gratis →
+            </button>
+          </form>
+          <p id="inline-trial-feedback" class="hidden text-xs font-semibold text-[#0F5E3F]"></p>
+        </div>
+
+        <!-- Diagnóstico Calibrado por Tamaño de Empresa -->
+        <div
+          id="demo-team-diagnosis-card"
+          class="hidden rounded-[22px] border border-emerald-200/80 p-4 space-y-2 shadow-xs"
+          style="background: linear-gradient(135deg, #E8F7EE 0%, #F1FDE0 100%);"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="rounded-full bg-[#0F5E3F] text-white px-2.5 py-0.5 text-[11px] font-bold" id="diag-team-badge">Equipo</span>
+              <span class="text-xs font-bold text-[#0E1F18]" id="diag-plan-label">Plan sugerido</span>
+            </div>
+            <span class="rounded-full bg-white border border-emerald-200 px-2.5 py-0.5 text-[11px] font-bold text-[#0F5E3F]" id="diag-hours-badge">Ahorro estimado</span>
+          </div>
+          <p id="diag-summary-text" class="text-xs text-slate-700 leading-relaxed"></p>
+        </div>
+
+        <!-- Barra final de Prueba Gratuita 7 Días sin Compromiso -->
+        <div class="rounded-[24px] text-white p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 shadow-lg" style="background: linear-gradient(145deg, #177B53 0%, #0A3E2B 100%);">
           <div class="space-y-1 max-w-md">
-            <div class="font-heading text-sm sm:text-base font-bold text-white">Actívalo en tu WhatsApp oficial</div>
+            <div class="font-heading text-sm sm:text-base font-bold text-white">🎁 Prueba gratuita de 7 días sin compromiso</div>
             <p class="text-xs text-emerald-100 leading-relaxed">
-              En 15 minutos cargamos <span id="demo-offer-text" class="text-white font-semibold">una muestra de tu negocio</span> para probar audios, fotos y respuestas juntos.
+              Te lo configuramos con <span id="demo-offer-text" class="text-white font-semibold">una muestra de tu negocio</span> para que lo pruebes en tu WhatsApp. Solo sigues si te sirve.
             </p>
           </div>
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
+            <a
+              id="demo-schedule-link"
+              href="https://wa.me/56947185397"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-shimmer inline-flex items-center justify-center rounded-xl bg-[#C4FF00] hover:bg-[#D2FF3B] text-[#08241A] font-extrabold text-xs sm:text-sm px-4 py-3 transition text-center"
+            >
+              Activar 7 días gratis →
+            </a>
             <a
               id="demo-live-wa-link"
               href="https://wa.me/56943801754"
@@ -454,16 +496,7 @@ import Layout from '../layouts/Layout.astro';
               rel="noopener noreferrer"
               class="inline-flex items-center justify-center rounded-xl bg-white/14 hover:bg-white/22 border border-white/25 text-white font-semibold text-xs px-4 py-2.5 transition text-center"
             >
-              <span id="demo-live-wa-label">Probar en WhatsApp</span>
-            </a>
-            <a
-              id="demo-schedule-link"
-              href="https://wa.me/56947185397"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-shimmer inline-flex items-center justify-center rounded-xl bg-[#C4FF00] hover:bg-[#D2FF3B] text-[#08241A] font-bold text-xs px-4 py-2.5 transition text-center"
-            >
-              Agendar 15 min
+              <span id="demo-live-wa-label">Probar bot en vivo</span>
             </a>
           </div>
         </div>
@@ -473,22 +506,120 @@ import Layout from '../layouts/Layout.astro';
 
   <style>
     .demo-step {
-      animation: demoFadeIn 280ms cubic-bezier(0.16, 1, 0.3, 1);
+      animation: demoFadeIn 240ms cubic-bezier(0.16, 1, 0.3, 1);
     }
     @keyframes demoFadeIn {
       from {
         opacity: 0;
-        transform: translateY(10px);
+        transform: translateY(8px);
       }
       to {
         opacity: 1;
         transform: translateY(0);
       }
     }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
   </style>
 
   <script>
     const API_BASE = 'https://jmkt-whatsapp-ai-production.up.railway.app/api/public/demo';
+
+    const RUBRO_META = {
+      ferreteria_electrica: {
+        offerPlaceholder: 'Ej. cables, automáticos, pintura, repuestos...',
+        trialVerb: 'conectado a tu catálogo o lista de productos',
+        pains: [
+          'Cotizar listas y códigos rápido',
+          'Atender audios y fotos de materiales',
+          'Consultas de noche y finde',
+          'Stock, retiro y despacho',
+          'Pedir datos para factura con RUT',
+        ],
+      },
+      taller_lubricentro: {
+        offerPlaceholder: 'Ej. cambio de aceite 10W40, filtros, frenos, escáner...',
+        trialVerb: 'cargado con tus servicios, cambios de aceite y precios base',
+        pains: [
+          'Cotizar mientras estamos en el foso',
+          'Pedir marca, modelo y año antes de cotizar',
+          'Agendar horas ordenadas',
+          'Consultas de noche y sábado',
+          'Responder precios de aceite y filtros rápido',
+        ],
+      },
+      automotora: {
+        offerPlaceholder: 'Ej. SUV usados, camionetas, financiamiento...',
+        trialVerb: 'cargado con tus vehículos y reglas de financiamiento',
+        pains: [
+          'Responder fuera de horario y finde',
+          'Filtrar pie y financiamiento',
+          'Recibir auto en parte de pago',
+          'Agendar visitas ordenadas',
+          'Enviar información rápida de modelos',
+        ],
+      },
+      salud_clinicas: {
+        offerPlaceholder: 'Ej. limpieza dental, evaluación, implantes, kinesiología...',
+        trialVerb: 'cargado con tus tratamientos, protocolos y horarios',
+        pains: [
+          'Responder sin interrumpir la consulta',
+          'Coordinar horas y controles',
+          'Dudas de Fonasa / Isapre / valores',
+          'Consultas fuera de horario',
+          'Diferenciar paciente nuevo de control',
+        ],
+      },
+      veterinaria: {
+        offerPlaceholder: 'Ej. vacunas, desparasitación, consulta, peluquería...',
+        trialVerb: 'cargado con tus vacunas, consultas y horarios veterinarios',
+        pains: [
+          'Responder mientras atendemos mascotas',
+          'Agendar vacunas y peluquería',
+          'Dudas fuera de horario y finde',
+          'Preguntar especie y edad antes de dar hora',
+          'Enviar valores referenciales rápido',
+        ],
+      },
+      optica: {
+        offerPlaceholder: 'Ej. cristales luz azul, progresivos, marcos livianos...',
+        trialVerb: 'cargado con tus marcos, cristales y recepción de recetas',
+        pains: [
+          'Recibir fotos de recetas médicas',
+          'Responder plazos de entrega rápido',
+          'Agendar evaluación visual',
+          'Consultas fuera de horario',
+          'Orientar en tipos de cristales y marcos',
+        ],
+      },
+      proyectos_medida: {
+        offerPlaceholder: 'Ej. cortinas roller, muebles a medida, aire acondicionado...',
+        trialVerb: 'cargado con tus preguntas filtro y servicios a medida',
+        pains: [
+          'Pedir medidas y comuna antes de cotizar',
+          'Recibir fotos del espacio por WhatsApp',
+          'Responder cotizaciones con rapidez',
+          'Coordinar visitas técnicas',
+          'Consultas fuera de horario',
+        ],
+      },
+      otro_rubro: {
+        offerPlaceholder: 'Ej. productos o servicios que más te consultan...',
+        trialVerb: 'cargado con tus productos o servicios principales',
+        pains: [
+          'Responder cotizaciones rápido',
+          'Atender audios y fotos',
+          'Consultas de noche y finde',
+          'Coordinar horas o visitas',
+          'Pedir datos previos antes de cerrar',
+        ],
+      },
+    };
 
     const progressTrack = document.getElementById('demo-progress-track');
     const progressBar = document.getElementById('demo-progress-bar');
@@ -511,6 +642,9 @@ import Layout from '../layouts/Layout.astro';
     const rubroDetailWrap = document.getElementById('demo-rubro-detail-wrap');
     const rubroTextInput = document.getElementById('demo-rubro-text');
     const teamSizeInput = document.getElementById('demo-team-size');
+    const mainOfferingsInput = document.getElementById('demo-main-offerings');
+    const painsListWrap = document.getElementById('demo-pains-list');
+    const step5TrialQuestion = document.getElementById('step-5-trial-question');
     const step2Next = document.getElementById('step-2-next');
     const step4Next = document.getElementById('step-4-next');
     const contactNameInput = document.getElementById('demo-contact-name');
@@ -526,7 +660,6 @@ import Layout from '../layouts/Layout.astro';
     const diagHoursBadge = document.getElementById('diag-hours-badge');
     const diagSummaryText = document.getElementById('diag-summary-text');
 
-    const recognitionBanner = document.getElementById('demo-recognition-banner');
     const recognitionKicker = document.getElementById('demo-recognition-kicker');
     const welcomeHeadline = document.getElementById('demo-welcome-headline');
     const welcomeMessage = document.getElementById('demo-welcome-message');
@@ -542,28 +675,91 @@ import Layout from '../layouts/Layout.astro';
     const chatInput = document.getElementById('demo-chat-input');
     const chatSendBtn = document.getElementById('demo-chat-send-btn');
 
+    const inlineTrialCard = document.getElementById('demo-inline-trial-card');
+    const inlineTrialCompany = document.getElementById('inline-trial-company');
+    const inlineTrialOffer = document.getElementById('inline-trial-offer');
+    const inlineTrialForm = document.getElementById('demo-inline-trial-form');
+    const inlineTrialPhone = document.getElementById('inline-trial-phone');
+    const inlineTrialSubmit = document.getElementById('inline-trial-submit');
+    const inlineTrialFeedback = document.getElementById('inline-trial-feedback');
+
     const offerText = document.getElementById('demo-offer-text');
     const liveWaLink = document.getElementById('demo-live-wa-link');
     const liveWaLabel = document.getElementById('demo-live-wa-label');
     const scheduleLink = document.getElementById('demo-schedule-link');
 
     const selectedPains = new Set();
-    let currentStep = 1;
     let activeSession = null;
     let activeLeadPhone = '';
     let activeLeadContactName = '';
+    let activeSource = '';
+    let activeReferrer = '';
+    let userMessageCount = 0;
     let chatHistory = [];
     let isSending = false;
 
     function updateCompanySlots(name) {
-      const display = (name || '').trim() || 'tu empresa';
+      const display = (name || '').trim() || 'tu negocio';
       document.querySelectorAll('[data-company-slot]').forEach((el) => {
         el.textContent = display;
       });
     }
 
+    function getActiveRubroMeta() {
+      const key = rubroKeyInput?.value || 'otro_rubro';
+      return RUBRO_META[key] || RUBRO_META.otro_rubro;
+    }
+
+    function renderDynamicPainsForRubro() {
+      const meta = getActiveRubroMeta();
+      if (mainOfferingsInput) mainOfferingsInput.placeholder = meta.offerPlaceholder;
+      selectedPains.clear();
+      if (!painsListWrap) return;
+      painsListWrap.innerHTML = meta.pains
+        .map(
+          (pain, idx) => `
+          <button type="button" data-pain="${pain.replace(/"/g, '&quot;')}" class="demo-pain-row ${idx === meta.pains.length - 1 ? 'sm:col-span-2' : ''} text-left flex items-center gap-3 rounded-2xl border border-slate-200 bg-[#F8FBF9] hover:border-[#0F5E3F] px-3.5 py-3 text-xs sm:text-sm font-medium text-[#0E1F18] transition cursor-pointer">
+            <span class="demo-pain-box h-4 w-4 shrink-0 rounded border border-slate-300 bg-white flex items-center justify-center"></span>
+            <span>${pain}</span>
+          </button>`,
+        )
+        .join('');
+
+      painsListWrap.querySelectorAll('.demo-pain-row').forEach((row) => {
+        row.addEventListener('click', () => {
+          const pain = row.getAttribute('data-pain') || '';
+          const box = row.querySelector('.demo-pain-box');
+          if (!pain) return;
+          if (selectedPains.has(pain)) {
+            selectedPains.delete(pain);
+            row.classList.remove('border-[#0F5E3F]', 'bg-[#EAF7F0]');
+            row.classList.add('border-slate-200', 'bg-[#F8FBF9]');
+            if (box) {
+              box.className = 'demo-pain-box h-4 w-4 shrink-0 rounded border border-slate-300 bg-white flex items-center justify-center';
+              box.innerHTML = '';
+            }
+          } else {
+            selectedPains.add(pain);
+            row.classList.add('border-[#0F5E3F]', 'bg-[#EAF7F0]');
+            row.classList.remove('border-slate-200', 'bg-[#F8FBF9]');
+            if (box) {
+              box.className = 'demo-pain-box h-4 w-4 shrink-0 rounded border border-[#0F5E3F] bg-[#0F5E3F] text-white flex items-center justify-center';
+              box.innerHTML = '<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>';
+            }
+          }
+        });
+      });
+    }
+
+    function updateStep5TrialQuestion() {
+      const meta = getActiveRubroMeta();
+      const name = (companyInput?.value || '').trim() || 'tu negocio';
+      if (step5TrialQuestion) {
+        step5TrialQuestion.textContent = `¿Quieres probarlo 7 días gratis sin compromiso en ${name} ${meta.trialVerb}?`;
+      }
+    }
+
     function showStep(step) {
-      currentStep = step;
       Object.entries(stepEls).forEach(([k, el]) => {
         if (!el) return;
         el.classList.toggle('hidden', String(step) !== k);
@@ -572,8 +768,10 @@ import Layout from '../layouts/Layout.astro';
         const pct = step === 'loading' ? 100 : Math.min(100, Number(step) * 20);
         progressBar.style.width = `${pct}%`;
       }
-      if (step === 1) companyInput?.focus();
-      if (step === 5) contactNameInput?.focus();
+      if (step === 4) renderDynamicPainsForRubro();
+      if (step === 5) updateStep5TrialQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (step === 1 && window.innerWidth >= 640) companyInput?.focus();
     }
 
     const urlParams = new URLSearchParams(window.location.search);
@@ -588,7 +786,17 @@ import Layout from '../layouts/Layout.astro';
       companyInput.value = presetCompany;
       updateCompanySlots(presetCompany);
     }
-    const knownRubros = ['optica', 'salud_clinicas', 'ferreteria_electrica', 'automotora_taller', 'proyectos_medida', 'otro_rubro'];
+    const knownRubros = [
+      'optica',
+      'veterinaria',
+      'salud_clinicas',
+      'ferreteria_electrica',
+      'taller_lubricentro',
+      'automotora',
+      'automotora_taller',
+      'proyectos_medida',
+      'otro_rubro',
+    ];
     if (presetRubro) {
       if (knownRubros.includes(presetRubro)) {
         if (rubroKeyInput) rubroKeyInput.value = presetRubro;
@@ -643,7 +851,7 @@ import Layout from '../layouts/Layout.astro';
         } else {
           rubroDetailWrap?.classList.add('hidden');
           if (rubroTextInput) rubroTextInput.value = '';
-          setTimeout(() => showStep(3), 180);
+          setTimeout(() => showStep(3), 150);
         }
       });
     });
@@ -667,36 +875,17 @@ import Layout from '../layouts/Layout.astro';
           other.classList.toggle('border-slate-200', !active);
           other.classList.toggle('bg-[#F8FBF9]', !active);
         });
-        setTimeout(() => showStep(4), 180);
-      });
-    });
-
-    document.querySelectorAll('.demo-pain-row').forEach((row) => {
-      row.addEventListener('click', () => {
-        const pain = row.getAttribute('data-pain') || '';
-        const box = row.querySelector('.demo-pain-box');
-        if (!pain) return;
-        if (selectedPains.has(pain)) {
-          selectedPains.delete(pain);
-          row.classList.remove('border-[#0F5E3F]', 'bg-[#EAF7F0]');
-          row.classList.add('border-slate-200', 'bg-[#F8FBF9]');
-          if (box) {
-            box.className = 'demo-pain-box h-4 w-4 shrink-0 rounded border border-slate-300 bg-white flex items-center justify-center';
-            box.innerHTML = '';
-          }
-        } else {
-          selectedPains.add(pain);
-          row.classList.add('border-[#0F5E3F]', 'bg-[#EAF7F0]');
-          row.classList.remove('border-slate-200', 'bg-[#F8FBF9]');
-          if (box) {
-            box.className = 'demo-pain-box h-4 w-4 shrink-0 rounded border border-[#0F5E3F] bg-[#0F5E3F] text-white flex items-center justify-center';
-            box.innerHTML = '<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>';
-          }
-        }
+        setTimeout(() => showStep(4), 150);
       });
     });
 
     step4Next?.addEventListener('click', () => showStep(5));
+    mainOfferingsInput?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        showStep(5);
+      }
+    });
 
     document.querySelectorAll('[data-back]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -727,8 +916,8 @@ import Layout from '../layouts/Layout.astro';
       const bubble = document.createElement('div');
       bubble.className =
         role === 'user'
-          ? 'max-w-[84%] rounded-2xl rounded-tr-sm bg-[#D9FDD3] text-[#111B21] px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed shadow-xs'
-          : 'max-w-[86%] rounded-2xl rounded-tl-sm bg-white text-[#111B21] px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed shadow-xs border border-black/5';
+          ? 'max-w-[85%] rounded-2xl rounded-tr-sm bg-[#D9FDD3] text-[#111B21] px-3.5 py-2 text-sm leading-relaxed shadow-xs'
+          : 'max-w-[88%] rounded-2xl rounded-tl-sm bg-white text-[#111B21] px-3.5 py-2 text-sm leading-relaxed shadow-xs border border-black/5';
       bubble.innerHTML = formatWhatsAppText(text);
 
       row.appendChild(bubble);
@@ -754,12 +943,21 @@ import Layout from '../layouts/Layout.astro';
         return;
       }
 
+      const rawPhone = (whatsappInput?.value || '').trim();
+      if (!skipContact && rawPhone.replace(/\D/g, '').length < 10) {
+        if (setupError) {
+          setupError.textContent = 'Ingresa tu WhatsApp (ej. +56 9 1234 5678) o pulsa "Solo probar el simulador primero".';
+          setupError.classList.remove('hidden');
+        }
+        whatsappInput?.focus();
+        return;
+      }
+
       setupError?.classList.add('hidden');
       if (loadingTitle) loadingTitle.textContent = `Preparando el asistente para ${companyName}…`;
       showStep('loading');
 
       try {
-        const urlParams = new URLSearchParams(window.location.search);
         const isMobileOrTablet = /android|iphone|ipad|ipod|mobile/i.test(navigator.userAgent || '');
         let storedSource = '';
         let storedReferrer = '';
@@ -786,6 +984,8 @@ import Layout from '../layouts/Layout.astro';
               : !effectiveReferrer
                 ? 'directo_desktop'
                 : 'organico');
+        activeSource = qrSource;
+        activeReferrer = effectiveReferrer;
 
         const screenSize =
           window.screen && window.screen.width ? `${window.screen.width}x${window.screen.height}` : '';
@@ -799,9 +999,10 @@ import Layout from '../layouts/Layout.astro';
         }
 
         const leadContactName = skipContact ? '' : (contactNameInput?.value || '').trim();
-        const leadWhatsapp = skipContact ? '' : (whatsappInput?.value || '').trim();
+        const leadWhatsapp = skipContact ? '' : rawPhone;
         activeLeadPhone = leadWhatsapp;
         activeLeadContactName = leadContactName;
+        const mainOfferings = (mainOfferingsInput?.value || '').trim();
 
         const res = await fetch(`${API_BASE}/lookup`, {
           method: 'POST',
@@ -810,9 +1011,11 @@ import Layout from '../layouts/Layout.astro';
             company_name: companyName,
             rubro_key: rubroKeyInput?.value || 'otro_rubro',
             rubro_text: (rubroTextInput?.value || '').trim(),
+            main_offerings: mainOfferings,
             team_size: teamSizeInput?.value || '1_3',
             contact_name: leadContactName,
             whatsapp: leadWhatsapp,
+            wants_trial: !skipContact,
             pain_points: Array.from(selectedPains),
             source: qrSource,
             referrer: effectiveReferrer,
@@ -838,15 +1041,20 @@ import Layout from '../layouts/Layout.astro';
 
         activeSession = data;
         chatHistory = [];
+        userMessageCount = 0;
+        inlineTrialCard?.classList.add('hidden');
+        inlineTrialFeedback?.classList.add('hidden');
 
         if (recognitionKicker) {
           recognitionKicker.textContent = data.found_in_db
-            ? 'Empresa encontrada en nuestra base'
+            ? 'Negocio reconocido en JMKT'
             : 'Simulador configurado a tu medida';
         }
-
         if (welcomeHeadline) welcomeHeadline.textContent = (data.welcome_headline || '').replace(/\breal(es)?\b/gi, '').trim();
         if (welcomeMessage) welcomeMessage.textContent = (data.welcome_message || '').replace(/\breal(es)?\b/gi, '').trim();
+        if (inlineTrialCompany) inlineTrialCompany.textContent = data.company_name || companyName;
+        if (inlineTrialOffer && data.demo_offer) inlineTrialOffer.textContent = data.demo_offer;
+
         if (teamDiagCard && data.team_diagnosis) {
           if (diagTeamBadge) diagTeamBadge.textContent = `Equipo: ${data.team_size_label || 'PyME'}`;
           if (diagPlanLabel) diagPlanLabel.textContent = `${data.recommended_plan || ''} (${data.recommended_price || ''})`;
@@ -866,7 +1074,7 @@ import Layout from '../layouts/Layout.astro';
         }
         if (offerText && data.demo_offer) offerText.textContent = data.demo_offer.replace(/\breal(es)?\b/gi, 'tuyos');
         if (liveWaLink && data.live_whatsapp_url) liveWaLink.href = data.live_whatsapp_url;
-        if (liveWaLabel && data.live_whatsapp_label) liveWaLabel.textContent = 'Probar en WhatsApp';
+        if (liveWaLabel && data.live_whatsapp_label) liveWaLabel.textContent = data.live_whatsapp_label;
         if (scheduleLink && data.schedule_demo_url) scheduleLink.href = data.schedule_demo_url;
 
         if (chatMessages) chatMessages.replaceChildren();
@@ -880,7 +1088,7 @@ import Layout from '../layouts/Layout.astro';
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className =
-              'rounded-xl border border-emerald-200 bg-white hover:border-[#0F5E3F] hover:bg-[#EAF7F0] px-3 py-1.5 text-xs font-medium text-[#0E1F18] transition cursor-pointer text-left';
+              'shrink-0 max-w-[260px] sm:max-w-none truncate sm:whitespace-normal rounded-xl border border-emerald-200 bg-white hover:border-[#0F5E3F] hover:bg-[#EAF7F0] px-3 py-2 text-xs font-medium text-[#0E1F18] transition cursor-pointer text-left';
             btn.textContent = q;
             btn.addEventListener('click', () => sendChatMessage(q));
             quickPromptsWrap.appendChild(btn);
@@ -913,6 +1121,7 @@ import Layout from '../layouts/Layout.astro';
       const clean = String(text || '').trim();
       if (!clean || !activeSession || isSending) return;
       isSending = true;
+      userMessageCount += 1;
       if (chatSendBtn) chatSendBtn.disabled = true;
       if (chatInput) chatInput.value = '';
 
@@ -928,6 +1137,7 @@ import Layout from '../layouts/Layout.astro';
             company_name: activeSession.company_name,
             rubro_key: activeSession.vertical,
             rubro_text: activeSession.rubro_display,
+            main_offerings: activeSession.main_offerings || '',
             team_size: activeSession.team_size || teamSizeInput?.value || '1_3',
             pain_points: Array.from(selectedPains),
             message: clean,
@@ -949,13 +1159,18 @@ import Layout from '../layouts/Layout.astro';
         chatHistory.push({ role: 'assistant', content: bubbles.join('\n') });
 
         for (let i = 0; i < bubbles.length; i++) {
-          if (i > 0) await new Promise((r) => setTimeout(r, 420));
+          if (i > 0) await new Promise((r) => setTimeout(r, 380));
           appendBubble('assistant', bubbles[i]);
         }
 
         if (latencyBadge && data.latency_ms) {
           latencyBadge.textContent = `${(data.latency_ms / 1000).toFixed(1)}s`;
           latencyBadge.classList.remove('hidden');
+        }
+
+        // Si probó 2 mensajes sin dejar WhatsApp, mostrar invitación sutil de 7 días gratis sin compromiso
+        if (!activeLeadPhone && userMessageCount >= 2) {
+          inlineTrialCard?.classList.remove('hidden');
         }
       } catch {
         typingRow?.remove();
@@ -964,13 +1179,64 @@ import Layout from '../layouts/Layout.astro';
         isSending = false;
         if (chatSendBtn) chatSendBtn.disabled = false;
         if (chatStatus) chatStatus.textContent = 'En línea · 24/7';
-        chatInput?.focus();
       }
     }
 
     chatForm?.addEventListener('submit', (e) => {
       e.preventDefault();
       sendChatMessage(chatInput?.value || '');
+    });
+
+    inlineTrialForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!activeSession) return;
+      const phone = (inlineTrialPhone?.value || '').trim();
+      if (phone.replace(/\D/g, '').length < 10) {
+        if (inlineTrialFeedback) {
+          inlineTrialFeedback.textContent = 'Ingresa un número válido (ej. +56 9 1234 5678).';
+          inlineTrialFeedback.classList.remove('hidden');
+        }
+        return;
+      }
+      if (inlineTrialSubmit) {
+        inlineTrialSubmit.disabled = true;
+        inlineTrialSubmit.textContent = 'Enviando...';
+      }
+      try {
+        const res = await fetch(`${API_BASE}/trial-lead`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            company_name: activeSession.company_name,
+            rubro_key: activeSession.vertical,
+            rubro_text: activeSession.rubro_display,
+            main_offerings: activeSession.main_offerings || '',
+            team_size: activeSession.team_size || '1_3',
+            contact_name: activeLeadContactName,
+            whatsapp: phone,
+            source: activeSource,
+            referrer: activeReferrer,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'No se pudo enviar.');
+        activeLeadPhone = phone;
+        inlineTrialForm.classList.add('hidden');
+        if (inlineTrialFeedback) {
+          inlineTrialFeedback.textContent = '¡Listo! Jamir te escribirá por WhatsApp para activar tus 7 días gratis sin compromiso.';
+          inlineTrialFeedback.classList.remove('hidden');
+        }
+      } catch (err) {
+        if (inlineTrialFeedback) {
+          inlineTrialFeedback.textContent = err instanceof Error ? err.message : 'Intenta nuevamente.';
+          inlineTrialFeedback.classList.remove('hidden');
+        }
+      } finally {
+        if (inlineTrialSubmit) {
+          inlineTrialSubmit.disabled = false;
+          inlineTrialSubmit.textContent = 'Pedir 7 días gratis →';
+        }
+      }
     });
 
     resetBtn?.addEventListener('click', () => {
@@ -980,9 +1246,10 @@ import Layout from '../layouts/Layout.astro';
       showStep(1);
     });
 
+    renderDynamicPainsForRubro();
     if (autoLaunch && (companyInput?.value || '').trim().length >= 2) {
       launchSimulation(true);
-    } else {
+    } else if (window.innerWidth >= 640) {
       companyInput?.focus();
     }
   </script>

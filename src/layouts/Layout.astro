@@ -166,17 +166,19 @@ const schemaMarkup = JSON.stringify({
 
     <Footer theme={theme} />
 
-    <!-- Botón flotante persistente WhatsApp Comercial JMKT -->
-    <a
-      href="https://wa.me/56943801754?text=Hola%20equipo%20JMKT%2C%20vengo%20desde%20jmkt.cl%20y%20quiero%20probar%20c%C3%B3mo%20funciona%20el%20Agente%20IA%20para%20mi%20empresa"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Hablar con el Agente IA de JMKT por WhatsApp"
-      class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white pl-3 pr-4 py-2.5 shadow-[0_12px_32px_-6px_rgba(22,163,74,0.55)] transition-all duration-200 hover:-translate-y-0.5 hover:scale-[1.02]"
-    >
-      <img src="/assets/3d/whatsapp-3d.png" alt="" class="w-6 h-6 object-contain drop-shadow" />
-      <span class="text-xs font-semibold tracking-tight">Probar en WhatsApp</span>
-    </a>
+    <!-- Botón flotante persistente WhatsApp Comercial JMKT (oculto en /demo para no tapar el chat móvil) -->
+    {!Astro.url.pathname.startsWith('/demo') && (
+      <a
+        href="https://wa.me/56943801754?text=Hola%20equipo%20JMKT%2C%20vengo%20desde%20jmkt.cl%20y%20quiero%20probar%20c%C3%B3mo%20funciona%20el%20Agente%20IA%20para%20mi%20empresa"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Hablar con el Agente IA de JMKT por WhatsApp"
+        class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white pl-3 pr-4 py-2.5 shadow-[0_12px_32px_-6px_rgba(22,163,74,0.55)] transition-all duration-200 hover:-translate-y-0.5 hover:scale-[1.02]"
+      >
+        <img src="/assets/3d/whatsapp-3d.png" alt="" class="w-6 h-6 object-contain drop-shadow" />
+        <span class="text-xs font-semibold tracking-tight">Probar en WhatsApp</span>
+      </a>
+    )}
 
     <!-- Botón Scroll to Top con flecha visible en desktop y móvil al bajar -->
     <button
