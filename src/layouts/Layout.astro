@@ -25,7 +25,9 @@ const {
 
 const isDark = theme === 'dark';
 const isDedicatedFlow =
-  Astro.url.pathname.startsWith('/demo') || Astro.url.pathname.startsWith('/prueba-gratis');
+  Astro.url.pathname.startsWith('/demo') ||
+  Astro.url.pathname.startsWith('/prueba-gratis') ||
+  Astro.url.pathname.startsWith('/contratar');
 const metaPixelId = (import.meta.env.PUBLIC_META_PIXEL_ID ?? '4016598261814131').trim();
 
 const canonicalURL = canonical ?? new URL(Astro.url.pathname, Astro.site ?? 'https://jmkt.cl').toString();

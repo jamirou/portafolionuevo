@@ -1,6 +1,7 @@
 ---
 const plans = [
   {
+    slug: 'piloto_fundador',
     name: 'Piloto Fundador',
     subtitle: 'Ideal para comenzar en 1 sucursal.',
     price: '$95.000',
@@ -20,6 +21,7 @@ const plans = [
     ],
   },
   {
+    slug: 'pyme_pro',
     name: 'PyME Pro',
     subtitle: 'Para negocios con consultas diarias constantes.',
     price: '$149.000',
@@ -40,6 +42,7 @@ const plans = [
     ],
   },
   {
+    slug: 'empresas_pro',
     name: 'Empresas Pro',
     subtitle: 'Stock y precios conectados a tu sistema.',
     price: '$229.000',
@@ -156,6 +159,15 @@ const plans = [
                 ]}
               >
                 {plan.ctaLabel}
+              </a>
+              <a
+                href={`/contratar?plan=${plan.slug}`}
+                class:list={[
+                  'mt-2.5 block text-center text-xs font-semibold underline underline-offset-4 transition-colors',
+                  plan.featured ? 'text-emerald-100/90 hover:text-[#C4FF00]' : 'text-slate-500 hover:text-[#0F5E3F]',
+                ]}
+              >
+                ¿Listo para activar? Suscribir con tarjeta →
               </a>
             </div>
           </div>

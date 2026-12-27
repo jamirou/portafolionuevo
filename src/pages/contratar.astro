@@ -1,0 +1,468 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const plans = [
+  {
+    id: 'piloto_fundador',
+    name: 'Piloto Fundador',
+    subtitle: 'Ideal para comenzar en 1 sucursal.',
+    netClp: 95000,
+    ivaClp: 18050,
+    totalClp: 113050,
+    badge: '',
+    setup: '$0 costo de instalación',
+  },
+  {
+    id: 'pyme_pro',
+    name: 'PyME Pro',
+    subtitle: 'Para negocios con consultas diarias constantes.',
+    netClp: 149000,
+    ivaClp: 28310,
+    totalClp: 177310,
+    badge: 'Más elegido',
+    setup: '$0 costo de instalación',
+  },
+  {
+    id: 'empresas_pro',
+    name: 'Empresas Pro',
+    subtitle: 'Stock y precios conectados a tu sistema.',
+    netClp: 229000,
+    ivaClp: 43510,
+    totalClp: 272510,
+    badge: '',
+    setup: 'Integración incluida',
+  },
+];
+
+const fmtClp = (n: number) => `$${Math.round(n).toLocaleString('es-CL')}`;
+---
+
+<Layout
+  title="JMKT | Activa tu Plan con Tarjeta (Mercado Pago)"
+  description="Suscríbete en minutos con tarjeta de crédito o débito vía Mercado Pago Chile. Sin contratos anuales ni costos de instalación."
+  canonical="https://jmkt.cl/contratar"
+  theme="light"
+>
+  <section class="relative min-h-[calc(100vh-4rem)] w-full max-w-full overflow-x-hidden bg-[#F4F7F5] text-[#0E1F18] px-3.5 sm:px-6 pt-24 sm:pt-28 pb-16">
+    <div class="max-w-4xl mx-auto space-y-6">
+      <!-- Banner de regreso desde Mercado Pago -->
+      <div
+        id="mp-return-banner"
+        class="hidden rounded-[26px] border border-emerald-300 bg-white shadow-[0_20px_52px_-22px_rgba(15,94,63,0.22)] p-6 sm:p-8 space-y-4"
+      >
+        <div class="flex items-start gap-3.5">
+          <div class="w-12 h-12 shrink-0 rounded-2xl bg-[#EAF7F0] text-[#0F5E3F] text-2xl flex items-center justify-center font-extrabold">
+            ✓
+          </div>
+          <div class="space-y-1">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-[#C4FF00] text-[#08241A] px-3 py-0.5 text-[11px] font-extrabold">
+              Suscripción recibida
+            </span>
+            <h2 class="font-heading text-xl sm:text-2xl font-bold text-[#0E1F18]">
+              ¡Gracias por activar tu Agente IA en JMKT<span id="return-company-suffix"></span>!
+            </h2>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              En menos de <strong>15 minutos</strong> te contactamos por WhatsApp para coordinar la activación completa de tu asistente en <strong>48 a 72 horas</strong>.
+            </p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a
+            id="return-wa-btn"
+            href="https://wa.me/56947185397?text=Hola%20Jamir%2C%20acabo%20de%20completar%20mi%20suscripci%C3%B3n%20en%20jmkt.cl%2Fcontratar"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-shimmer inline-flex items-center justify-center gap-2 rounded-2xl bg-[#16A34A] hover:bg-[#15803D] text-white font-bold text-sm px-6 py-3.5 transition shadow-sm"
+          >
+            <span>Confirmar activación por WhatsApp →</span>
+          </a>
+          <a
+            href="/"
+            class="inline-flex items-center justify-center rounded-2xl border border-slate-200 bg-[#F4F7F5] hover:bg-white text-[#0E1F18] font-semibold text-sm px-5 py-3.5 transition"
+          >
+            Volver a jmkt.cl
+          </a>
+        </div>
+      </div>
+
+      <!-- Header -->
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-[#EAF7F0] text-[#0F5E3F] border border-emerald-200/80 px-3 py-1 text-xs font-bold">
+          💳 Pago seguro vía Mercado Pago Chile
+        </span>
+        <h1 class="font-heading text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-[#0E1F18] leading-[1.08]">
+          Activa tu Agente IA con suscripción mensual
+        </h1>
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+          Valores en CLP con <strong>IVA (19%) incluido</strong>, facturación por Servicios Integrales de Marketing y Desarrollo SpA. Sin contratos anuales.
+        </p>
+      </div>
+
+      <!-- Selector de 3 planes -->
+      <div id="plan-selector" class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+        {
+          plans.map((plan) => (
+            <button
+              type="button"
+              data-plan-id={plan.id}
+              data-plan-name={plan.name}
+              data-plan-net={plan.netClp}
+              data-plan-iva={plan.ivaClp}
+              data-plan-total={plan.totalClp}
+              class="checkout-plan-card text-left rounded-[22px] border border-slate-200 bg-white hover:border-[#0F5E3F] p-5 transition-all cursor-pointer flex flex-col justify-between gap-3 shadow-[0_8px_24px_-16px_rgba(14,31,24,0.12)]"
+            >
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-heading text-lg font-bold text-[#0E1F18]">{plan.name}</span>
+                  {plan.badge ? (
+                    <span class="rounded-full bg-[#C4FF00] text-[#08241A] text-[10px] font-extrabold px-2.5 py-0.5">
+                      {plan.badge}
+                    </span>
+                  ) : (
+                    <span class="plan-radio w-4 h-4 rounded-full border-2 border-slate-300 shrink-0"></span>
+                  )}
+                </div>
+                <p class="text-xs text-slate-600 leading-snug">{plan.subtitle}</p>
+              </div>
+              <div class="pt-2 border-t border-slate-100">
+                <div class="font-heading text-2xl font-extrabold text-[#0F5E3F] tracking-tight">
+                  {fmtClp(plan.totalClp)}
+                  <span class="text-xs font-medium text-slate-500"> /mes</span>
+                </div>
+                <div class="text-[11px] text-slate-500 mt-0.5">
+                  {fmtClp(plan.netClp)} + IVA · {plan.setup}
+                </div>
+              </div>
+            </button>
+          ))
+        }
+      </div>
+
+      <!-- Formulario + Resumen -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <form
+          id="mp-checkout-form"
+          class="lg:col-span-7 rounded-[26px] bg-white border border-emerald-100/90 shadow-[0_20px_52px_-22px_rgba(14,31,24,0.14)] p-5 sm:p-8 space-y-4"
+        >
+          <h2 class="font-heading text-lg sm:text-xl font-bold text-[#0E1F18]">
+            Datos de tu empresa para activar
+          </h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="space-y-1">
+              <label for="co-company" class="block text-xs font-bold text-slate-600">
+                Nombre de tu empresa *
+              </label>
+              <input
+                id="co-company"
+                type="text"
+                required
+                autocomplete="organization"
+                placeholder="Ej. Eléctrica Los Andes"
+                class="w-full bg-[#F4F7F5] rounded-xl border border-emerald-200 focus:border-[#0F5E3F] focus:bg-white px-4 py-3 text-sm text-[#0E1F18] placeholder-slate-400 focus:outline-none transition-colors"
+              />
+            </div>
+
+            <div class="space-y-1">
+              <label for="co-name" class="block text-xs font-bold text-slate-600">
+                Tu nombre *
+              </label>
+              <input
+                id="co-name"
+                type="text"
+                required
+                autocomplete="name"
+                placeholder="Ej. Carlos Muñoz"
+                class="w-full bg-[#F4F7F5] rounded-xl border border-emerald-200 focus:border-[#0F5E3F] focus:bg-white px-4 py-3 text-sm text-[#0E1F18] placeholder-slate-400 focus:outline-none transition-colors"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="space-y-1">
+              <label for="co-email" class="block text-xs font-bold text-slate-600">
+                Correo para comprobante y factura *
+              </label>
+              <input
+                id="co-email"
+                type="email"
+                required
+                autocomplete="email"
+                placeholder="contacto@tuempresa.cl"
+                class="w-full bg-[#F4F7F5] rounded-xl border border-emerald-200 focus:border-[#0F5E3F] focus:bg-white px-4 py-3 text-sm text-[#0E1F18] placeholder-slate-400 focus:outline-none transition-colors"
+              />
+            </div>
+
+            <div class="space-y-1">
+              <label for="co-whatsapp" class="block text-xs font-bold text-slate-600">
+                Tu WhatsApp *
+              </label>
+              <input
+                id="co-whatsapp"
+                type="tel"
+                required
+                inputmode="tel"
+                autocomplete="tel"
+                placeholder="9 1234 5678"
+                class="w-full bg-[#F4F7F5] rounded-xl border border-emerald-200 focus:border-[#0F5E3F] focus:bg-white px-4 py-3 text-sm text-[#0E1F18] placeholder-slate-400 focus:outline-none transition-colors"
+              />
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <label for="co-rut" class="block text-xs font-bold text-slate-600">
+              RUT empresa para factura <span class="font-normal text-slate-400">(opcional)</span>
+            </label>
+            <input
+              id="co-rut"
+              type="text"
+              placeholder="Ej. 76.123.456-7"
+              class="w-full bg-[#F4F7F5] rounded-xl border border-emerald-200 focus:border-[#0F5E3F] focus:bg-white px-4 py-3 text-sm text-[#0E1F18] placeholder-slate-400 focus:outline-none transition-colors"
+            />
+          </div>
+
+          <p id="co-error" class="hidden rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-700"></p>
+
+          <div id="co-wa-fallback-box" class="hidden rounded-xl border border-emerald-200 bg-[#EAF7F0] p-4 space-y-2.5">
+            <p class="text-xs text-[#0E1F18] leading-relaxed">
+              Mientras terminamos de habilitar el cobro automático con tarjeta, puedes activar tu plan ahora mismo por WhatsApp con el mismo precio garantizado.
+            </p>
+            <a
+              id="co-wa-fallback-link"
+              href="https://wa.me/56947185397"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex w-full items-center justify-center rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white font-bold text-xs sm:text-sm px-4 py-3 transition"
+            >
+              Activar mi plan ahora por WhatsApp →
+            </a>
+          </div>
+
+          <button
+            id="co-submit-btn"
+            type="submit"
+            class="btn-shimmer w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-[#0F5E3F] hover:bg-[#0B4A31] active:scale-[0.99] text-white font-bold text-sm sm:text-base px-6 py-4 transition cursor-pointer shadow-md disabled:opacity-60"
+          >
+            <span id="co-submit-label">💳 Suscribir tarjeta con Mercado Pago →</span>
+          </button>
+
+          <p class="text-[11px] text-center text-slate-500">
+            Serás redirigido al entorno seguro de Mercado Pago Chile para inscribir tu tarjeta de crédito o débito. Puedes cancelar cuando quieras.
+          </p>
+        </form>
+
+        <!-- Resumen de orden -->
+        <aside class="lg:col-span-5 rounded-[26px] text-white p-6 sm:p-7 space-y-5 shadow-[0_24px_60px_-24px_rgba(11,74,49,0.5)]" style="background: linear-gradient(155deg, #177B53 0%, #0D4F36 100%);">
+          <div class="space-y-1">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#C4FF00]">Resumen de suscripción</span>
+            <h3 id="sum-plan-name" class="font-heading text-2xl font-bold text-white">Plan PyME Pro</h3>
+            <p class="text-xs text-emerald-100/85">Activación completa en 48 a 72 horas hábiles.</p>
+          </div>
+
+          <div class="space-y-2.5 border-t border-white/15 pt-4 text-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-emerald-100/90">Valor mensual neto</span>
+              <span id="sum-net" class="font-semibold text-white">$149.000</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-emerald-100/90">IVA (19%)</span>
+              <span id="sum-iva" class="font-semibold text-white">$28.310</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-emerald-100/90">Instalación y entrenamiento</span>
+              <span class="font-bold text-[#C4FF00]">$0</span>
+            </div>
+            <div class="flex items-baseline justify-between border-t border-white/20 pt-3">
+              <span class="font-bold text-white">Total mensual CLP</span>
+              <span id="sum-total" class="font-heading text-2xl font-extrabold text-[#C4FF00]">$177.310</span>
+            </div>
+          </div>
+
+          <ul class="space-y-2 border-t border-white/15 pt-4 text-xs text-emerald-50/90">
+            <li class="flex items-start gap-2"><span class="text-[#C4FF00] font-extrabold">✓</span><span>Cobro mensual automático vía Mercado Pago</span></li>
+            <li class="flex items-start gap-2"><span class="text-[#C4FF00] font-extrabold">✓</span><span>Factura electrónica de Servicios Integrales de Marketing y Desarrollo SpA</span></li>
+            <li class="flex items-start gap-2"><span class="text-[#C4FF00] font-extrabold">✓</span><span>Sin contratos anuales ni multa por cancelación</span></li>
+          </ul>
+        </aside>
+      </div>
+
+      <!-- Alternativas sin tarjeta -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 pt-2 text-xs sm:text-sm text-slate-600">
+        <a href="/prueba-gratis" class="font-semibold hover:text-[#0F5E3F] underline underline-offset-4 transition">
+          ¿Prefieres probar primero sin tarjeta? Solicitar 7 días gratis →
+        </a>
+        <a
+          href="https://wa.me/56947185397?text=Hola%20equipo%20JMKT%2C%20prefiero%20pagar%20mi%20plan%20por%20transferencia%20bancaria"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-semibold hover:text-[#0F5E3F] underline underline-offset-4 transition"
+        >
+          ¿Prefieres transferencia bancaria? Coordinar por WhatsApp →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const API_BASE = 'https://jmkt-whatsapp-ai-production.up.railway.app/api/payments';
+
+    const params = new URLSearchParams(window.location.search);
+    const returnBanner = document.getElementById('mp-return-banner');
+    const returnCompanySuffix = document.getElementById('return-company-suffix');
+    const returnWaBtn = document.getElementById('return-wa-btn');
+
+    const fmtClp = (n) => `$${Math.round(Number(n) || 0).toLocaleString('es-CL')}`;
+
+    const planButtons = Array.from(document.querySelectorAll('.checkout-plan-card'));
+    let selectedPlan = {
+      id: 'pyme_pro',
+      name: 'PyME Pro',
+      net: 149000,
+      iva: 28310,
+      total: 177310,
+    };
+
+    function applySelectedPlan(planId) {
+      const target =
+        planButtons.find((btn) => btn.getAttribute('data-plan-id') === planId) ||
+        planButtons.find((btn) => btn.getAttribute('data-plan-id') === 'pyme_pro') ||
+        planButtons[0];
+      if (!target) return;
+
+      selectedPlan = {
+        id: target.getAttribute('data-plan-id') || 'pyme_pro',
+        name: target.getAttribute('data-plan-name') || 'PyME Pro',
+        net: Number(target.getAttribute('data-plan-net') || 149000),
+        iva: Number(target.getAttribute('data-plan-iva') || 28310),
+        total: Number(target.getAttribute('data-plan-total') || 177310),
+      };
+
+      planButtons.forEach((btn) => {
+        const active = btn === target;
+        btn.classList.toggle('border-[#0F5E3F]', active);
+        btn.classList.toggle('ring-2', active);
+        btn.classList.toggle('ring-[#0F5E3F]/20', active);
+        btn.classList.toggle('bg-[#EAF7F0]/55', active);
+        btn.classList.toggle('border-slate-200', !active);
+        btn.classList.toggle('bg-white', !active);
+      });
+
+      const sumName = document.getElementById('sum-plan-name');
+      const sumNet = document.getElementById('sum-net');
+      const sumIva = document.getElementById('sum-iva');
+      const sumTotal = document.getElementById('sum-total');
+      if (sumName) sumName.textContent = `Plan ${selectedPlan.name}`;
+      if (sumNet) sumNet.textContent = fmtClp(selectedPlan.net);
+      if (sumIva) sumIva.textContent = fmtClp(selectedPlan.iva);
+      if (sumTotal) sumTotal.textContent = fmtClp(selectedPlan.total);
+    }
+
+    planButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applySelectedPlan(btn.getAttribute('data-plan-id') || 'pyme_pro');
+      });
+    });
+
+    applySelectedPlan(params.get('plan') || 'pyme_pro');
+
+    if (params.get('estado') === 'regreso') {
+      const emp = (params.get('empresa') || '').trim();
+      if (returnCompanySuffix && emp) returnCompanySuffix.textContent = ` — ${emp}`;
+      if (returnWaBtn) {
+        const msg = encodeURIComponent(
+          `Hola Jamir, acabo de completar mi suscripción en jmkt.cl/contratar (${selectedPlan.name}${emp ? ` - ${emp}` : ''}).`,
+        );
+        returnWaBtn.href = `https://wa.me/56947185397?text=${msg}`;
+      }
+      returnBanner?.classList.remove('hidden');
+      if (typeof window.fbq === 'function') {
+        window.fbq('track', 'Subscribe', {
+          content_name: selectedPlan.name,
+          value: selectedPlan.total,
+          currency: 'CLP',
+        });
+      }
+    }
+
+    const form = document.getElementById('mp-checkout-form');
+    const errEl = document.getElementById('co-error');
+    const submitBtn = document.getElementById('co-submit-btn');
+    const submitLabel = document.getElementById('co-submit-label');
+    const fallbackBox = document.getElementById('co-wa-fallback-box');
+    const fallbackLink = document.getElementById('co-wa-fallback-link');
+
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const company_name = document.getElementById('co-company')?.value.trim() || '';
+      const contact_name = document.getElementById('co-name')?.value.trim() || '';
+      const email = document.getElementById('co-email')?.value.trim() || '';
+      const whatsapp = document.getElementById('co-whatsapp')?.value.trim() || '';
+      const company_rut = document.getElementById('co-rut')?.value.trim() || '';
+
+      errEl?.classList.add('hidden');
+      fallbackBox?.classList.add('hidden');
+
+      if (company_name.length < 2 || !email.includes('@') || whatsapp.replace(/\D/g, '').length < 8) {
+        if (errEl) {
+          errEl.textContent = 'Completa empresa, correo electrónico y WhatsApp válido para continuar.';
+          errEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      if (submitBtn) submitBtn.disabled = true;
+      if (submitLabel) submitLabel.textContent = 'Conectando con Mercado Pago…';
+
+      if (typeof window.fbq === 'function') {
+        window.fbq('track', 'InitiateCheckout', {
+          content_name: selectedPlan.name,
+          value: selectedPlan.total,
+          currency: 'CLP',
+        });
+      }
+
+      try {
+        const res = await fetch(`${API_BASE}/subscribe`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            plan_id: selectedPlan.id,
+            company_name,
+            contact_name,
+            email,
+            whatsapp,
+            company_rut,
+          }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.status === 503 && data.configured === false) {
+          if (fallbackLink) {
+            const msg = encodeURIComponent(
+              `Hola Jamir, quiero activar el Plan ${selectedPlan.name} (${fmtClp(selectedPlan.total)}/mes IVA incl.) para ${company_name}. Correo: ${email}.`,
+            );
+            fallbackLink.href = `https://wa.me/56947185397?text=${msg}`;
+          }
+          fallbackBox?.classList.remove('hidden');
+          if (errEl) {
+            errEl.textContent = data.error || 'La pasarela se está habilitando.';
+            errEl.classList.remove('hidden');
+          }
+          return;
+        }
+        if (!res.ok || !data.ok || !data.init_point) {
+          throw new Error(data.error || 'No se pudo generar el checkout de Mercado Pago.');
+        }
+        window.location.href = data.init_point;
+      } catch (err) {
+        if (errEl) {
+          errEl.textContent =
+            err instanceof Error ? err.message : 'Hubo un problema al conectar con Mercado Pago.';
+          errEl.classList.remove('hidden');
+        }
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (submitLabel) submitLabel.textContent = '💳 Suscribir tarjeta con Mercado Pago →';
+      }
+    });
+  </script>
+</Layout>
