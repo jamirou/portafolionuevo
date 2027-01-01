@@ -41,11 +41,11 @@ const bottomStrip = [
 const pillars = [
   {
     name: 'Agentes Omnicanal IA',
-    tagline: 'WhatsApp, Instagram DM, Messenger y Correo con audios, fotos y calificación automática 🔥 Hot Lead.',
+    tagline: 'WhatsApp, Instagram DM, Messenger y Correo con audios, fotos y calificación automática de Hot Leads.',
     icon: '/assets/3d/whatsapp-3d.png',
     href: '/demo',
     cta: 'Probar',
-    bgStyle: 'background: linear-gradient(155deg, #F5B458 0%, #E48F2E 100%);',
+    bgStyle: 'background: #FFFFFF;',
     elevated: false,
   },
   {
@@ -64,7 +64,7 @@ const pillars = [
     href: 'https://wa.me/56947185397?text=Hola%20equipo%20JMKT%2C%20quiero%20informaci%C3%B3n%20sobre%20Omnicanalidad%2C%20Agenda%20y%20CRM%20Sync',
     external: true,
     cta: 'Consultar',
-    bgStyle: 'background: linear-gradient(155deg, #102B22 0%, #071913 100%);',
+    bgStyle: 'background: #FFFFFF;',
     elevated: false,
   },
 ];
@@ -85,32 +85,31 @@ const pillars = [
       {
         topMetrics.map((item, idx) => (
           <div
-            style={`--reveal-delay: ${idx * 100}ms; background: linear-gradient(160deg, #187C54 0%, #0E543A 100%);`}
-            class="reveal-scale group relative rounded-[26px] p-7 pt-12 text-white shadow-[0_22px_50px_-20px_rgba(14,84,58,0.48)] transition-transform duration-300 hover:-translate-y-2"
+            style={`--reveal-delay: ${idx * 100}ms;`}
+            class="reveal-scale group relative rounded-3xl p-6 pt-12 bg-white text-[#0E1F18] border border-slate-200/80 shadow-sm transition-transform duration-300 hover:-translate-y-1"
           >
             <img
               src={item.icon}
               alt=""
-              class={`${item.floatClass} absolute -top-9 right-6 w-20 h-20 object-contain drop-shadow-[0_16px_22px_rgba(4,28,19,0.42)] group-hover:scale-110 transition-transform duration-300`}
+              class={`${item.floatClass} absolute -top-8 right-6 w-16 h-16 object-contain drop-shadow-[0_12px_18px_rgba(14,31,24,0.16)] group-hover:scale-105 transition-transform duration-300`}
             />
             <div
-              class="font-heading text-4xl sm:text-5xl font-bold tracking-tight text-[#C4FF00]"
+              class="font-heading text-4xl sm:text-5xl font-bold tracking-tight text-[#0F5E3F] tabular-nums"
               data-count-to={String(item.countTo)}
               data-count-prefix={item.prefix}
               data-count-suffix={item.suffix}
             >
               {item.value}
             </div>
-            <div class="mt-2.5 text-base font-bold text-white">{item.title}</div>
-            <p class="mt-1.5 text-xs sm:text-sm text-emerald-50/90 leading-relaxed">{item.detail}</p>
+            <div class="mt-2 text-base font-bold text-[#0E1F18]">{item.title}</div>
+            <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">{item.detail}</p>
           </div>
         ))
       }
     </div>
 
     <div
-      class="reveal mt-6 rounded-[24px] border border-emerald-200/80 p-6 sm:p-7 grid grid-cols-1 sm:grid-cols-3 gap-6 text-center sm:text-left"
-      style="background: linear-gradient(135deg, #E5F6EC 0%, #EEFCE0 100%);"
+      class="reveal mt-6 rounded-2xl border border-slate-200/80 bg-white p-6 grid grid-cols-1 sm:grid-cols-3 gap-6 text-center sm:text-left"
     >
       {
         bottomStrip.map((stat) => (
@@ -142,19 +141,19 @@ const pillars = [
           <article
             style={`--reveal-delay: ${idx * 110}ms; ${pillar.bgStyle}`}
             class:list={[
-              'reveal-scale group rounded-[28px] p-4 flex flex-col justify-between overflow-hidden shadow-[0_24px_56px_-22px_rgba(14,31,24,0.3)] transition-transform duration-300',
-              pillar.elevated ? 'lg:-translate-y-3 hover:lg:-translate-y-4' : 'hover:-translate-y-2',
+              'reveal-scale group rounded-3xl p-4 flex flex-col justify-between overflow-hidden border transition-transform duration-300',
+              pillar.elevated ? 'border-emerald-400/35 shadow-[0_24px_56px_-22px_rgba(14,31,24,0.35)] lg:-translate-y-2 hover:lg:-translate-y-3' : 'border-slate-200/80 shadow-sm hover:-translate-y-1',
             ]}
           >
-            <div class="relative pt-6 pb-8 px-4 flex flex-col items-center justify-center min-h-[195px]">
+            <div class="relative pt-6 pb-8 px-4 flex flex-col items-center justify-center min-h-[192px]">
               <img
                 src={pillar.icon}
                 alt={pillar.name}
-                class="float-3d-b w-34 h-34 object-contain drop-shadow-[0_22px_26px_rgba(6,24,18,0.42)] group-hover:scale-110 transition-transform duration-500"
+                class="float-3d-b w-32 h-32 object-contain drop-shadow-[0_18px_22px_rgba(6,24,18,0.22)] group-hover:scale-105 transition-transform duration-500"
               />
             </div>
 
-            <div class="rounded-[20px] bg-white/95 backdrop-blur-md p-5 flex items-end justify-between gap-4 shadow-sm">
+            <div class="rounded-lg bg-[#F4F7F5]/95 backdrop-blur-md p-4 flex items-end justify-between gap-4 border border-slate-200/60">
               <div class="space-y-1.5 min-w-0">
                 <h3 class="font-heading text-lg font-bold text-[#0E1F18]">{pillar.name}</h3>
                 <p class="text-xs text-slate-600 leading-relaxed">{pillar.tagline}</p>
