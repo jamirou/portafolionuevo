@@ -95,9 +95,7 @@ const pillars = [
             />
             <div
               class="font-heading text-4xl sm:text-5xl font-bold tracking-tight text-[#0F5E3F] tabular-nums"
-              data-count-to={String(item.countTo)}
-              data-count-prefix={item.prefix}
-              data-count-suffix={item.suffix}
+              data-odometer={item.value}
             >
               {item.value}
             </div>
@@ -114,7 +112,7 @@ const pillars = [
       {
         bottomStrip.map((stat) => (
           <div class="space-y-1">
-            <div class="font-heading text-3xl sm:text-4xl font-bold text-[#0F5E3F]">{stat.value}</div>
+            <div class="font-heading text-3xl sm:text-4xl font-bold text-[#0F5E3F] tabular-nums" data-odometer={stat.value}>{stat.value}</div>
             <div class="text-xs sm:text-sm font-medium text-slate-700">{stat.label}</div>
           </div>
         ))

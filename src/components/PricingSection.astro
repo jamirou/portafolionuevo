@@ -109,7 +109,7 @@ const plans = [
               </p>
 
               <div class="mt-6 flex items-baseline gap-1.5">
-                <span class="font-heading text-4xl font-bold tracking-tight">{plan.price}</span>
+                <span class="font-heading text-4xl font-bold tracking-tight tabular-nums" data-odometer={plan.price}>{plan.price}</span>
                 <span class:list={['text-xs font-medium', plan.featured ? 'text-emerald-100/80' : 'text-slate-500']}>
                   {plan.period}
                 </span>
@@ -125,11 +125,13 @@ const plans = [
               </div>
 
               <ul class="mt-7 space-y-3 border-t border-current/12 pt-6">
-                {plan.features.map((feat) => (
+                {plan.features.map((feat, fi) => (
                   <li class="flex items-start gap-2.5 text-sm">
                     <svg
+                      data-check-draw
+                      style={`--chk-delay: ${fi * 75}ms;`}
                       class:list={[
-                        'w-4 h-4 mt-0.5 shrink-0',
+                        'jmkt-mini-check w-4 h-4 mt-0.5 shrink-0',
                         plan.featured ? 'text-[#C4FF00]' : 'text-[#0F5E3F]',
                       ]}
                       viewBox="0 0 20 20"

@@ -301,3 +301,759 @@ h6 {
     text-wrap: balance;
   }
 }
+
+/* ====================================================================
+   #1 DARKMODE WIPE (View Transitions API radial ink spread)
+   ==================================================================== */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* Fallback overlay wipe if browser lacks View Transitions */
+.jmkt-theme-wipe-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  transition: clip-path 560ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+}
+
+/* Theme toggle button icons */
+.jmkt-theme-toggle .icon-sun { display: none; }
+.jmkt-theme-toggle .icon-moon { display: block; }
+html.site-dark .jmkt-theme-toggle .icon-sun { display: block; }
+html.site-dark .jmkt-theme-toggle .icon-moon { display: none; }
+
+/* ====================================================================
+   GLOBAL DARK MODE PALETTE (WCAG AA >= 4.5:1 obsidian-emerald)
+   ==================================================================== */
+html.site-dark {
+  color-scheme: dark;
+  background-color: #07110e;
+  color: #f1f5f9;
+}
+html.site-dark body {
+  background-color: #07110e !important;
+  color: #f1f5f9 !important;
+}
+
+/* Header & mobile menu */
+html.site-dark header > div:first-child {
+  background-color: rgba(8, 18, 15, 0.92) !important;
+  border-color: #1d352d !important;
+  color: #f1f5f9 !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45) !important;
+}
+html.site-dark header a[aria-label="JMKT Chile inicio"] span {
+  color: #f8fafc !important;
+}
+html.site-dark header a[aria-label="JMKT Chile inicio"] g {
+  fill: #c4ff00 !important;
+}
+html.site-dark header nav a {
+  color: #cbd5e1 !important;
+}
+html.site-dark header nav a:hover {
+  color: #c4ff00 !important;
+}
+html.site-dark header a[href="/demo"]:not(.btn-shimmer) {
+  background-color: #13251f !important;
+  color: #f1f5f9 !important;
+  border: 1px solid #244036 !important;
+}
+html.site-dark header a[href="/demo"]:not(.btn-shimmer):hover {
+  background-color: #1a332b !important;
+}
+html.site-dark #mobile-menu-toggle,
+html.site-dark .jmkt-theme-toggle {
+  border-color: #244036 !important;
+  background-color: #0f201b !important;
+  color: #e2e8f0 !important;
+}
+html.site-dark #mobile-menu-toggle:hover,
+html.site-dark .jmkt-theme-toggle:hover {
+  border-color: #c4ff00 !important;
+  color: #c4ff00 !important;
+}
+html.site-dark #mobile-menu-drawer {
+  background-color: #0b1814 !important;
+  border-color: #1d352d !important;
+  color: #f1f5f9 !important;
+}
+html.site-dark #mobile-menu-drawer .mobile-nav-link {
+  color: #e2e8f0 !important;
+}
+html.site-dark #mobile-menu-drawer .mobile-nav-link:hover {
+  background-color: #142a23 !important;
+  color: #c4ff00 !important;
+}
+
+/* Alternating page bands */
+html.site-dark main section[class*="bg-[#F4F7F5]"] {
+  background-color: #07110e !important;
+}
+html.site-dark main section[class*="bg-[#E9F2EC]"] {
+  background-color: #0b1814 !important;
+}
+
+/* Neutral editorial cards & surfaces */
+html.site-dark main .bg-white,
+html.site-dark main .bg-white\/95,
+html.site-dark main .bg-white\/90,
+html.site-dark main details[open] {
+  background-color: #0f201b !important;
+  border-color: #1d352d !important;
+  color: #f1f5f9 !important;
+}
+html.site-dark main .bg-\[\#F4F7F5\],
+html.site-dark main .bg-\[\#F4F7F5\]\/95,
+html.site-dark main .bg-\[\#EFF5F1\] {
+  background-color: #0a1612 !important;
+  border-color: #1c322a !important;
+}
+html.site-dark main .bg-\[\#EAF7F0\],
+html.site-dark main .bg-\[\#E9F5EE\] {
+  background-color: #143227 !important;
+  color: #c4ff00 !important;
+}
+
+/* Preserve white inner panel legibility inside Hero preview & Journey */
+html.site-dark [data-hero-kanban] {
+  background-color: #0a1612 !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  color: #f1f5f9 !important;
+}
+html.site-dark [data-hero-kanban] > div:first-child {
+  background-color: #0f201b !important;
+  border-color: #1d352d !important;
+}
+html.site-dark [data-hero-kanban] .kanban-col-pulse-1 {
+  background-color: rgba(19, 111, 72, 0.18) !important;
+  border-color: rgba(52, 211, 153, 0.28) !important;
+}
+html.site-dark [data-hero-kanban] .kanban-col-pulse-2 {
+  background-color: rgba(180, 83, 9, 0.18) !important;
+  border-color: rgba(251, 191, 36, 0.28) !important;
+}
+html.site-dark [data-hero-kanban] .kanban-col-pulse-3 {
+  background-color: rgba(101, 163, 13, 0.18) !important;
+  border-color: rgba(196, 255, 0, 0.3) !important;
+}
+html.site-dark [data-hero-kanban] .kanban-col-pulse-1 > div:first-child { color: #86efac !important; }
+html.site-dark [data-hero-kanban] .kanban-col-pulse-2 > div:first-child { color: #fde68a !important; }
+html.site-dark [data-hero-kanban] .kanban-col-pulse-3 > div:first-child { color: #d9f99d !important; }
+
+/* Typography contrast */
+html.site-dark main .text-\[\#0E1F18\],
+html.site-dark main .text-\[\#111827\],
+html.site-dark main .text-slate-900,
+html.site-dark main .text-slate-800 {
+  color: #f1f5f9 !important;
+}
+html.site-dark main .text-slate-700,
+html.site-dark main .text-slate-600,
+html.site-dark main .text-\[\#4B6359\] {
+  color: #a9c0b6 !important;
+}
+html.site-dark main .text-slate-500 {
+  color: #8ba59a !important;
+}
+html.site-dark main .text-\[\#0F5E3F\],
+html.site-dark main .text-emerald-700 {
+  color: #86efac !important;
+}
+html.site-dark main .font-script.text-\[\#0F5E3F\] {
+  color: #c4ff00 !important;
+}
+html.site-dark main .border-slate-200,
+html.site-dark main .border-slate-200\/80,
+html.site-dark main .border-slate-200\/70,
+html.site-dark main .border-slate-200\/60,
+html.site-dark main .border-slate-100,
+html.site-dark main .border-emerald-100,
+html.site-dark main .border-emerald-100\/90,
+html.site-dark main .border-emerald-200\/80,
+html.site-dark main .border-white\/80 {
+  border-color: #1d352d !important;
+}
+
+/* Ensure lime/white badges & buttons stay sharp inside dark mode */
+html.site-dark main .bg-\[\#C4FF00\],
+html.site-dark main .bg-\[\#C4FF00\] span,
+html.site-dark main a.bg-\[\#C4FF00\],
+html.site-dark main a.bg-\[\#C4FF00\] * {
+  color: #08241a !important;
+}
+html.site-dark main .bg-\[\#0F5E3F\],
+html.site-dark main a.bg-\[\#0F5E3F\],
+html.site-dark main button.bg-\[\#0F5E3F\] {
+  color: #ffffff !important;
+}
+html.site-dark #pilares article[style*="background: #FFFFFF"] {
+  background: #0f201b !important;
+  border-color: #1d352d !important;
+}
+html.site-dark #pilares article a.bg-\[\#EAF7F0\],
+html.site-dark #planes a.bg-\[\#EAF7F0\] {
+  background-color: #16372b !important;
+  color: #c4ff00 !important;
+  border: 1px solid rgba(196, 255, 0, 0.28) !important;
+}
+html.site-dark #pilares article a.bg-\[\#EAF7F0\]:hover,
+html.site-dark #planes a.bg-\[\#EAF7F0\]:hover {
+  background-color: #c4ff00 !important;
+  color: #08241a !important;
+}
+
+/* Workflow tabs & steps in dark mode */
+html.site-dark .wf-tab-btn:not(.bg-\[\#0F5E3F\]) {
+  background-color: #0f201b !important;
+  border-color: #1e3830 !important;
+  color: #cbd5e1 !important;
+}
+html.site-dark .wf-tab-btn:not(.bg-\[\#0F5E3F\]):hover {
+  border-color: #86efac !important;
+  color: #ffffff !important;
+}
+html.site-dark #wf-steps > div {
+  background-color: #122620 !important;
+  border-color: #203d33 !important;
+}
+html.site-dark #wf-steps > div .text-\[\#111827\] {
+  color: #f8fafc !important;
+}
+html.site-dark #wf-steps > div p {
+  color: #a9c0b6 !important;
+}
+
+/* WhyJmkt pastel gradient cards -> rich dark tinted cards */
+html.site-dark section .grid > div[style*="linear-gradient(150deg"] {
+  background: linear-gradient(150deg, #0f221d 0%, #0b1915 100%) !important;
+  border-color: #1f3930 !important;
+}
+html.site-dark section .grid > div[style*="linear-gradient(150deg"] > span[aria-hidden="true"] {
+  color: rgba(196, 255, 0, 0.08) !important;
+}
+html.site-dark section .grid > div[style*="linear-gradient(150deg"] .bg-white {
+  background-color: #18362c !important;
+  color: #c4ff00 !important;
+}
+
+/* JourneyScroll white left panel in dark mode */
+html.site-dark #camino-jmkt .journey-slide > div:first-child {
+  background-color: #0f201b !important;
+}
+html.site-dark #camino-jmkt .journey-slide > div:last-child {
+  background: linear-gradient(155deg, #123328 0%, #0a2018 100%) !important;
+}
+html.site-dark #camino-jmkt .journey-slide > div:last-child .rounded-full.bg-white\/85,
+html.site-dark #camino-jmkt .journey-slide > div:last-child .rounded-2xl.bg-white\/90 {
+  background-color: rgba(10, 26, 21, 0.9) !important;
+  border-color: rgba(134, 239, 172, 0.25) !important;
+  color: #f1f5f9 !important;
+}
+html.site-dark #camino-jmkt .journey-slide > div:last-child .rounded-full.bg-white\/60 {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  border-color: rgba(196, 255, 0, 0.24) !important;
+}
+
+/* FAQ, Footer, Trial Popup & Scroll-top */
+html.site-dark #preguntas details summary span.rounded-full {
+  background-color: #153429 !important;
+  color: #c4ff00 !important;
+}
+html.site-dark #preguntas details[open] summary span.rounded-full {
+  background-color: #c4ff00 !important;
+  color: #08241a !important;
+}
+html.site-dark footer {
+  background-color: #050c0a !important;
+  border-color: #172a23 !important;
+  color: #9bb1a7 !important;
+}
+html.site-dark footer h3,
+html.site-dark footer span.font-extrabold {
+  color: #f1f5f9 !important;
+}
+html.site-dark footer svg g {
+  fill: #c4ff00 !important;
+}
+html.site-dark footer a:hover {
+  color: #c4ff00 !important;
+}
+html.site-dark #jmkt-trial-popup-card {
+  background-color: #0f201b !important;
+  border-color: #214136 !important;
+  color: #f1f5f9 !important;
+}
+html.site-dark #jmkt-trial-popup-card p,
+html.site-dark #jmkt-trial-popup-card #jmkt-trial-popup-later {
+  color: #a9c0b6 !important;
+}
+html.site-dark #jmkt-trial-popup-card ul {
+  color: #f1f5f9 !important;
+}
+html.site-dark #scroll-to-top {
+  background-color: #0f201b !important;
+  border-color: #234337 !important;
+  color: #c4ff00 !important;
+}
+
+/* Hero floating mini card in dark mode */
+html.site-dark .hero-enter-4 > .float-3d-c {
+  background-color: #0f201b !important;
+  border-color: #214136 !important;
+  color: #f1f5f9 !important;
+}
+html.site-dark .hero-enter-4 > .float-3d-c .bg-\[\#E8FAE8\] {
+  background-color: #16372b !important;
+  color: #86efac !important;
+}
+
+/* ====================================================================
+   #2 NUMBER ODOMETER (mechanical rolling digits)
+   ==================================================================== */
+.jmkt-odo {
+  display: inline-flex;
+  align-items: baseline;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+}
+.jmkt-odo-digit {
+  display: inline-block;
+  height: 1.06em;
+  overflow: hidden;
+  vertical-align: top;
+  position: relative;
+}
+.jmkt-odo-ribbon {
+  display: flex;
+  flex-direction: column;
+  transform: translate3d(0, 0, 0);
+  transition: transform 820ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.jmkt-odo-ribbon > span {
+  display: block;
+  height: 1.06em;
+  line-height: 1.06em;
+  text-align: center;
+}
+.jmkt-odo-static {
+  display: inline-block;
+  line-height: 1.06em;
+  height: 1.06em;
+  vertical-align: top;
+}
+
+/* ====================================================================
+   #5 AVATAR FAN-OUT (overlapping vertical chips fan open on hover)
+   ==================================================================== */
+.jmkt-avatar-fan {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 4px;
+}
+.jmkt-avatar-item {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  margin-left: -6px;
+  border: 2.5px solid #0e563b;
+  box-shadow: 0 6px 14px -4px rgba(4, 28, 19, 0.45);
+  cursor: pointer;
+  transition:
+    margin 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms ease;
+  outline: none;
+}
+.jmkt-avatar-item:first-child {
+  margin-left: 0;
+}
+.jmkt-avatar-fan:hover .jmkt-avatar-item,
+.jmkt-avatar-fan:focus-within .jmkt-avatar-item {
+  margin-left: 6px;
+}
+.jmkt-avatar-fan:hover .jmkt-avatar-item:first-child,
+.jmkt-avatar-fan:focus-within .jmkt-avatar-item:first-child {
+  margin-left: 0;
+}
+.jmkt-avatar-item:hover,
+.jmkt-avatar-item:focus-visible {
+  transform: translateY(-6px) scale(1.14);
+  z-index: 20;
+  box-shadow: 0 12px 24px -6px rgba(4, 28, 19, 0.6);
+}
+.jmkt-avatar-tip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px) scale(0.92);
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: #062117;
+  color: #f8fafc;
+  border: 1px solid rgba(196, 255, 0, 0.42);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.55);
+  transition: opacity 180ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.jmkt-avatar-item:hover .jmkt-avatar-tip,
+.jmkt-avatar-item:focus-visible .jmkt-avatar-tip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+/* ====================================================================
+   #6 TOAST STACK (compressed stack fans open on hover)
+   ==================================================================== */
+.jmkt-toast-stack {
+  position: fixed;
+  top: 84px;
+  right: 20px;
+  z-index: 70;
+  width: min(340px, calc(100vw - 32px));
+  pointer-events: none;
+}
+.jmkt-toast-stack.has-toasts {
+  pointer-events: auto;
+}
+.jmkt-toast-item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: #08241a;
+  color: #f8fafc;
+  border: 1px solid rgba(134, 239, 172, 0.34);
+  border-radius: 16px;
+  padding: 12px 14px;
+  box-shadow: 0 18px 36px -12px rgba(4, 20, 14, 0.52);
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  transform-origin: top center;
+  transform: translate3d(0, calc(var(--idx, 0) * 10px), 0) scale(calc(1 - var(--idx, 0) * 0.05));
+  opacity: calc(1 - var(--idx, 0) * 0.16);
+  z-index: calc(40 - var(--idx, 0));
+  transition:
+    transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 260ms ease,
+    border-color 180ms ease;
+}
+.jmkt-toast-item.is-entering {
+  transform: translate3d(24px, -10px, 0) scale(0.92);
+  opacity: 0;
+}
+.jmkt-toast-item.is-leaving {
+  transform: translate3d(32px, -8px, 0) scale(0.9);
+  opacity: 0;
+}
+.jmkt-toast-item.is-error {
+  border-color: rgba(251, 113, 133, 0.65);
+}
+.jmkt-toast-stack:hover .jmkt-toast-item,
+.jmkt-toast-stack.is-expanded .jmkt-toast-item {
+  transform: translate3d(0, calc(var(--expanded-y, 0) * 1px), 0) scale(1);
+  opacity: 1;
+}
+
+/* ====================================================================
+   #8 CHECKMARK DRAW (SVG circle closes & tick draws itself)
+   ==================================================================== */
+@keyframes jmkt-check-circle-draw {
+  0% { stroke-dashoffset: 100; }
+  100% { stroke-dashoffset: 0; }
+}
+@keyframes jmkt-check-fill-in {
+  0% { opacity: 0; transform: scale(0.75); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes jmkt-check-tick-draw {
+  0% { stroke-dashoffset: 36; }
+  100% { stroke-dashoffset: 0; }
+}
+.jmkt-check-draw {
+  display: inline-block;
+  flex-shrink: 0;
+}
+.jmkt-check-draw .jmkt-check-circle {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+.jmkt-check-draw .jmkt-check-fill {
+  opacity: 0;
+  transform-origin: center;
+}
+.jmkt-check-draw .jmkt-check-tick {
+  stroke-dasharray: 36;
+  stroke-dashoffset: 36;
+}
+.jmkt-check-draw.is-drawn .jmkt-check-circle {
+  animation: jmkt-check-circle-draw 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.jmkt-check-draw.is-drawn .jmkt-check-fill {
+  animation: jmkt-check-fill-in 280ms ease 200ms forwards;
+}
+.jmkt-check-draw.is-drawn .jmkt-check-tick {
+  animation: jmkt-check-tick-draw 280ms cubic-bezier(0.22, 1, 0.36, 1) 260ms forwards;
+}
+
+/* Subtle inline tick draw for Pricing plan features */
+.jmkt-mini-check path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  transition: stroke-dashoffset 420ms cubic-bezier(0.22, 1, 0.36, 1) var(--chk-delay, 0ms);
+}
+.jmkt-mini-check.is-drawn path {
+  stroke-dashoffset: 0;
+}
+
+/* ====================================================================
+   #9 CAROUSEL DEPTH (sharp center, blurred 3D-tilted side cards)
+   ==================================================================== */
+.jmkt-depth-stage {
+  position: relative;
+  height: 360px;
+  perspective: 1200px;
+  overflow: visible;
+  touch-action: pan-y;
+}
+@media (min-width: 640px) {
+  .jmkt-depth-stage {
+    height: 390px;
+  }
+}
+.jmkt-depth-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(310px, 82vw);
+  height: 330px;
+  border-radius: 26px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transform-style: preserve-3d;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    transform 540ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 460ms ease,
+    opacity 460ms ease,
+    box-shadow 460ms ease;
+  will-change: transform, filter, opacity;
+}
+.jmkt-depth-card[data-offset="0"] {
+  transform: translate3d(-50%, -50%, 40px) scale(1) rotateY(0deg);
+  filter: blur(0px);
+  opacity: 1;
+  z-index: 30;
+  box-shadow: 0 34px 70px -22px rgba(8, 36, 26, 0.48);
+}
+.jmkt-depth-card[data-offset="-1"] {
+  transform: translate3d(calc(-50% - 210px), -50%, -40px) scale(0.86) rotateY(14deg);
+  filter: blur(2.6px);
+  opacity: 0.78;
+  z-index: 20;
+  box-shadow: 0 22px 46px -22px rgba(8, 36, 26, 0.35);
+}
+.jmkt-depth-card[data-offset="1"] {
+  transform: translate3d(calc(-50% + 210px), -50%, -40px) scale(0.86) rotateY(-14deg);
+  filter: blur(2.6px);
+  opacity: 0.78;
+  z-index: 20;
+  box-shadow: 0 22px 46px -22px rgba(8, 36, 26, 0.35);
+}
+.jmkt-depth-card[data-offset="-2"] {
+  transform: translate3d(calc(-50% - 375px), -50%, -110px) scale(0.73) rotateY(22deg);
+  filter: blur(5.2px);
+  opacity: 0.32;
+  z-index: 10;
+}
+.jmkt-depth-card[data-offset="2"] {
+  transform: translate3d(calc(-50% + 375px), -50%, -110px) scale(0.73) rotateY(-22deg);
+  filter: blur(5.2px);
+  opacity: 0.32;
+  z-index: 10;
+}
+.jmkt-depth-card[data-offset="hidden"] {
+  transform: translate3d(-50%, -50%, -160px) scale(0.65);
+  filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+@media (max-width: 639px) {
+  .jmkt-depth-card[data-offset="-1"] {
+    transform: translate3d(calc(-50% - 115px), -50%, -40px) scale(0.84) rotateY(14deg);
+    opacity: 0.55;
+  }
+  .jmkt-depth-card[data-offset="1"] {
+    transform: translate3d(calc(-50% + 115px), -50%, -40px) scale(0.84) rotateY(-14deg);
+    opacity: 0.55;
+  }
+  .jmkt-depth-card[data-offset="-2"],
+  .jmkt-depth-card[data-offset="2"] {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+/* ====================================================================
+   #4 DRAG LIFT (smooth sibling parting + elevated lifted card)
+   ==================================================================== */
+.jmkt-drag-list {
+  position: relative;
+}
+.jmkt-drag-row {
+  position: relative;
+  touch-action: none;
+  user-select: none;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease, border-color 180ms ease, opacity 220ms ease;
+}
+.jmkt-drag-row.is-lifted {
+  z-index: 40;
+  transition: box-shadow 180ms ease, border-color 180ms ease;
+  box-shadow: 0 24px 48px -12px rgba(8, 36, 26, 0.32), 0 0 0 1.5px #0f5e3f !important;
+  cursor: grabbing !important;
+}
+html.site-dark .jmkt-drag-row.is-lifted {
+  box-shadow: 0 26px 54px -12px rgba(0, 0, 0, 0.72), 0 0 0 1.5px #c4ff00 !important;
+}
+.jmkt-drag-row.is-closed-deal {
+  opacity: 0.72;
+}
+html.site-dark [data-close-deal][disabled] {
+  background-color: #143328 !important;
+  color: #c4ff00 !important;
+  border: 1px solid rgba(196, 255, 0, 0.35) !important;
+}
+html.site-dark [data-close-deal][disabled] svg circle[stroke],
+html.site-dark [data-close-deal][disabled] svg path[stroke] {
+  stroke: #c4ff00 !important;
+}
+html.site-dark #sandbox-toast-btn {
+  background-color: #143328 !important;
+  color: #c4ff00 !important;
+  border-color: rgba(196, 255, 0, 0.35) !important;
+}
+html.site-dark #sandbox-toast-btn:hover {
+  background-color: #c4ff00 !important;
+  color: #08241a !important;
+}
+
+/* ====================================================================
+   #7 SWIPE ACTIONS + #10 DELETE COLLAPSE
+   ==================================================================== */
+.jmkt-swipe-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  transition:
+    max-height 340ms cubic-bezier(0.4, 0, 0.2, 1),
+    margin-bottom 340ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 260ms ease,
+    transform 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  max-height: 110px;
+  margin-bottom: 10px;
+}
+.jmkt-swipe-item:last-child {
+  margin-bottom: 0;
+}
+.jmkt-swipe-item.jmkt-collapse-out {
+  max-height: 0 !important;
+  margin-bottom: 0 !important;
+  opacity: 0 !important;
+  transform: scale(0.96) translateX(-18px);
+  pointer-events: none;
+}
+.jmkt-swipe-item.is-flash-delete .jmkt-swipe-fg {
+  background: #ffe4e6 !important;
+  border-color: #fb7185 !important;
+}
+html.site-dark .jmkt-swipe-item.is-flash-delete .jmkt-swipe-fg {
+  background: #4c0519 !important;
+  border-color: #fb7185 !important;
+}
+.jmkt-swipe-bg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: stretch;
+  gap: 0;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.jmkt-swipe-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  padding: 0 12px;
+  transition: flex-grow 180ms ease, filter 160ms ease;
+  white-space: nowrap;
+}
+.jmkt-swipe-btn:hover {
+  filter: brightness(1.08);
+}
+.jmkt-swipe-btn-archive {
+  background: #0f5e3f;
+  width: 78px;
+}
+.jmkt-swipe-btn-delete {
+  background: #be123c;
+  width: 78px;
+}
+.jmkt-swipe-fg {
+  position: relative;
+  z-index: 2;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease;
+  touch-action: pan-y;
+}
+.jmkt-swipe-fg.is-swiping {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jmkt-odo-ribbon,
+  .jmkt-avatar-item,
+  .jmkt-avatar-tip,
+  .jmkt-toast-item,
+  .jmkt-depth-card,
+  .jmkt-drag-row,
+  .jmkt-swipe-item,
+  .jmkt-swipe-fg,
+  .jmkt-mini-check path {
+    transition: none !important;
+    animation: none !important;
+  }
+}

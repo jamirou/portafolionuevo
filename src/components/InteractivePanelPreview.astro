@@ -1,0 +1,421 @@
+---
+const demoDeals = [
+  { id: 'd1', name: 'Eléctrica San Martín', detail: '6 automáticos + tablero 12p', amount: 245000, tag: 'Audio' },
+  { id: 'd2', name: 'Óptica Prisma Color', detail: 'Plan PyME Pro · Agenda', amount: 149000, tag: 'QR' },
+  { id: 'd3', name: 'Clínica Dental Sur', detail: 'Evaluación implantes · Isapre', amount: 186900, tag: 'Web' },
+  { id: 'd4', name: 'Automotora Vitacura', detail: 'Financiamiento SUV 2024', amount: 320000, tag: 'Hot' },
+];
+
+const demoInbox = [
+  { id: 'i1', title: 'Cotización cable EVA 2.5mm', meta: 'Hace 2 min · WhatsApp', tone: '#0F5E3F', abbr: 'WA' },
+  { id: 'i2', title: 'Recordatorio cita 16:00 hrs', meta: 'Auto-confirmación enviada', tone: '#0369A1', abbr: 'AG' },
+  { id: 'i3', title: 'Audio transcrito · 4 ítems', meta: 'Hace 9 min · Ferretería', tone: '#6D28D9', abbr: 'AU' },
+  { id: 'i4', title: 'Consulta fuera de horario', meta: '22:40 hrs · Rescatada', tone: '#B45309', abbr: '24' },
+];
+---
+
+<section id="interactive-panel-preview" class="bg-[#E9F2EC] py-16 sm:py-24 px-4 sm:px-6">
+  <div class="max-w-6xl mx-auto space-y-10">
+    <div class="max-w-2xl mx-auto text-center space-y-2">
+      <p class="font-script text-3xl sm:text-4xl font-bold text-[#0F5E3F]">
+        Pruébalo aquí mismo
+      </p>
+      <h2 class="font-heading text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-tight text-[#0E1F18] leading-[1.1]">
+        Así se siente usar tu Panel JMKT
+      </h2>
+      <p class="text-sm sm:text-base text-slate-600 pt-1">
+        Arrastra cotizaciones para priorizarlas, cierra ventas o desliza filas hacia la izquierda para archivar y descartar.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+      <!-- LEFT CARD: #4 Drag Lift + #8 Checkmark Draw + #2 Live Odometer -->
+      <div class="rounded-3xl bg-white border border-slate-200/80 p-5 sm:p-7 shadow-[0_18px_46px_-22px_rgba(14,31,24,0.16)] flex flex-col justify-between gap-5">
+        <div class="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#0F5E3F]">Prioridad comercial</span>
+            <h3 class="font-heading text-xl font-bold text-[#0E1F18] mt-0.5">Ordena tus cotizaciones</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Arrastra cualquier tarjeta o pulsa Cerrar.</p>
+          </div>
+          <div class="text-right shrink-0 rounded-2xl bg-[#F4F7F5] border border-slate-200/80 px-3.5 py-2">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Cerrado hoy</div>
+            <div
+              id="sandbox-closed-total"
+              data-odometer="$186.900"
+              class="font-heading text-xl font-extrabold text-[#0F5E3F] tabular-nums mt-0.5"
+            >
+              $186.900
+            </div>
+          </div>
+        </div>
+
+        <div id="sandbox-drag-list" class="jmkt-drag-list space-y-2.5 flex-1">
+          {demoDeals.map((d) => (
+            <div
+              class="jmkt-drag-row rounded-2xl border border-slate-200/80 bg-[#F4F7F5] px-3.5 py-3 flex items-center justify-between gap-3 cursor-grab"
+              data-deal-id={d.id}
+              data-deal-amount={d.amount}
+              data-deal-name={d.name}
+            >
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="text-slate-400 shrink-0" aria-hidden="true">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                    <circle cx="9" cy="6" r="1.5" /><circle cx="15" cy="6" r="1.5" />
+                    <circle cx="9" cy="12" r="1.5" /><circle cx="15" cy="12" r="1.5" />
+                    <circle cx="9" cy="18" r="1.5" /><circle cx="15" cy="18" r="1.5" />
+                  </svg>
+                </span>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2">
+                    <span class="text-sm font-bold text-[#0E1F18] truncate">{d.name}</span>
+                    <span class="rounded-full bg-white border border-slate-200 px-2 py-0.5 text-[10px] font-bold text-[#0F5E3F] shrink-0">{d.tag}</span>
+                  </div>
+                  <div class="text-xs text-slate-500 truncate mt-0.5">
+                    {d.detail} &middot; <strong class="text-slate-700">${d.amount.toLocaleString('es-CL')}</strong>
+                  </div>
+                </div>
+              </div>
+              <button
+                type="button"
+                data-close-deal
+                class="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-[#0F5E3F] hover:bg-[#0B4A31] text-white text-xs font-bold px-3 py-1.5 transition cursor-pointer"
+              >
+                <span>Cerrar</span>
+              </button>
+            </div>
+          ))}
+        </div>
+
+        <div class="flex items-center justify-between pt-2 text-[11px] text-slate-500">
+          <span>Funciona con mouse y pantalla táctil</span>
+          <button
+            id="sandbox-deals-reset"
+            type="button"
+            class="font-bold text-[#0F5E3F] hover:underline cursor-pointer"
+          >
+            Reiniciar
+          </button>
+        </div>
+      </div>
+
+      <!-- RIGHT CARD: #7 Swipe Actions + #10 Delete Collapse + #6 Toast Stack Trigger -->
+      <div class="rounded-3xl bg-white border border-slate-200/80 p-5 sm:p-7 shadow-[0_18px_46px_-22px_rgba(14,31,24,0.16)] flex flex-col justify-between gap-5">
+        <div class="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#0F5E3F]">Bandeja ágil</span>
+            <h3 class="font-heading text-xl font-bold text-[#0E1F18] mt-0.5">Gestiona en 1 gesto</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Desliza una fila a la izquierda o usa los iconos.</p>
+          </div>
+          <button
+            id="sandbox-toast-btn"
+            type="button"
+            class="shrink-0 rounded-full bg-[#EAF7F0] hover:bg-[#0F5E3F] text-[#0F5E3F] hover:text-white border border-emerald-200 text-[11px] font-bold px-3 py-1.5 transition cursor-pointer"
+          >
+            + Simular alerta
+          </button>
+        </div>
+
+        <div id="sandbox-swipe-list" class="flex-1 min-h-[268px]">
+          {demoInbox.map((item) => (
+            <div class="jmkt-swipe-item" data-swipe-row={item.id} data-swipe-title={item.title}>
+              <div class="jmkt-swipe-bg">
+                <button type="button" class="jmkt-swipe-btn jmkt-swipe-btn-archive" data-swipe-archive aria-label={`Archivar ${item.title}`}>
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                  <span>Archivar</span>
+                </button>
+                <button type="button" class="jmkt-swipe-btn jmkt-swipe-btn-delete" data-swipe-delete aria-label={`Eliminar ${item.title}`}>
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                  <span>Eliminar</span>
+                </button>
+              </div>
+              <div class="jmkt-swipe-fg rounded-2xl border border-slate-200/80 bg-[#F4F7F5] px-3.5 py-3 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="w-9 h-9 rounded-full text-white text-[11px] font-extrabold flex items-center justify-center shrink-0" style={`background:${item.tone};`}>
+                    {item.abbr}
+                  </span>
+                  <div class="min-w-0">
+                    <div class="text-sm font-bold text-[#0E1F18] truncate">{item.title}</div>
+                    <div class="text-xs text-slate-500 truncate mt-0.5">{item.meta}</div>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  data-swipe-peek
+                  title="Mostrar acciones"
+                  class="shrink-0 text-slate-400 hover:text-[#0F5E3F] p-1.5 rounded-lg cursor-pointer transition"
+                >
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div class="flex items-center justify-between pt-2 text-[11px] text-slate-500">
+          <span>Pasa el mouse sobre las alertas arriba para desplegarlas</span>
+          <button
+            id="sandbox-inbox-reset"
+            type="button"
+            class="font-bold text-[#0F5E3F] hover:underline cursor-pointer"
+          >
+            Restaurar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const pushToast = (opts: { title: string; subtitle?: string; type?: 'success' | 'info' | 'error' }) => {
+      if (typeof (window as any).jmktPushToast === 'function') {
+        (window as any).jmktPushToast(opts);
+      }
+    };
+    const rollOdo = (el: HTMLElement | null, text: string) => {
+      if (!el) return;
+      if (typeof (window as any).jmktRollOdometer === 'function') {
+        (window as any).jmktRollOdometer(el, text);
+      } else {
+        el.textContent = text;
+      }
+    };
+
+    // ====== #4 DRAG LIFT + #8 CHECKMARK DRAW + #2 LIVE ODOMETER ======
+    const dragList = document.getElementById('sandbox-drag-list');
+    const totalEl = document.getElementById('sandbox-closed-total');
+    let closedTotal = 186900;
+
+    if (dragList) {
+      const initialDealOrder = Array.from(dragList.children) as HTMLElement[];
+
+      let activeRow: HTMLElement | null = null;
+      let startY = 0;
+      let rowStartTop = 0;
+      let rowsSnapshot: Array<{ el: HTMLElement; midY: number; height: number }> = [];
+      let targetIdx = 0;
+      let originIdx = 0;
+
+      const onPointerMove = (e: PointerEvent) => {
+        if (!activeRow) return;
+        const dy = e.clientY - startY;
+        activeRow.style.transform = `translate3d(0, ${dy}px, 0) scale(1.035) rotate(-0.8deg)`;
+        const liftedMid = rowStartTop + dy + (activeRow.offsetHeight / 2);
+
+        let nextIdx = originIdx;
+        rowsSnapshot.forEach((snap, idx) => {
+          if (idx === originIdx) return;
+          if (originIdx < idx && liftedMid > snap.midY) nextIdx = Math.max(nextIdx, idx);
+          if (originIdx > idx && liftedMid < snap.midY) nextIdx = Math.min(nextIdx, idx);
+        });
+        targetIdx = nextIdx;
+
+        const shift = activeRow.offsetHeight + 10;
+        rowsSnapshot.forEach((snap, idx) => {
+          if (idx === originIdx) return;
+          let offset = 0;
+          if (originIdx < targetIdx && idx > originIdx && idx <= targetIdx) offset = -shift;
+          else if (originIdx > targetIdx && idx < originIdx && idx >= targetIdx) offset = shift;
+          snap.el.style.transform = offset ? `translate3d(0, ${offset}px, 0)` : '';
+        });
+      };
+
+      const onPointerUp = () => {
+        if (!activeRow) return;
+        const moved = activeRow;
+        moved.classList.remove('is-lifted');
+        rowsSnapshot.forEach((s) => {
+          s.el.style.transform = '';
+        });
+        if (targetIdx !== originIdx) {
+          const ref = rowsSnapshot[targetIdx]?.el;
+          if (ref) {
+            if (targetIdx > originIdx) dragList.insertBefore(moved, ref.nextSibling);
+            else dragList.insertBefore(moved, ref);
+          }
+          pushToast({
+            title: 'Prioridad actualizada',
+            subtitle: `${moved.dataset.dealName || 'Cliente'} movido en tu embudo`,
+            type: 'info',
+          });
+        }
+        activeRow = null;
+        window.removeEventListener('pointermove', onPointerMove);
+        window.removeEventListener('pointerup', onPointerUp);
+        window.removeEventListener('pointercancel', onPointerUp);
+      };
+
+      dragList.addEventListener('pointerdown', (e) => {
+        const target = e.target as HTMLElement;
+        if (target.closest('button')) return;
+        const row = target.closest('.jmkt-drag-row') as HTMLElement | null;
+        if (!row) return;
+        activeRow = row;
+        startY = e.clientY;
+        const all = Array.from(dragList.querySelectorAll<HTMLElement>('.jmkt-drag-row'));
+        rowsSnapshot = all.map((el) => {
+          const r = el.getBoundingClientRect();
+          return { el, midY: r.top + r.height / 2, height: r.height };
+        });
+        originIdx = all.indexOf(row);
+        targetIdx = originIdx;
+        rowStartTop = row.getBoundingClientRect().top;
+        row.classList.add('is-lifted');
+        window.addEventListener('pointermove', onPointerMove);
+        window.addEventListener('pointerup', onPointerUp);
+        window.addEventListener('pointercancel', onPointerUp);
+      });
+
+      dragList.addEventListener('click', (e) => {
+        const btn = (e.target as HTMLElement).closest('[data-close-deal]') as HTMLButtonElement | null;
+        if (!btn) return;
+        const row = btn.closest('.jmkt-drag-row') as HTMLElement | null;
+        if (!row || row.dataset.closed === '1') return;
+        row.dataset.closed = '1';
+        row.classList.add('is-closed-deal');
+        const amount = Number(row.dataset.dealAmount || 0);
+        closedTotal += amount;
+        btn.disabled = true;
+        btn.className = 'shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-emerald-100 text-[#0F5E3F] text-xs font-bold px-2.5 py-1.5';
+        btn.innerHTML = `<svg class="jmkt-check-draw is-drawn w-4 h-4" viewBox="0 0 36 36" fill="none"><circle class="jmkt-check-fill" cx="18" cy="18" r="15" fill="rgba(15,94,63,0.14)"/><circle class="jmkt-check-circle" cx="18" cy="18" r="15" stroke="#0F5E3F" stroke-width="3"/><path class="jmkt-check-tick" d="M11.5 18.5 16 23 24.5 13.5" stroke="#0F5E3F" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Cerrada</span>`;
+        rollOdo(totalEl, `$${closedTotal.toLocaleString('es-CL')}`);
+        pushToast({
+          title: 'Venta cerrada',
+          subtitle: `${row.dataset.dealName} · +$${amount.toLocaleString('es-CL')}`,
+          type: 'success',
+        });
+      });
+
+      document.getElementById('sandbox-deals-reset')?.addEventListener('click', () => {
+        closedTotal = 186900;
+        rollOdo(totalEl, '$186.900');
+        initialDealOrder.forEach((row) => {
+          row.dataset.closed = '0';
+          row.classList.remove('is-closed-deal');
+          const b = row.querySelector('[data-close-deal]') as HTMLButtonElement | null;
+          if (b) {
+            b.disabled = false;
+            b.className = 'shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-[#0F5E3F] hover:bg-[#0B4A31] text-white text-xs font-bold px-3 py-1.5 transition cursor-pointer';
+            b.innerHTML = '<span>Cerrar</span>';
+          }
+          dragList.appendChild(row);
+        });
+      });
+    }
+
+    // ====== #7 SWIPE ACTIONS + #10 DELETE COLLAPSE + #6 TOAST STACK ======
+    const swipeList = document.getElementById('sandbox-swipe-list');
+    const ALERT_SAMPLES = [
+      { title: 'Nuevo audio recibido', subtitle: 'Distribuidora Sur · 0:24 seg', type: 'info' as const },
+      { title: 'Cita confirmada', subtitle: 'Clínica Dental Sur · 16:00 hrs', type: 'success' as const },
+      { title: 'Hot Lead detectado', subtitle: 'Automotora Vitacura · Score 94/100', type: 'success' as const },
+    ];
+    let alertCursor = 0;
+
+    document.getElementById('sandbox-toast-btn')?.addEventListener('click', () => {
+      const s = ALERT_SAMPLES[alertCursor % ALERT_SAMPLES.length];
+      alertCursor += 1;
+      pushToast(s);
+    });
+
+    if (swipeList) {
+      let openFg: HTMLElement | null = null;
+      const MAX_SWIPE = 156;
+
+      const closeOpen = () => {
+        if (openFg) {
+          openFg.style.transform = '';
+          openFg = null;
+        }
+      };
+
+      const collapseRow = (item: HTMLElement, mode: 'archive' | 'delete') => {
+        closeOpen();
+        if (mode === 'delete') item.classList.add('is-flash-delete');
+        const label = item.dataset.swipeTitle || 'Consulta';
+        window.setTimeout(() => {
+          item.classList.add('jmkt-collapse-out');
+          pushToast({
+            title: mode === 'archive' ? 'Consulta archivada' : 'Consulta eliminada',
+            subtitle: label,
+            type: mode === 'archive' ? 'success' : 'error',
+          });
+        }, mode === 'delete' ? 120 : 40);
+      };
+
+      swipeList.querySelectorAll<HTMLElement>('.jmkt-swipe-item').forEach((item) => {
+        const fg = item.querySelector<HTMLElement>('.jmkt-swipe-fg');
+        if (!fg) return;
+
+        let startX = 0;
+        let startY = 0;
+        let swiping = false;
+        let currentX = 0;
+
+        fg.addEventListener('pointerdown', (e) => {
+          if ((e.target as HTMLElement).closest('button')) return;
+          if (openFg && openFg !== fg) closeOpen();
+          startX = e.clientX;
+          startY = e.clientY;
+          swiping = false;
+          currentX = openFg === fg ? -MAX_SWIPE : 0;
+          fg.setPointerCapture(e.pointerId);
+        });
+        fg.addEventListener('pointermove', (e) => {
+          if (!fg.hasPointerCapture(e.pointerId)) return;
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+          if (!swiping) {
+            if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+              swiping = true;
+              fg.classList.add('is-swiping');
+            } else {
+              return;
+            }
+          }
+          const next = Math.max(-MAX_SWIPE - 28, Math.min(0, currentX + dx));
+          fg.style.transform = `translate3d(${next}px, 0, 0)`;
+        });
+        const finish = (e: PointerEvent) => {
+          if (!fg.hasPointerCapture(e.pointerId)) return;
+          fg.releasePointerCapture(e.pointerId);
+          fg.classList.remove('is-swiping');
+          if (!swiping) return;
+          const dx = e.clientX - startX;
+          const finalX = currentX + dx;
+          if (finalX < -64) {
+            fg.style.transform = `translate3d(${-MAX_SWIPE}px, 0, 0)`;
+            openFg = fg;
+          } else {
+            fg.style.transform = '';
+            if (openFg === fg) openFg = null;
+          }
+        };
+        fg.addEventListener('pointerup', finish);
+        fg.addEventListener('pointercancel', finish);
+
+        item.querySelector('[data-swipe-peek]')?.addEventListener('click', () => {
+          if (openFg === fg) {
+            closeOpen();
+          } else {
+            closeOpen();
+            fg.style.transform = `translate3d(${-MAX_SWIPE}px, 0, 0)`;
+            openFg = fg;
+          }
+        });
+        item.querySelector('[data-swipe-archive]')?.addEventListener('click', () => collapseRow(item, 'archive'));
+        item.querySelector('[data-swipe-delete]')?.addEventListener('click', () => collapseRow(item, 'delete'));
+      });
+
+      document.getElementById('sandbox-inbox-reset')?.addEventListener('click', () => {
+        closeOpen();
+        swipeList.querySelectorAll<HTMLElement>('.jmkt-swipe-item').forEach((item) => {
+          item.classList.remove('jmkt-collapse-out', 'is-flash-delete');
+          const fg = item.querySelector<HTMLElement>('.jmkt-swipe-fg');
+          if (fg) fg.style.transform = '';
+        });
+      });
+    }
+  })();
+</script>

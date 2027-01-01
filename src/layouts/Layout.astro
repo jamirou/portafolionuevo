@@ -125,6 +125,13 @@ const schemaMarkup = JSON.stringify({
     <meta name="theme-color" content={isDark ? '#070a10' : '#ffffff'} />
     <meta name="generator" content={Astro.generator} />
     <link rel="canonical" href={canonicalURL} />
+    <script is:inline>
+      try {
+        if (localStorage.getItem('jmkt_web_theme') === 'dark') {
+          document.documentElement.classList.add('site-dark');
+        }
+      } catch {}
+    </script>
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
@@ -297,6 +304,9 @@ const schemaMarkup = JSON.stringify({
       </button>
     )}
 
+    <!-- #6 Toast Stack Global (top-right, no collision with WA button or 7-day pill) -->
+    <div id="jmkt-web-toast-stack" class="jmkt-toast-stack" aria-live="polite"></div>
+
     <!-- Botón Scroll to Top con flecha visible en desktop y móvil al bajar -->
     <button
       id="scroll-to-top"
@@ -349,33 +359,277 @@ const schemaMarkup = JSON.stringify({
         revealEls.forEach((el) => observer.observe(el));
       }
 
-      // Animated Metric Counters (Vambe-style numeric reveal)
-      const countEls = document.querySelectorAll<HTMLElement>('[data-count-to]');
-      if (!prefersReducedMotion && 'IntersectionObserver' in window && countEls.length > 0) {
-        const countObserver = new IntersectionObserver(
+      // ====================================================================
+      // #1 DARKMODE WIPE (View Transitions API radial ink spread + fallback)
+      // ====================================================================
+      (window as any).jmktToggleTheme = (triggerEl?: HTMLElement | null) => {
+        const root = document.documentElement;
+        const goingDark = !root.classList.contains('site-dark');
+        const apply = () => {
+          root.classList.toggle('site-dark', goingDark);
+          try {
+            localStorage.setItem('jmkt_web_theme', goingDark ? 'dark' : 'light');
+          } catch {}
+          document.querySelectorAll('.jmkt-theme-toggle').forEach((b) => {
+            b.setAttribute('aria-pressed', String(goingDark));
+            b.setAttribute('aria-label', goingDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+          });
+        };
+
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const rect = triggerEl?.getBoundingClientRect();
+        const x = rect ? rect.left + rect.width / 2 : window.innerWidth - 60;
+        const y = rect ? rect.top + rect.height / 2 : 40;
+        const maxR = Math.hypot(
+          Math.max(x, window.innerWidth - x),
+          Math.max(y, window.innerHeight - y)
+        );
+
+        const docAny = document as any;
+        if (!reduced && typeof docAny.startViewTransition === 'function') {
+          const transition = docAny.startViewTransition(apply);
+          transition.ready
+            .then(() => {
+              document.documentElement.animate(
+                {
+                  clipPath: [
+                    `circle(0px at ${x}px ${y}px)`,
+                    `circle(${maxR}px at ${x}px ${y}px)`,
+                  ],
+                },
+                {
+                  duration: 560,
+                  easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                  pseudoElement: '::view-transition-new(root)',
+                }
+              );
+            })
+            .catch(() => {});
+        } else if (!reduced) {
+          const overlay = document.createElement('div');
+          overlay.className = 'jmkt-theme-wipe-overlay';
+          overlay.style.background = goingDark ? '#07110e' : '#f4f7f5';
+          overlay.style.clipPath = `circle(0px at ${x}px ${y}px)`;
+          document.body.appendChild(overlay);
+          requestAnimationFrame(() => {
+            overlay.style.clipPath = `circle(${maxR}px at ${x}px ${y}px)`;
+          });
+          window.setTimeout(() => {
+            apply();
+            overlay.style.opacity = '0';
+            window.setTimeout(() => overlay.remove(), 240);
+          }, 360);
+        } else {
+          apply();
+        }
+      };
+
+      // ====================================================================
+      // #6 TOAST STACK GLOBAL (se comprime y despliega al pasar el mouse)
+      // ====================================================================
+      (() => {
+        const stack = document.getElementById('jmkt-web-toast-stack');
+        if (!stack) return;
+        const MAX_TOASTS = 4;
+        const entries: Array<{ el: HTMLElement; timer: number }> = [];
+        let hovered = false;
+
+        const layoutToasts = () => {
+          let offsetY = 0;
+          entries.forEach((entry, idx) => {
+            entry.el.style.setProperty('--idx', String(idx));
+            entry.el.style.setProperty('--expanded-y', String(offsetY));
+            offsetY += (entry.el.offsetHeight || 62) + 10;
+          });
+          stack.classList.toggle('has-toasts', entries.length > 0);
+        };
+
+        const removeToast = (entry: { el: HTMLElement; timer: number }) => {
+          const i = entries.indexOf(entry);
+          if (i < 0) return;
+          window.clearTimeout(entry.timer);
+          entries.splice(i, 1);
+          entry.el.classList.add('is-leaving');
+          layoutToasts();
+          window.setTimeout(() => entry.el.remove(), 320);
+        };
+
+        stack.addEventListener('mouseenter', () => {
+          hovered = true;
+          entries.forEach((e) => window.clearTimeout(e.timer));
+        });
+        stack.addEventListener('mouseleave', () => {
+          hovered = false;
+          entries.forEach((e, idx) => {
+            e.timer = window.setTimeout(() => removeToast(e), 3200 + idx * 500);
+          });
+        });
+
+        (window as any).jmktPushToast = (opts: {
+          title: string;
+          subtitle?: string;
+          type?: 'success' | 'info' | 'error';
+        }) => {
+          const type = opts?.type || 'success';
+          const el = document.createElement('div');
+          el.className = `jmkt-toast-item is-entering${type === 'error' ? ' is-error' : ''}`;
+          const iconSvg =
+            type === 'error'
+              ? `<svg class="w-5 h-5 shrink-0 text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg>`
+              : type === 'info'
+                ? `<svg class="w-5 h-5 shrink-0 text-[#C4FF00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>`
+                : `<svg class="jmkt-check-draw is-drawn w-6 h-6" viewBox="0 0 36 36" fill="none"><circle class="jmkt-check-fill" cx="18" cy="18" r="15" fill="rgba(196,255,0,0.16)"/><circle class="jmkt-check-circle" cx="18" cy="18" r="15" stroke="#C4FF00" stroke-width="2.6"/><path class="jmkt-check-tick" d="M11.5 18.5 16 23 24.5 13.5" stroke="#C4FF00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+          const safeTitle = String(opts?.title || '').replace(/[<>&"]/g, (ch) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[ch] || ch));
+          const safeSub = String(opts?.subtitle || '').replace(/[<>&"]/g, (ch) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[ch] || ch));
+          el.innerHTML = `
+            ${iconSvg}
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-bold text-white truncate">${safeTitle}</div>
+              ${safeSub ? `<div class="text-[11px] text-emerald-100/80 truncate mt-0.5">${safeSub}</div>` : ''}
+            </div>
+            <button type="button" aria-label="Cerrar aviso" class="text-emerald-100/60 hover:text-white text-xs font-bold px-1 cursor-pointer">×</button>
+          `;
+          const entry = { el, timer: 0 };
+          el.querySelector('button')?.addEventListener('click', () => removeToast(entry));
+          stack.prepend(el);
+          entries.unshift(entry);
+          while (entries.length > MAX_TOASTS) {
+            const oldest = entries.pop();
+            if (oldest) {
+              window.clearTimeout(oldest.timer);
+              oldest.el.remove();
+            }
+          }
+          requestAnimationFrame(() => {
+            el.classList.remove('is-entering');
+            layoutToasts();
+          });
+          if (!hovered) {
+            entry.timer = window.setTimeout(() => removeToast(entry), 4400);
+          }
+        };
+      })();
+
+      // ====================================================================
+      // #2 NUMBER ODOMETER (rolling digit reels on scroll & live updates)
+      // ====================================================================
+      const buildOdometerDom = (el: HTMLElement, formatted: string, animateFromZero: boolean) => {
+        el.classList.add('jmkt-odo');
+        el.setAttribute('aria-label', formatted);
+        el.innerHTML = '';
+        const chars = Array.from(formatted);
+        const digitEls: Array<{ ribbon: HTMLElement; targetIdx: number }> = [];
+        chars.forEach((ch, idx) => {
+          if (/\d/.test(ch)) {
+            const d = Number(ch);
+            const vp = document.createElement('span');
+            vp.className = 'jmkt-odo-digit';
+            vp.setAttribute('aria-hidden', 'true');
+            const ribbon = document.createElement('span');
+            ribbon.className = 'jmkt-odo-ribbon';
+            // 0..9 + 0..9 so digits spin smoothly forward when rolling up
+            for (let k = 0; k < 20; k += 1) {
+              const s = document.createElement('span');
+              s.textContent = String(k % 10);
+              ribbon.appendChild(s);
+            }
+            const targetIdx = d + 10;
+            ribbon.style.transitionDelay = `${idx * 45}ms`;
+            ribbon.style.transform = animateFromZero
+              ? 'translate3d(0, 0em, 0)'
+              : `translate3d(0, ${-targetIdx * 1.06}em, 0)`;
+            vp.appendChild(ribbon);
+            el.appendChild(vp);
+            digitEls.push({ ribbon, targetIdx });
+          } else {
+            const st = document.createElement('span');
+            st.className = 'jmkt-odo-static';
+            st.setAttribute('aria-hidden', 'true');
+            st.textContent = ch === ' ' ? '\u00A0' : ch;
+            el.appendChild(st);
+          }
+        });
+        if (animateFromZero) {
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              digitEls.forEach(({ ribbon, targetIdx }) => {
+                ribbon.style.transform = `translate3d(0, ${-targetIdx * 1.06}em, 0)`;
+              });
+            });
+          });
+        }
+      };
+
+      (window as any).jmktRollOdometer = (el: HTMLElement, nextText: string) => {
+        if (!el) return;
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced) {
+          el.textContent = nextText;
+          return;
+        }
+        const prevText = el.getAttribute('aria-label') || el.textContent || '';
+        const prevRibbons = el.querySelectorAll<HTMLElement>('.jmkt-odo-ribbon');
+        const nextChars = Array.from(nextText);
+        const prevDigits = Array.from(prevText).filter((c) => /\d/.test(c));
+        const nextDigits = nextChars.filter((c) => /\d/.test(c));
+
+        if (prevRibbons.length === nextDigits.length && prevText.length === nextText.length) {
+          el.setAttribute('aria-label', nextText);
+          let di = 0;
+          nextChars.forEach((ch) => {
+            if (/\d/.test(ch)) {
+              const target = Number(ch);
+              const prev = Number(prevDigits[di] || 0);
+              const ribbon = prevRibbons[di];
+              if (ribbon) {
+                const idx = target >= prev ? target : target + 10;
+                ribbon.style.transitionDelay = `${di * 40}ms`;
+                ribbon.style.transform = `translate3d(0, ${-idx * 1.06}em, 0)`;
+              }
+              di += 1;
+            }
+          });
+        } else {
+          buildOdometerDom(el, nextText, true);
+        }
+      };
+
+      const odoEls = document.querySelectorAll<HTMLElement>('[data-odometer]');
+      if (!prefersReducedMotion && 'IntersectionObserver' in window && odoEls.length > 0) {
+        const odoObserver = new IntersectionObserver(
           (entries) => {
             entries.forEach((entry) => {
               if (!entry.isIntersecting) return;
               const el = entry.target as HTMLElement;
-              countObserver.unobserve(el);
-              const targetNum = Number(el.dataset.countTo || 0);
-              const prefix = el.dataset.countPrefix || '';
-              const suffix = el.dataset.countSuffix || '';
-              const duration = 900;
-              const start = performance.now();
-              const step = (now: number) => {
-                const progress = Math.min(1, (now - start) / duration);
-                const eased = 1 - Math.pow(1 - progress, 3);
-                const current = Math.round(targetNum * eased);
-                el.textContent = `${prefix}${current}${suffix}`;
-                if (progress < 1) requestAnimationFrame(step);
-              };
-              requestAnimationFrame(step);
+              odoObserver.unobserve(el);
+              const targetText = el.dataset.odometer || el.textContent || '';
+              buildOdometerDom(el, targetText.trim(), true);
             });
           },
-          { threshold: 0.35 }
+          { threshold: 0.25 }
         );
-        countEls.forEach((el) => countObserver.observe(el));
+        odoEls.forEach((el) => odoObserver.observe(el));
+      }
+
+      // ====================================================================
+      // #8 CHECKMARK DRAW ON SCROLL (Pricing & subtle accents)
+      // ====================================================================
+      const checkDrawEls = document.querySelectorAll<SVGElement>('[data-check-draw]');
+      if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        checkDrawEls.forEach((el) => el.classList.add('is-drawn'));
+      } else if (checkDrawEls.length > 0) {
+        const chkObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const el = entry.target as SVGElement;
+              el.classList.add('is-drawn');
+              chkObserver.unobserve(el);
+            });
+          },
+          { threshold: 0.2 }
+        );
+        checkDrawEls.forEach((el) => chkObserver.observe(el));
       }
 
       // Smooth 3D perspective lift on Hero Kanban preview is handled by GSAP ScrollTrigger on index.astro

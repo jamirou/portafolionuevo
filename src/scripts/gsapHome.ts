@@ -253,7 +253,7 @@ export function initJmktGsapAnimations(): void {
 
   // 5. Crisp 3D Staggered Wave Reveal on Bento, Metric & Pricing Cards (triggers immediately on viewport entry)
   const cardGroups = document.querySelectorAll<HTMLElement>(
-    'section:not(#camino-jmkt):not(#video) .grid'
+    'section:not(#camino-jmkt):not(#video):not(#depth-carousel-section):not(#interactive-panel-preview) .grid'
   );
   cardGroups.forEach((grid) => {
     const cards = Array.from(grid.children).filter(

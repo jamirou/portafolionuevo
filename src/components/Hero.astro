@@ -11,6 +11,14 @@ const integrations = [
   { name: 'Shopify & WooCommerce', desc: 'Tu tienda conectada', icon: '/assets/3d/ai-spark-3d.png' },
   { name: 'Excel & PDF', desc: 'Tus listas de precios directas', icon: '/assets/3d/catalog-sync-3d.png' },
 ];
+
+const activeVerticals = [
+  { abbr: 'FE', label: 'Ferreterías y eléctricas', bg: '#C4FF00', fg: '#08241A' },
+  { abbr: 'CL', label: 'Clínicas y salud', bg: '#E0F2FE', fg: '#0C4A6E' },
+  { abbr: 'AU', label: 'Automotoras y talleres', bg: '#FEF3C7', fg: '#78350F' },
+  { abbr: 'OP', label: 'Ópticas y retail', bg: '#F3E8FF', fg: '#4C1D95' },
+  { abbr: 'DI', label: 'Distribuidoras B2B', bg: '#DCFCE7', fg: '#065F46' },
+];
 ---
 
 <section class="bg-[#F4F7F5] pt-18 sm:pt-24 pb-10 sm:pb-16 px-3 sm:px-6">
@@ -88,6 +96,26 @@ const integrations = [
           >
             <span>Agendar Asesoría Gratis</span>
           </a>
+        </div>
+
+        <!-- #5 Avatar Fan-out: rubros activos en JMKT -->
+        <div class="hero-enter-3 mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <div class="jmkt-avatar-fan" aria-label="Rubros operando 24/7 con JMKT en Chile">
+            {activeVerticals.map((v) => (
+              <button
+                type="button"
+                class="jmkt-avatar-item"
+                style={`background:${v.bg};color:${v.fg};`}
+                aria-label={v.label}
+              >
+                {v.abbr}
+                <span class="jmkt-avatar-tip">{v.label}</span>
+              </button>
+            ))}
+          </div>
+          <span class="text-xs font-medium text-emerald-100/85">
+            Rubros operando 24/7 con JMKT en Chile
+          </span>
         </div>
 
         <!-- Vista previa clara del Panel de Clientes -->
